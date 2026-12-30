@@ -1,7 +1,7 @@
 ---
 layout: home
-title: Documentation
-titleTemplate: OhMyUI!
+title: OhMyUI! Documentation
+titleTemplate: false
 
 hero:
   name: OhMyUI!
