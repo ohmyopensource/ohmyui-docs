@@ -37,10 +37,16 @@ features:
   - title: Your colors
     icon: <svg viewBox="0 0 24 24"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><path d="M13.5 6.5h.01M17.5 10.5h.01M6.5 12.5h.01M8.5 7.5h.01"/></svg>
     details: Colors, sizes and fonts are design tokens. Change a few of them and every component follows, in the light and in the dark theme.
+    link: /guides/colors
+    linkText: Change the colors
   - title: For everyone
     icon: <svg viewBox="0 0 24 24"><path d="M12 8v6"/><path d="m16 21-.59-1.27A32.6 32.6 0 0 0 12 14a32.6 32.6 0 0 0-3.41 5.73L8 21"/><path d="M5 6s3.5 2 7 2 7-2 7-2"/><circle cx="12" cy="4" r="1"/></svg>
     details: The components work with the keyboard and with screen readers, and move less when the user asks for it.
+    link: /guides/accessibility
+    linkText: Read what they do
   - title: English and Italian
     icon: <svg viewBox="0 0 24 24"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
     details: Every text of the components comes in two languages, and an application can replace any of them.
+    link: /guides/languages
+    linkText: Set the language
 ---

@@ -130,3 +130,12 @@ import { OhmyuiI18nProvider } from '@ohmyopensource/ohmyui-react';
   <App />
 </OhmyuiI18nProvider>;
 ```
+
+## Next steps
+
+- [Colors and fonts](/guides/colors): give the components the look of your brand
+- [Dark theme](/guides/dark-theme): follow the device, or remember the choice of the user
+- [Icons](/guides/icons): find an icon, and use one of your own
+- [Languages](/guides/languages): change the language, or a single text
+- [Forms](/guides/forms): values, errors and validation
+- [Accessibility](/guides/accessibility): what is left to your application

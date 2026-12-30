@@ -23,6 +23,8 @@ export const nav: DefaultTheme.NavItem[] = [
     link: '/getting-started/introduction',
     activeMatch: '/getting-started/',
   },
+  { text: 'Guides', link: '/guides/colors', activeMatch: '/guides/' },
+  { text: 'Tokens', link: '/tokens/overview', activeMatch: '/tokens/' },
   {
     text: `v${PROJECT.VERSION}`,
     items: [

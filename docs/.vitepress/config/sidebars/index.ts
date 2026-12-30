@@ -16,7 +16,11 @@
 
 import type { DefaultTheme } from 'vitepress';
 import { gettingStartedSidebar } from './getting-started';
+import { guidesSidebar } from './guides';
+import { tokensSidebar } from './tokens';
 
 export const sidebar: DefaultTheme.SidebarMulti = {
   ...gettingStartedSidebar,
+  ...guidesSidebar,
+  ...tokensSidebar,
 };

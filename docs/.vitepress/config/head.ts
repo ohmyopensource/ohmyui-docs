@@ -19,6 +19,18 @@
 import type { HeadConfig, TransformContext } from 'vitepress';
 import { PROJECT, SITE } from '../constants';
 
+/**
+ * Script that keeps the `dark-theme` class of the design tokens next to the
+ * `dark` class of VitePress, before the page is drawn and at every change.
+ */
+const DARK_THEME_SCRIPT = `(() => {
+  const root = document.documentElement;
+  const sync = () =>
+    root.classList.toggle('dark-theme', root.classList.contains('dark'));
+  sync();
+  new MutationObserver(sync).observe(root, { attributeFilter: ['class'] });
+})();`;
+
 /** Tags of every page. */
 export const head: HeadConfig[] = [
   ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
@@ -29,6 +41,7 @@ export const head: HeadConfig[] = [
   ['meta', { property: 'og:locale', content: 'en_US' }],
   ['meta', { property: 'og:image', content: `${SITE.URL}${SITE.LOGO}` }],
   ['meta', { name: 'twitter:card', content: 'summary' }],
+  ['script', {}, DARK_THEME_SCRIPT],
 ];
 
 /**
