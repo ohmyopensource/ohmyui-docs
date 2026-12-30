@@ -1,0 +1,288 @@
+/**
+ * Written in 2026 by The OhMyOpenSource! Authors
+ *
+ * To the extent possible under law, the authors have dedicated all copyright
+ * and related and neighboring rights to this file to the public domain
+ * worldwide. This file is distributed without any warranty. See
+ * https://creativecommons.org/publicdomain/zero/1.0/.
+ *
+ * SPDX-License-Identifier: CC0-1.0
+ */
+
+/**
+ * @file api-web.mjs
+ * @description Options of the Angular and React components, read from their
+ * source code with the TypeScript compiler.
+ */
+
+import { createRequire } from 'node:module';
+import { join } from 'node:path';
+
+/**
+ * Something that a component takes or tells, as the tables show it.
+ *
+ * @typedef {object} Option
+ * @property {string} name Its name.
+ * @property {string} type Its type, as code.
+ * @property {string[] | null} values Its values, when they are a short list.
+ * @property {string | null} initial Its value when it is left out, as code.
+ * @property {boolean} isRequired Whether it cannot be left out.
+ * @property {string} doc What it does.
+ */
+
+/**
+ * A component of a platform.
+ *
+ * @typedef {object} Component
+ * @property {string} name Name to import.
+ * @property {string | null} tag Selector in Angular.
+ * @property {Option[]} options What it takes.
+ * @property {Option[]} events What it tells.
+ * @property {{ name: string, doc: string, options: Option[] }[]} types Objects
+ * that its options take.
+ */
+
+/**
+ * Reads the components of the two web libraries.
+ *
+ * @param {string} ohmyui Folder of the ohmyui repository.
+ * @param {string[]} names Names of the components, such as `Button`.
+ * @returns {{ angular: Map<string, Component>, react: Map<string, Component> }}
+ */
+export function readWebApi(ohmyui, names) {
+  const ts = createRequire(join(ohmyui, 'package.json'))('typescript');
+  const packages = join(ohmyui, 'packages').replaceAll('\\', '/');
+  const entries = {
+    angular: `${packages}/ohmyui-angular/src/index.ts`,
+    react: `${packages}/ohmyui-react/src/index.ts`,
+  };
+  const program = ts.createProgram(Object.values(entries), {
+    target: ts.ScriptTarget.ES2022,
+    module: ts.ModuleKind.ESNext,
+    moduleResolution: ts.ModuleResolutionKind.Bundler,
+    jsx: ts.JsxEmit.ReactJSX,
+    experimentalDecorators: true,
+    strict: true,
+    skipLibCheck: true,
+    noEmit: true,
+    paths: {
+      '@ohmyopensource/ohmyui-core-js': [
+        `${packages}/ohmyui-core-js/src/index.ts`,
+      ],
+    },
+  });
+  const checker = program.getTypeChecker();
+
+  /** Exported symbols of a library, by name. */
+  const exportsOf = (path) => {
+    const module = checker.getSymbolAtLocation(program.getSourceFile(path));
+    return new Map(
+      checker
+        .getExportsOfModule(module)
+        .map((symbol) => [symbol.name, original(symbol)]),
+    );
+  };
+
+  /** Symbol that an import or an export stands for. */
+  const original = (symbol) =>
+    symbol.flags & ts.SymbolFlags.Alias
+      ? checker.getAliasedSymbol(symbol)
+      : symbol;
+
+  /** Whether a declaration is in the packages, and not in a dependency. */
+  const isOwn = (node) => {
+    const path = node.getSourceFile().fileName;
+    return path.startsWith(packages) && !path.includes('/node_modules/');
+  };
+
+  const docOf = (symbol) =>
+    ts.displayPartsToString(symbol.getDocumentationComment(checker));
+
+  const codeOf = (node) => node.getText().replace(/\s+/g, ' ');
+
+  /** Declaration of the type that a node names, when it is in the packages. */
+  const declarationOf = (node) => {
+    const symbol = checker.getSymbolAtLocation(node.typeName);
+    return symbol && original(symbol).declarations?.find(isOwn);
+  };
+
+  /** Values of a type made only of literals and `null`, or null. */
+  const valuesOf = (node) => {
+    if (ts.isParenthesizedTypeNode(node)) return valuesOf(node.type);
+    if (ts.isUnionTypeNode(node)) {
+      const lists = node.types.map(valuesOf);
+      return lists.includes(null) ? null : lists.flat();
+    }
+    if (ts.isLiteralTypeNode(node)) {
+      return [
+        ts.isStringLiteral(node.literal) ? node.literal.text : codeOf(node),
+      ];
+    }
+    if (!ts.isTypeReferenceNode(node)) return null;
+    const declaration = declarationOf(node);
+    return declaration && ts.isTypeAliasDeclaration(declaration)
+      ? valuesOf(declaration.type)
+      : null;
+  };
+
+  /** Objects of the packages that a type names, also inside other types. */
+  const objectsOf = (node, found = new Map()) => {
+    const visit = (child) => {
+      if (ts.isTypeReferenceNode(child)) {
+        const declaration = declarationOf(child);
+        if (declaration && ts.isInterfaceDeclaration(declaration)) {
+          const { text } = declaration.name;
+          if (!found.has(text)) {
+            const options = fieldsOf(declaration.name);
+            found.set(text, {
+              name: text,
+              doc: docOf(checker.getSymbolAtLocation(declaration.name)),
+              options: options.map(({ option }) => option),
+            });
+            for (const { type } of options) if (type) objectsOf(type, found);
+          }
+        } else if (declaration && ts.isTypeAliasDeclaration(declaration)) {
+          visit(declaration.type);
+        }
+      }
+      ts.forEachChild(child, visit);
+    };
+    visit(node);
+    return found;
+  };
+
+  /** An option, from the node of its type or, without one, from its symbol. */
+  const optionOf = (symbol, type, rest) => {
+    const at = symbol.declarations[0];
+    const inferred = checker.getTypeOfSymbolAtLocation(symbol, at);
+    return {
+      name: symbol.name,
+      type: type ? codeOf(type) : checker.typeToString(inferred),
+      values: type ? valuesOf(type) : null,
+      initial: null,
+      isRequired: false,
+      doc: docOf(symbol),
+      ...rest,
+    };
+  };
+
+  /** Fields of an interface, with the node of their type. */
+  const fieldsOf = (name) =>
+    checker
+      .getDeclaredTypeOfSymbol(checker.getSymbolAtLocation(name))
+      .getProperties()
+      .filter((symbol) => symbol.declarations?.some(isOwn))
+      .map((symbol) => {
+        const { type } = symbol.declarations[0];
+        const isRequired = !(symbol.flags & ts.SymbolFlags.Optional);
+        return { type, option: optionOf(symbol, type, { isRequired }) };
+      });
+
+  /** Arguments of a decorator of a declaration, or null without it. */
+  const decoratorOf = (node, name) => {
+    const list = ts.canHaveDecorators(node) ? ts.getDecorators(node) : null;
+    const call = list
+      ?.map(({ expression }) => expression)
+      .find(
+        (expression) =>
+          ts.isCallExpression(expression) &&
+          codeOf(expression.expression) === name,
+      );
+    return call?.arguments ?? null;
+  };
+
+  /** Value of a property of an object literal, or null. */
+  const propertyOf = (node, name) =>
+    (node && ts.isObjectLiteralExpression(node)
+      ? node.properties.find((property) => property.name?.getText() === name)
+      : null
+    )?.initializer ?? null;
+
+  const textOf = (node) =>
+    node && ts.isStringLiteralLike(node) ? node.text : null;
+
+  /** Angular component or directive. */
+  const angularOf = (symbol) => {
+    const node = symbol.declarations.find(ts.isClassDeclaration);
+    const [settings] =
+      decoratorOf(node, 'Component') ?? decoratorOf(node, 'Directive');
+    const component = {
+      name: symbol.name,
+      tag: textOf(propertyOf(settings, 'selector')),
+      options: [],
+      events: [],
+      types: new Map(),
+    };
+    const members = checker.getDeclaredTypeOfSymbol(symbol).getProperties();
+    for (const member of members) {
+      const declaration = member.declarations?.find(isOwn);
+      if (!declaration) continue;
+      const input = decoratorOf(declaration, 'Input');
+      const output = decoratorOf(declaration, 'Output');
+      const [argument] = input ?? output ?? [];
+      const name =
+        textOf(argument) ??
+        textOf(propertyOf(argument, 'alias')) ??
+        member.name;
+      if (input) {
+        const type = declaration.type ?? declaration.parameters?.[0]?.type;
+        const { initializer } = declaration;
+        component.options.push(
+          optionOf(member, type, {
+            name,
+            initial: initializer ? codeOf(initializer) : null,
+            isRequired: propertyOf(argument, 'required') !== null,
+          }),
+        );
+        if (type) objectsOf(type, component.types);
+      } else if (output) {
+        const type = declaration.initializer.typeArguments?.[0];
+        component.events.push(optionOf(member, type, { name, values: null }));
+        if (type) objectsOf(type, component.types);
+      }
+    }
+    return { ...component, types: [...component.types.values()] };
+  };
+
+  /** React component, with the interface of its props. */
+  const reactOf = (symbol, props) => {
+    const pattern = symbol.valueDeclaration?.parameters?.[0]?.name;
+    const initials = new Map(
+      pattern && ts.isObjectBindingPattern(pattern)
+        ? pattern.elements
+            .filter(({ initializer }) => initializer)
+            .map(({ name, propertyName, initializer }) => [
+              (propertyName ?? name).getText(),
+              codeOf(initializer),
+            ])
+        : [],
+    );
+    const fields = fieldsOf(props.declarations.find(isOwn).name);
+    const types = new Map();
+    for (const { type } of fields) objectsOf(type, types);
+    const options = fields.map(({ option }) => ({
+      ...option,
+      initial: initials.get(option.name) ?? null,
+    }));
+    const isEvent = ({ name }) => /^on[A-Z]/.test(name);
+    return {
+      name: symbol.name,
+      tag: null,
+      options: options.filter((option) => !isEvent(option)),
+      events: options.filter(isEvent),
+      types: [...types.values()],
+    };
+  };
+
+  const angular = exportsOf(entries.angular);
+  const react = exportsOf(entries.react);
+  const api = { angular: new Map(), react: new Map() };
+  for (const name of names) {
+    const symbol =
+      angular.get(`${name}Component`) ?? angular.get(`${name}Directive`);
+    if (symbol) api.angular.set(name, angularOf(symbol));
+    const props = react.get(`${name}Props`);
+    if (props) api.react.set(name, reactOf(react.get(name), props));
+  }
+  return api;
+}

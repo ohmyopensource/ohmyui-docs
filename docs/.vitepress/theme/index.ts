@@ -21,14 +21,21 @@ import '@fontsource-variable/outfit';
 import '@fontsource-variable/quicksand';
 import './tokens/variables.css';
 import './tokens/theme-dark.css';
+import '../generated/components.css';
 import './custom.css';
+import Example from './components/Example.vue';
+import PlatformTabs from './components/PlatformTabs.vue';
 import TokenPalette from './components/TokenPalette.vue';
 import TokenTable from './components/TokenTable.vue';
 import TypeScale from './components/TypeScale.vue';
+import { usePlatform } from './platform';
 
 export default {
   extends: DefaultTheme,
+  setup: usePlatform,
   enhanceApp({ app }) {
+    app.component('Example', Example);
+    app.component('PlatformTabs', PlatformTabs);
     app.component('TokenPalette', TokenPalette);
     app.component('TokenTable', TokenTable);
     app.component('TypeScale', TypeScale);

@@ -59,6 +59,15 @@
   --vp-c-brand-2: var(--ohmyui-color-primary-200);
 }
 
+/* Navigation */
+@media (min-width: 768px) and (max-width: 959px) {
+  /* Leave only the icon of the search: the menu needs the space. */
+  .VPNavBar .DocSearch-Button .DocSearch-Button-Placeholder,
+  .VPNavBar .DocSearch-Button .DocSearch-Button-Keys {
+    display: none;
+  }
+}
+
 /* Headings */
 .VPHero .name,
 .VPHero .text,

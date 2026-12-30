@@ -1,0 +1,198 @@
+/**
+ * Written in 2026 by The OhMyOpenSource! Authors
+ *
+ * To the extent possible under law, the authors have dedicated all copyright
+ * and related and neighboring rights to this file to the public domain
+ * worldwide. This file is distributed without any warranty. See
+ * https://creativecommons.org/publicdomain/zero/1.0/.
+ *
+ * SPDX-License-Identifier: CC0-1.0
+ */
+
+/**
+ * @file api-flutter.mjs
+ * @description Options of the Flutter widgets, read from their source code. It
+ * reads the way in which OhMyUI! writes Dart: a doc comment above each class,
+ * field and value, and constructors with one parameter in each line.
+ */
+
+import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+
+/** Doc comment above a declaration, with the spaces of its lines. */
+const DOC = String.raw`((?:^[ \t]*///.*\n)*)`;
+
+/** Annotations between a doc comment and its declaration. */
+const ANNOTATIONS = String.raw`(?:^[ \t]*@\w+.*\n)*`;
+
+/**
+ * Reads the widgets.
+ *
+ * @param {string} ohmyui Folder of the ohmyui repository.
+ * @param {string[]} names Names of the components, such as `Button`.
+ * @returns {Map<string, import('./api-web.mjs').Component>} The widgets.
+ */
+export function readFlutterApi(ohmyui, names) {
+  const folder = join(ohmyui, 'packages/ohmyui_flutter/lib/src');
+  const sources = readdirSync(folder, { recursive: true })
+    .filter((file) => file.endsWith('.dart'))
+    .sort()
+    .map((file) => readFileSync(join(folder, file), 'utf8'))
+    .map((source) => source.replaceAll('\r\n', '\n'));
+  const enums = new Map(sources.flatMap(readEnums));
+  const classes = new Map(sources.flatMap(readClasses));
+
+  /** Field of a class, or of the one that it extends. */
+  const fieldOf = (dartClass, name) =>
+    dartClass &&
+    (dartClass.fields.get(name) ??
+      fieldOf(classes.get(dartClass.parent), name));
+
+  /** Parameters of the constructor of a class, as options. */
+  const optionsOf = (dartClass) =>
+    dartClass.parameters
+      .filter(({ name }) => name !== 'key')
+      .map(({ name, isRequired, initial }) => {
+        const field = fieldOf(dartClass, name);
+        if (!field) throw new Error(`${dartClass.name}: no field ${name}`);
+        return {
+          name,
+          type: field.type,
+          values: enums.get(field.type.replace(/\?$/, '')) ?? null,
+          initial: initial ?? (isRequired ? null : 'null'),
+          isRequired,
+          doc: field.doc,
+        };
+      });
+
+  /** Classes of the package that some options take. */
+  const typesOf = (options, found = new Map()) => {
+    for (const [name] of options.flatMap(({ type }) => [
+      ...type.matchAll(/Ohmyui\w+/g),
+    ])) {
+      const dartClass = classes.get(name);
+      if (!dartClass || dartClass.isWidget || found.has(name)) continue;
+      const fields = optionsOf(dartClass);
+      found.set(name, { name, doc: dartClass.doc, options: fields });
+      typesOf(fields, found);
+    }
+    return found;
+  };
+
+  const widgets = new Map();
+  for (const name of names) {
+    const dartClass = classes.get(`Ohmyui${name}`);
+    if (!dartClass) continue;
+    const options = optionsOf(dartClass);
+    const isEvent = (option) => /^on[A-Z]/.test(option.name);
+    widgets.set(name, {
+      name: dartClass.name,
+      tag: null,
+      options: options.filter((option) => !isEvent(option)),
+      events: options.filter(isEvent),
+      types: [...typesOf(options).values()],
+    });
+  }
+  return widgets;
+}
+
+/** Text of a doc comment. */
+function docText(comment) {
+  return comment.replace(/^[ \t]*\/\/\/ ?/gm, '').trim();
+}
+
+/** Text between a bracket and the one that closes it. */
+function insideOf(source, start) {
+  let depth = 0;
+  for (let index = start; index < source.length; index += 1) {
+    if ('([{'.includes(source[index])) depth += 1;
+    if (')]}'.includes(source[index])) depth -= 1;
+    if (depth === 0) return source.slice(start + 1, index);
+  }
+  throw new Error(`No end for ${source.slice(start, start + 40)}`);
+}
+
+/** Parts of a text between the commas that are not inside brackets. */
+function partsOf(text) {
+  const parts = [''];
+  let depth = 0;
+  for (const character of text) {
+    if ('([{<'.includes(character)) depth += 1;
+    if (')]}>'.includes(character)) depth -= 1;
+    if (character === ',' && depth === 0) parts.push('');
+    else parts[parts.length - 1] += character;
+  }
+  return parts.map((part) => part.trim()).filter((part) => part !== '');
+}
+
+/** Enums of a source file, as `[name, values]`. */
+function readEnums(source) {
+  return [...source.matchAll(/^enum (\w+)[^{]*\{/gm)].map((match) => {
+    const body = insideOf(source, match.index + match[0].length - 1);
+    const [values] = body.replace(/^\s*\/\/.*$/gm, '').split(';');
+    return [match[1], partsOf(values).map((value) => /^\w+/.exec(value)[0])];
+  });
+}
+
+/** Public classes of a source file, as `[name, class]`. */
+function readClasses(source) {
+  const pattern = new RegExp(
+    String.raw`${DOC}${ANNOTATIONS}^(?:\w+ )*class (Ohmyui\w+)([^{]*)\{`,
+    'gm',
+  );
+  return [...source.matchAll(pattern)].map((match) => {
+    const [text, doc, name, heading] = match;
+    const body = insideOf(source, match.index + text.length - 1);
+    const parent = /extends (\w+)/.exec(heading)?.[1] ?? '';
+    return [
+      name,
+      {
+        name,
+        doc: docText(doc),
+        parent,
+        isWidget: /Widget|Theme/.test(parent),
+        parameters: readParameters(body, name),
+        fields: readFields(body),
+      },
+    ];
+  });
+}
+
+/** Parameters of the main constructor of a class. */
+function readParameters(body, name) {
+  const match = new RegExp(String.raw`^  (?:const )?${name}\(`, 'm').exec(body);
+  if (!match) return [];
+  const text = insideOf(body, match.index + match[0].length - 1);
+  return partsOf(text)
+    .flatMap((part) =>
+      /^[[{]/.test(part) ? partsOf(part.slice(1, -1)) : [part],
+    )
+    .map((part) => {
+      const [, required, target, initial] =
+        /^(required )?(?:[\w<>?, ]+ )?(?:this\.|super\.)?(\w+)(?:\s*=\s*([^]+))?$/.exec(
+          part,
+        ) ?? [];
+      if (!target) throw new Error(`${name}: unknown parameter ${part}`);
+      const isPositional =
+        !text.trim().startsWith('{') && text.startsWith(part);
+      return {
+        name: target.replace(/^_/, ''),
+        isRequired: Boolean(required) || isPositional,
+        initial: initial?.replace(/\s+/g, ' ') ?? null,
+      };
+    });
+}
+
+/** Fields of a class, by name. */
+function readFields(body) {
+  const pattern = new RegExp(
+    String.raw`${DOC}${ANNOTATIONS}^  final ([^;=]+?) _?(\w+);`,
+    'gm',
+  );
+  return new Map(
+    [...body.matchAll(pattern)].map(([, doc, type, name]) => [
+      name,
+      { type: type.replace(/\s+/g, ' '), doc: docText(doc) },
+    ]),
+  );
+}
