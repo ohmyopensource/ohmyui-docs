@@ -1,31 +1,45 @@
-# OhMyUI! Docs
+# OhMyUI! - Documentation
 
-This repository contains the **official documentation for OhMyUI!**, the open source design system by **OhMyOpenSource!** .
+Documentation of OhMyUI!: setup, design tokens, components and contributor guides for Angular, React and Flutter.
 
-> **Note:** This repository does not contain source code or components. For the actual library, see the OhMyUI! repository.
+## What it is
 
-## What's inside
+This repository holds the documentation site of [OhMyUI!](https://github.com/ohmyopensource/ohmyui), the design system of OhMyOpenSource!, published at [docs.ui.ohmyopensource.org](https://docs.ui.ohmyopensource.org). The site is built with [VitePress](https://vitepress.dev) from the Markdown files of the `docs` folder. The source code of the components is in the [ohmyui](https://github.com/ohmyopensource/ohmyui) repository.
 
-- **Getting started** - installation, setup and first component
-- **Tokens** - colors, spacing, typography reference
-- **Components** - usage guide for every component
-- **Guides** - step by step tutorials for contributors
-- **Technologies** - deep dives into Style Dictionary, Storybook, Nx and VitePress
+| Folder                 | Contents                                                                 |
+| ---------------------- | ------------------------------------------------------------------------ |
+| `docs/getting-started` | What OhMyUI! is and how to install it in Angular, React and Flutter      |
+| `docs/public`          | Files served as they are, such as the logo                               |
+| `docs/.vitepress`      | Configuration of the site: names and links, navigation, sidebars, colors |
 
-## Documentation site
+## Getting started
 
-The documentation is published at:
-[docs.ui.ohmyopensource.org](https://docs.ui.ohmyopensource.org) _(coming soon)_
+Requirements: Node.js 26 and pnpm 12.
 
-## Repositories
+```bash
+pnpm install
+pnpm docs:dev
+```
 
-| Repository                                                   | Description                         |
-| ------------------------------------------------------------ | ----------------------------------- |
-| [ohmyui](https://github.com/ohmyopensource/ohmyui)           | Source code - tokens and components |
-| [ohmyui-docs](https://github.com/ohmyopensource/ohmyui-docs) | This repository - documentation     |
+The second command starts the site at `http://localhost:5173` and updates it while the files change.
 
-## Guidelines
+## Running the checks
 
-For contribution rules, commit conventions and organizational standards:
+```bash
+pnpm format:check
+pnpm docs:build
+```
 
-[OhMyOpenSource! Guidelines](https://github.com/ohmyopensource/ohmyopensource-guidelines)
+The first command checks the formatting of every file with Prettier, and `pnpm format` corrects it. The second builds the site in `dist`, and fails when a page links to one that does not exist. `pnpm docs:preview` serves the built site.
+
+## Publishing
+
+`dev` holds the documentation of the next version of OhMyUI!, `main` the one of the released version. Vercel publishes `main` on the site, and builds a preview of every other branch.
+
+## Contributing
+
+Read the [OhMyOpenSource! guidelines](https://github.com/ohmyopensource/ohmyopensource-guidelines) and open the pull request against `dev`. Every page has a link that opens its file on GitHub.
+
+## License
+
+[CC0 1.0 Universal](LICENSE). OhMyUI! itself is released under the [Mozilla Public License 2.0](https://github.com/ohmyopensource/ohmyui/blob/main/LICENSE).

@@ -1,61 +1,149 @@
-/* ============================================================
-   OhMyUI! Docs - VitePress Custom Theme
-   ============================================================ */
+/**
+ * Written in 2026 by The OhMyOpenSource! Authors
+ *
+ * To the extent possible under law, the authors have dedicated all copyright
+ * and related and neighboring rights to this file to the public domain
+ * worldwide. This file is distributed without any warranty. See
+ * https://creativecommons.org/publicdomain/zero/1.0/.
+ *
+ * SPDX-License-Identifier: CC0-1.0
+ */
 
-/* ── Brand colors ── */
+/**
+ * @file custom.css
+ * @description Style of the site: the variables and the parts of the default
+ * theme of VitePress with the look of OhMyUI!.
+ */
+
+/* Fonts */
 :root {
-  --vp-c-brand-1: #3451b2;
-  --vp-c-brand-2: #3a5ccc;
-  --vp-c-brand-3: #5672cd;
-  --vp-c-brand-soft: rgba(52, 81, 178, 0.14);
+  --site-font-family-heading: 'Outfit Variable', system-ui, sans-serif;
+  --vp-font-family-base: 'Quicksand Variable', system-ui, sans-serif;
+  --vp-font-family-mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
+    'Courier New', monospace;
+}
 
-  /* Home hero gradient */
-  --vp-home-hero-name-color: transparent;
-  --vp-home-hero-name-background: linear-gradient(
-    135deg,
-    #3451b2 0%,
-    #00b4d8 100%
+/* Colors */
+:root {
+  --vp-c-bg: var(--ohmyui-color-neutral-0);
+  --vp-c-bg-alt: var(--ohmyui-color-surface-default);
+  --vp-c-bg-elv: var(--ohmyui-color-neutral-0);
+  --vp-c-bg-soft: var(--ohmyui-color-surface-default);
+
+  --vp-c-text-1: var(--ohmyui-color-text-default);
+  --vp-c-text-2: var(--ohmyui-color-text-muted);
+  --vp-c-text-3: var(--ohmyui-color-text-subtle);
+
+  --vp-c-border: var(--ohmyui-color-border-strong);
+  --vp-c-divider: var(--ohmyui-color-border-default);
+  --vp-c-gutter: var(--ohmyui-color-border-default);
+
+  --vp-c-brand-1: var(--ohmyui-color-primary-strong);
+  --vp-c-brand-2: var(--ohmyui-color-primary-800);
+  --vp-c-brand-3: var(--ohmyui-color-primary-strong);
+  --vp-c-brand-soft: color-mix(
+    in srgb,
+    var(--ohmyui-color-primary-500) 16%,
+    transparent
   );
-  --vp-home-hero-image-background-image: radial-gradient(
-    ellipse at 50% 50%,
-    #3451b230 0%,
-    transparent 70%
-  );
-  --vp-home-hero-image-filter: blur(44px);
+
+  --vp-button-brand-text: var(--ohmyui-color-primary-on-strong);
+  --vp-button-brand-hover-text: var(--ohmyui-color-primary-on-strong);
+  --vp-button-brand-active-text: var(--ohmyui-color-primary-on-strong);
 }
 
 .dark {
-  --vp-c-brand-1: #6b8cff;
-  --vp-c-brand-2: #7e9dff;
-  --vp-c-brand-3: #91acff;
-  --vp-c-brand-soft: rgba(107, 140, 255, 0.16);
+  --vp-c-bg: var(--ohmyui-color-surface-subtle);
+  --vp-c-bg-elv: var(--ohmyui-color-surface-default);
+  --vp-c-brand-2: var(--ohmyui-color-primary-200);
 }
 
-/* ── Sidebar ── */
-.VPSidebarItem.level-0 > .item > .text {
+/* Headings */
+.VPHero .name,
+.VPHero .text,
+.VPFeature .title,
+.VPNavBarTitle .title,
+.VPSidebarItem.level-0 > .item > .text,
+.vp-doc :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--site-font-family-heading);
+}
+
+/* Body text */
+.vp-doc :is(p, li, td, summary),
+.VPHero .tagline,
+.VPFeature .details {
+  font-weight: 500;
+}
+
+.vp-doc strong {
   font-weight: 700;
-  letter-spacing: 0.02em;
 }
 
-/* ── Scrollbar (Webkit) ── */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: var(--vp-c-divider);
-  border-radius: 3px;
+/* Home */
+:root {
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(
+    135deg,
+    var(--ohmyui-color-primary-strong),
+    var(--ohmyui-color-secondary-strong)
+  );
+  --vp-home-hero-image-background-image: linear-gradient(
+    135deg,
+    var(--ohmyui-color-primary-300),
+    var(--ohmyui-color-secondary-300)
+  );
+  --vp-home-hero-image-filter: blur(64px);
 }
 
-/* ── Code blocks ── */
+.dark {
+  --vp-home-hero-image-background-image: linear-gradient(
+    135deg,
+    var(--ohmyui-color-primary-light),
+    var(--ohmyui-color-primary-dark)
+  );
+}
+
+.VPHero .actions .action .VPButton {
+  border-radius: var(--ohmyui-radius-md);
+}
+
+.VPFeatures .items .VPFeature {
+  border-color: var(--ohmyui-color-border-default);
+  border-radius: var(--ohmyui-radius-lg);
+}
+
+.VPFeatures .items .VPFeature.link:hover {
+  border-color: var(--ohmyui-color-primary-strong);
+}
+
+.VPFeatures .items .VPFeature .icon {
+  border-radius: var(--ohmyui-radius-md);
+  background: linear-gradient(
+    135deg,
+    var(--ohmyui-color-primary-light),
+    var(--ohmyui-color-primary-dark)
+  );
+  color: var(--ohmyui-color-primary-text);
+}
+
+.VPFeature .icon svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Code */
 .vp-doc div[class*='language-'] {
-  border-radius: 10px;
+  border-radius: var(--ohmyui-radius-md);
 }
 
-/* ── Badges in nav ── */
-.VPBadge {
-  font-size: 11px;
+/* Focus */
+:is(a, button):focus-visible {
+  outline: 3px solid var(--ohmyui-color-primary-focus);
+  outline-offset: 2px;
 }
