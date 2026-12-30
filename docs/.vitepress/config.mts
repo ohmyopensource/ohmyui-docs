@@ -14,7 +14,7 @@
  * @description VitePress configuration of the site.
  */
 
-import { defineConfig } from 'vitepress';
+import { defineConfig, postcssIsolateStyles } from 'vitepress';
 import {
   docFooter,
   editLink,
@@ -39,6 +39,17 @@ export default defineConfig({
 
   head,
   transformHead: pageHead,
+
+  vite: {
+    css: {
+      postcss: {
+        plugins: [
+          // Keep the styles of the site out of the examples.
+          postcssIsolateStyles({ includeFiles: [/base\.css/, /vp-doc\.css/] }),
+        ],
+      },
+    },
+  },
 
   themeConfig: {
     logo: SITE.LOGO,
