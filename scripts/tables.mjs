@@ -64,16 +64,18 @@ export function tablesOf(names, api) {
 
 /** Table of the options of a component, or of the fields of an object. */
 function table(title, options, platform) {
-  const rows = options.map(
-    ({ name, type, values, initial, isRequired, doc }) => [
+  const rows = options.map((option) => {
+    const { name, type, values, isRequired, doc } = option;
+    const initial = initialOf(option.initial ?? '');
+    return [
       code(name),
       values
         ? values.map((value) => code(valueOf(value, platform))).join(' ')
         : code(type),
-      isRequired ? 'Required' : initial ? code(initialOf(initial)) : '',
+      isRequired ? 'Required' : initial && code(initial),
       textOf(doc),
-    ],
-  );
+    ];
+  });
   return markdownTable([title, 'Type', 'Default', 'Description'], rows);
 }
 
@@ -99,8 +101,12 @@ function valueOf(value, platform) {
   return platform === 'flutter' ? `.${value}` : value;
 }
 
-/** Default value, without the quotes of a text and the class of an enum. */
+/**
+ * Default value, without the quotes of a text and the class of an enum. A text
+ * with a counter inside, such as an id, is not a value to show.
+ */
 function initialOf(code) {
+  if (code.startsWith('`')) return '';
   return code
     .replace(/^'(.+)'$/, '$1')
     .replace(/^Ohmyui\w+\.(\w+)$/, '.$1')

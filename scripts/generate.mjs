@@ -79,4 +79,4 @@ mkdirSync(OUTPUT, { recursive: true });
 for (const [name, content] of Object.entries(files)) {
   writeFileSync(join(OUTPUT, name), content);
 }
-console.log(`Wrote ${pages.length} components: ${names.join(', ')}`);
+console.log(`Wrote ${pages.length} pages: ${names.join(', ')}`);

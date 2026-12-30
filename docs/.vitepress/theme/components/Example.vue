@@ -20,8 +20,11 @@ withDefaults(
   defineProps<{
     /** HTML of the example, which `pnpm docs:generate` writes. */
     html: string;
-    /** Whether the items keep their width, or share the one of the page. */
-    layout?: 'row' | 'columns';
+    /**
+     * Place of the items: in a row with their own width, in columns, or one
+     * below the other with the width of a form.
+     */
+    layout?: 'row' | 'columns' | 'stack';
   }>(),
   { layout: 'row' },
 );
@@ -65,6 +68,13 @@ withDefaults(
   justify-content: center;
   justify-items: center;
   gap: 16px;
+}
+
+.example--stack {
+  display: grid;
+  grid-template-columns: minmax(0, 360px);
+  justify-content: center;
+  gap: 24px;
 }
 
 .example + .vp-code-group {
