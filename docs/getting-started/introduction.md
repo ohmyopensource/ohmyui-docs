@@ -44,3 +44,5 @@ Install OhMyUI! in your application:
 - [Flutter](./flutter)
 
 Then read the [guides](/guides/colors), and use the [design tokens](/tokens/overview) in your own components.
+
+To know why OhMyUI! is made this way, read the [decisions](/decisions/overview). To change it, see how to [contribute](/contributing/overview).

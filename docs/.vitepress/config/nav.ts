@@ -26,6 +26,14 @@ export const nav: DefaultTheme.NavItem[] = [
   { text: 'Guides', link: '/guides/colors', activeMatch: '/guides/' },
   { text: 'Tokens', link: '/tokens/overview', activeMatch: '/tokens/' },
   {
+    text: 'Project',
+    activeMatch: '/(decisions|contributing)/',
+    items: [
+      { text: 'Decisions', link: '/decisions/overview' },
+      { text: 'Contribute', link: '/contributing/overview' },
+    ],
+  },
+  {
     text: `v${PROJECT.VERSION}`,
     items: [
       { text: 'Changelog', link: `${PROJECT.URL}/blob/main/CHANGELOG.md` },
