@@ -11,6 +11,8 @@ This repository holds the documentation site of [OhMyUI!](https://github.com/ohm
 | `docs/getting-started` | What OhMyUI! is and how to install it in Angular, React and Flutter     |
 | `docs/guides`          | Colors and fonts, dark theme, icons, languages, forms and accessibility |
 | `docs/tokens`          | The design tokens, with their values and their names on every platform  |
+| `docs/decisions`       | The choices behind OhMyUI!, with their reasons and their costs          |
+| `docs/contributing`    | How to change a component, a token or a text of OhMyUI!                 |
 | `docs/public`          | Files served as they are, such as the logo                              |
 | `docs/.vitepress`      | Configuration of the site, and the components that draw the tokens      |
 

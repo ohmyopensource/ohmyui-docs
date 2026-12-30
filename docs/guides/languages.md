@@ -145,4 +145,4 @@ OhmyuiI18n(
 
 The dates stay in English, because their names and formats are part of the package. On the web the languages are the two of the library.
 
-The best way to add a language is to add it to OhMyUI!: it is one file of texts, `en.json` translated, and every platform gets it. Open an [issue](https://github.com/ohmyopensource/ohmyui/issues) to say which one.
+The best way to add a language is to add it to OhMyUI!, where every platform gets it. [Texts and languages](/contributing/texts#add-a-language) has the steps.
