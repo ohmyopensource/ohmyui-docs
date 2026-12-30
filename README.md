@@ -6,11 +6,13 @@ Documentation of OhMyUI!: setup, design tokens, components and contributor guide
 
 This repository holds the documentation site of [OhMyUI!](https://github.com/ohmyopensource/ohmyui), the design system of OhMyOpenSource!, published at [docs.ui.ohmyopensource.org](https://docs.ui.ohmyopensource.org). The site is built with [VitePress](https://vitepress.dev) from the Markdown files of the `docs` folder. The source code of the components is in the [ohmyui](https://github.com/ohmyopensource/ohmyui) repository.
 
-| Folder                 | Contents                                                                 |
-| ---------------------- | ------------------------------------------------------------------------ |
-| `docs/getting-started` | What OhMyUI! is and how to install it in Angular, React and Flutter      |
-| `docs/public`          | Files served as they are, such as the logo                               |
-| `docs/.vitepress`      | Configuration of the site: names and links, navigation, sidebars, colors |
+| Folder                 | Contents                                                                |
+| ---------------------- | ----------------------------------------------------------------------- |
+| `docs/getting-started` | What OhMyUI! is and how to install it in Angular, React and Flutter     |
+| `docs/guides`          | Colors and fonts, dark theme, icons, languages, forms and accessibility |
+| `docs/tokens`          | The design tokens, with their values and their names on every platform  |
+| `docs/public`          | Files served as they are, such as the logo                              |
+| `docs/.vitepress`      | Configuration of the site, and the components that draw the tokens      |
 
 ## Getting started
 
@@ -42,4 +44,4 @@ Read the [OhMyOpenSource! guidelines](https://github.com/ohmyopensource/ohmyopen
 
 ## License
 
-[CC0 1.0 Universal](LICENSE). OhMyUI! itself is released under the [Mozilla Public License 2.0](https://github.com/ohmyopensource/ohmyui/blob/main/LICENSE).
+[CC0 1.0 Universal](LICENSE). The stylesheets in `docs/.vitepress/theme/tokens` are a copy of the ones that OhMyUI! generates, released with it under the [Mozilla Public License 2.0](https://github.com/ohmyopensource/ohmyui/blob/main/LICENSE).

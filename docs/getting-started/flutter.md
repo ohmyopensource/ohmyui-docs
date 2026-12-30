@@ -138,3 +138,12 @@ OhmyuiTheme(brightness: Brightness.dark, child: const App());
 ```
 
 The widgets speak the language of the application: the one of its `supportedLocales` that the device asks for, between English and Italian. In any other language their texts are in English.
+
+## Next steps
+
+- [Colors and fonts](/guides/colors): give the components the look of your brand
+- [Dark theme](/guides/dark-theme): follow the device, or remember the choice of the user
+- [Icons](/guides/icons): find an icon, and use one of your own
+- [Languages](/guides/languages): change the language, or a single text
+- [Forms](/guides/forms): values, errors and validation
+- [Accessibility](/guides/accessibility): what is left to your application

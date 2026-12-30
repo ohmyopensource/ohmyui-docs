@@ -42,3 +42,5 @@ Install OhMyUI! in your application:
 - [Angular](./angular)
 - [React](./react)
 - [Flutter](./flutter)
+
+Then read the [guides](/guides/colors), and use the [design tokens](/tokens/overview) in your own components.
