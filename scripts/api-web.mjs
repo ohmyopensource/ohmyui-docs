@@ -201,6 +201,26 @@ export function readWebApi(ohmyui, names) {
   const textOf = (node) =>
     node && ts.isStringLiteralLike(node) ? node.text : null;
 
+  /**
+   * Value of an input when it is left out: its own, or the one of the field
+   * that its getter reads.
+   */
+  const initialOf = (member, { initializer }) => {
+    if (initializer) return codeOf(initializer);
+    const getter = member.declarations.find(ts.isGetAccessorDeclaration);
+    const [, name] =
+      /^\{ return this\.(\w+)(?:\(\))?; \}$/.exec(
+        getter ? codeOf(getter.body) : '',
+      ) ?? [];
+    const field = getter?.parent.members.find(
+      (other) => name && other.name?.getText() === name,
+    );
+    if (!field?.initializer) return null;
+    const [, value] =
+      /^signal(?:<.+>)?\((.*)\)$/.exec(codeOf(field.initializer)) ?? [];
+    return value ?? codeOf(field.initializer);
+  };
+
   /** Angular component or directive. */
   const angularOf = (symbol) => {
     const node = symbol.declarations.find(ts.isClassDeclaration);
@@ -226,11 +246,10 @@ export function readWebApi(ohmyui, names) {
         member.name;
       if (input) {
         const type = declaration.type ?? declaration.parameters?.[0]?.type;
-        const { initializer } = declaration;
         component.options.push(
           optionOf(member, type, {
             name,
-            initial: initializer ? codeOf(initializer) : null,
+            initial: initialOf(member, declaration),
             isRequired: propertyOf(argument, 'required') !== null,
           }),
         );

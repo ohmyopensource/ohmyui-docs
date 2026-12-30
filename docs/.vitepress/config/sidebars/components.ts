@@ -27,5 +27,17 @@ export const componentsSidebar: DefaultTheme.SidebarMulti = {
         { text: 'SpeedDial', link: '/components/speed-dial' },
       ],
     },
+    {
+      text: 'Forms',
+      items: [
+        { text: 'Input', link: '/components/input' },
+        { text: 'NumberInput', link: '/components/number-input' },
+        { text: 'Otp', link: '/components/otp' },
+        { text: 'Checkbox', link: '/components/checkbox' },
+        { text: 'RadioGroup', link: '/components/radio-group' },
+        { text: 'Switch', link: '/components/switch' },
+        { text: 'ToggleGroup', link: '/components/toggle-group' },
+      ],
+    },
   ],
 };
