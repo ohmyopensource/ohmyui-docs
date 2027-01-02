@@ -127,7 +127,7 @@ OhmyuiTheme(light: brandLight, dark: brandDark, child: const App());
 
 ## Keep the contrast
 
-A color is easy to read when it keeps these ratios. Check yours in both themes, for example with the [WebAIM contrast checker](https://webaim.org/resources/contrastchecker/). The green above keeps them all.
+A color is easy to read when it keeps these ratios, as the default ones do. Check yours in both themes, for example with the [WebAIM contrast checker](https://webaim.org/resources/contrastchecker/). The green above keeps them all.
 
 | Color       | On                                              | At least |
 | ----------- | ----------------------------------------------- | -------- |
