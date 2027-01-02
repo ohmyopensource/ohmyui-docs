@@ -10,7 +10,7 @@ The same components exist for Angular, React and Flutter, with the same look. A 
 
 ## What you get
 
-- **About 80 components**: actions, form fields, navigation, dialogs and notifications, tables and lists, media, chat.
+- **[About 80 components](/components/overview)**: actions, form fields, navigation, dialogs and notifications, tables and lists, media, chat.
 - **Two themes**, light and dark, both checked against the color contrast of [WCAG 2.2 AA](https://www.w3.org/TR/WCAG22/).
 - **Two languages**, English and Italian, for the texts that the components write and for the ones that only screen readers read.
 - **Design tokens** for colors, sizes and fonts. Every component reads them, so a change to a token reaches all of them.
@@ -43,6 +43,6 @@ Install OhMyUI! in your application:
 - [React](./react)
 - [Flutter](./flutter)
 
-Then read the [guides](/guides/colors), and use the [design tokens](/tokens/overview) in your own components.
+Then look at the [components](/components/overview), read the [guides](/guides/colors), and use the [design tokens](/tokens/overview) in your own components.
 
 To know why OhMyUI! is made this way, read the [decisions](/decisions/overview). To change it, see how to [contribute](/contributing/overview).

@@ -19,6 +19,10 @@ import type { DefaultTheme } from 'vitepress';
 export const componentsSidebar: DefaultTheme.SidebarMulti = {
   '/components/': [
     {
+      text: 'Components',
+      items: [{ text: 'Overview', link: '/components/overview' }],
+    },
+    {
       text: 'Actions',
       items: [
         { text: 'Button', link: '/components/button' },
@@ -111,6 +115,18 @@ export const componentsSidebar: DefaultTheme.SidebarMulti = {
         { text: 'Embed', link: '/components/embed' },
         { text: 'Carousel', link: '/components/carousel' },
         { text: 'Lightbox', link: '/components/lightbox' },
+      ],
+    },
+    {
+      text: 'Chat',
+      items: [
+        { text: 'ChatThread', link: '/components/chat-thread' },
+        { text: 'ChatMessage', link: '/components/chat-message' },
+        { text: 'ChatComposer', link: '/components/chat-composer' },
+        { text: 'ConversationItem', link: '/components/conversation-item' },
+        { text: 'Reactions', link: '/components/reactions' },
+        { text: 'TypingIndicator', link: '/components/typing-indicator' },
+        { text: 'RelativeTime', link: '/components/relative-time' },
       ],
     },
   ],

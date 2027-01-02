@@ -98,7 +98,13 @@ export function readWebApi(ohmyui, names) {
   const docOf = (symbol) =>
     ts.displayPartsToString(symbol.getDocumentationComment(checker));
 
-  const codeOf = (node) => node.getText().replace(/\s+/g, ' ');
+  /** Code of a node on one line, without the spaces of its line breaks. */
+  const codeOf = (node) =>
+    node
+      .getText()
+      .replace(/\s+/g, ' ')
+      .replace(/([([]) /g, '$1')
+      .replace(/,? ([)\]])/g, '$1');
 
   /** Declaration of the type that a node names, when it is in the packages. */
   const declarationOf = (node) => {
@@ -154,13 +160,23 @@ export function readWebApi(ohmyui, names) {
     return found;
   };
 
+  /** Node of a type, or of what it stands for when nobody can import it. */
+  const shownOf = (node) => {
+    const declaration = ts.isTypeReferenceNode(node) && declarationOf(node);
+    return declaration &&
+      ts.isTypeAliasDeclaration(declaration) &&
+      !(ts.getCombinedModifierFlags(declaration) & ts.ModifierFlags.Export)
+      ? declaration.type
+      : node;
+  };
+
   /** An option, from the node of its type or, without one, from its symbol. */
   const optionOf = (symbol, type, rest) => {
     const at = symbol.declarations[0];
     const inferred = checker.getTypeOfSymbolAtLocation(symbol, at);
     return {
       name: symbol.name,
-      type: type ? codeOf(type) : checker.typeToString(inferred),
+      type: type ? codeOf(shownOf(type)) : checker.typeToString(inferred),
       values: type ? valuesOf(type) : null,
       initial: null,
       isRequired: false,
@@ -245,7 +261,7 @@ export function readWebApi(ohmyui, names) {
    * that its getter reads.
    */
   const initialOf = (member, { initializer }) => {
-    if (initializer) return codeOf(initializer);
+    if (initializer) return valueOf(initializer);
     const getter = member.declarations.find(ts.isGetAccessorDeclaration);
     const [, name] =
       /^\{ return this\.(\w+)(?:\(\))?; \}$/.exec(

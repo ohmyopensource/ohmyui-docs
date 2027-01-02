@@ -1,0 +1,4 @@
+{
+  "basic": "<style>ohmyui-relative-time{display:inline}.ohmyui-relative-time{font:inherit;color:inherit;white-space:nowrap;font-variant-numeric:tabular-nums}</style><ohmyui-relative-time><time class=\"ohmyui-relative-time\" dateTime=\"2026-10-20T09:55:00.000Z\" title=\"October 20, 2026 at 9:55 AM\">5 minutes ago</time></ohmyui-relative-time>",
+  "formats": "<ohmyui-relative-time><time class=\"ohmyui-relative-time\" dateTime=\"2026-10-20T07:00:00.000Z\" title=\"October 20, 2026 at 7:00 AM\">3 hours ago</time></ohmyui-relative-time><ohmyui-relative-time><time class=\"ohmyui-relative-time\" dateTime=\"2026-10-20T07:00:00.000Z\" title=\"October 20, 2026 at 7:00 AM\">3 hr. ago</time></ohmyui-relative-time><ohmyui-relative-time><time class=\"ohmyui-relative-time\" dateTime=\"2026-10-20T07:00:00.000Z\" title=\"October 20, 2026 at 7:00 AM\">3h ago</time></ohmyui-relative-time>"
+}
