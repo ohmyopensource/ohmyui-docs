@@ -55,7 +55,8 @@ const pages = readdirSync(PAGES)
   .map((file) => {
     const text = readFileSync(join(PAGES, file), 'utf8');
     const source = text.replaceAll('\r\n', '\n');
-    const names = /^components: \[(.+)\]$/m.exec(source)?.[1].split(', ') ?? [];
+    const list = /^components:\s*\[([^\]]+)\]/m.exec(source)?.[1] ?? '';
+    const names = list.match(/\w+/g) ?? [];
     return { name: file.slice(0, -'.md'.length), source, names };
   })
   .filter(({ names }) => names.length > 0);

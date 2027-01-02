@@ -1,0 +1,20 @@
+<!--
+  Written in 2027 by The OhMyOpenSource! Authors
+
+  To the extent possible under law, the authors have dedicated all copyright
+  and related and neighboring rights to this file to the public domain
+  worldwide. This file is distributed without any warranty. See
+  https://creativecommons.org/publicdomain/zero/1.0/.
+
+  SPDX-License-Identifier: CC0-1.0
+-->
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <rect width="640" height="360" fill="#f3e6d4" />
+  <path d="M90 32h460v296H90z" fill="#9a6644" />
+  <path d="M106 48h428v76H106zM106 140h428v76H106zM106 232h428v76H106z" fill="#5b3826" />
+  <path d="M120 62h20v62h-20z M258 70h16v54h-16z M404 64h24v60h-24z M190 158h18v58h-18z M470 154h22v62h-22z M130 252h24v56h-24z M372 246h18v62h-18z" fill="#d9694f" />
+  <path d="M144 70h16v54h-16z M300 62h22v62h-22z M470 68h18v56h-18z M120 156h24v60h-24z M330 162h18v54h-18z M220 248h20v60h-20z M440 252h24v56h-24z" fill="#4f86b8" />
+  <path d="M166 66h24v58h-24z M326 74h14v50h-14z M230 154h20v62h-20z M400 160h24v56h-24z M160 256h16v52h-16z M300 248h22v60h-22z M500 250h16v58h-16z" fill="#e6b450" />
+  <path d="M206 64h18v60h-18z M360 68h20v56h-20z M504 62h16v62h-16z M150 164h18v52h-18z M364 156h20v60h-20z M256 254h18v54h-18z M408 246h18v62h-18z" fill="#6fa274" />
+</svg>

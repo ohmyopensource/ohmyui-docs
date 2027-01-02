@@ -1,0 +1,22 @@
+<!--
+  Written in 2027 by The OhMyOpenSource! Authors
+
+  To the extent possible under law, the authors have dedicated all copyright
+  and related and neighboring rights to this file to the public domain
+  worldwide. This file is distributed without any warranty. See
+  https://creativecommons.org/publicdomain/zero/1.0/.
+
+  SPDX-License-Identifier: CC0-1.0
+-->
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <rect width="240" height="240" fill="#f2d5c4" />
+  <path d="M64 112a56 60 0 0 1 112 0v68H64z" fill="#5b3826" />
+  <path d="M40 240c0-44 34-64 80-64s80 20 80 64z" fill="#4f86b8" />
+  <path d="M102 156h36v28a18 18 0 0 1-36 0z" fill="#dfa98a" />
+  <ellipse cx="120" cy="118" rx="40" ry="46" fill="#f0bfa0" />
+  <path d="M78 112c4-34 26-48 46-48s36 14 38 44c-26 0-46-8-56-24-4 14-14 24-28 28z" fill="#5b3826" />
+  <circle cx="105" cy="120" r="5" fill="#3a2a22" />
+  <circle cx="136" cy="120" r="5" fill="#3a2a22" />
+  <path d="M108 142q12 10 24 0" fill="none" stroke="#a8503f" stroke-width="4" stroke-linecap="round" />
+</svg>

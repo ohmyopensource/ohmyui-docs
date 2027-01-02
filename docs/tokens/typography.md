@@ -12,7 +12,7 @@ To use other fonts, see [Colors and fonts](/guides/colors#change-the-fonts).
 
 ## Styles
 
-The scale is the set of styles of the Text component: use Text, and the style comes ready. On the web a title grows with the page, from its smallest size to its largest one.
+The scale is the set of styles of the [Text](/components/text) component: use Text, and the style comes ready. On the web a title grows with the page, from its smallest size to its largest one.
 
 <TypeScale />
 

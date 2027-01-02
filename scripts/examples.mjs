@@ -19,7 +19,7 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
 
@@ -34,9 +34,22 @@ const SAMPLES = fileURLToPath(new URL('samples.mjs', import.meta.url));
 const EXAMPLE =
   /<Example :html="examples\.(\w+)"[^]*?(?:<!-- picture\n([^]*?)-->|```tsx \[React\]\n([^]*?)```)/g;
 
-/** States of Modal, which the effects change when it is in the page. */
-const MODAL_STATES =
-  /(const \[(?:rendered|entered), \w+\] = useState)\(false\)/g;
+/**
+ * Code of the components that waits for a browser, by file, and what a picture
+ * needs in its place: an open dialog, and images that have loaded.
+ */
+const IN_PICTURES = {
+  'modal.tsx': [
+    ['setRendered] = useState(false)', 'setRendered] = useState(true)'],
+    ['setEntered] = useState(false)', 'setEntered] = useState(true)'],
+    ['rendered ? (', 'visible ? ('],
+  ],
+  'image.tsx': [["result.state : 'loading'", "result.state : 'loaded'"]],
+  'lightbox.tsx': [
+    ['<dialog', '<dialog open={active}'],
+    ["status: OhmyuiLightboxImageStatus = 'loading'", "status = 'loaded'"],
+  ],
+};
 
 /** Title of a component in the stylesheet of the React library. */
 const STYLES_TITLE = /^\/\* (?:(ohmyui-[\w-]+)|(\w+) \(global\)): .+ \*\/$/gm;
@@ -56,19 +69,19 @@ export function examplesOf(source) {
   );
 }
 
-/** Opens a visible Modal at once, because a picture does not run the effects. */
-const openModal = {
-  name: 'open-modal',
+/** Changes the components of `IN_PICTURES` while they are read. */
+const withoutBrowser = {
+  name: 'without-browser',
   setup({ onLoad }) {
-    onLoad({ filter: /[\\/]modal\.tsx$/ }, ({ path }) => {
-      const source = readFileSync(path, 'utf8');
-      if (source.match(MODAL_STATES)?.length !== 2) {
-        throw new Error(`${path}: the states of the modal have changed`);
+    onLoad({ filter: /[\\/](?:modal|image|lightbox)\.tsx$/ }, ({ path }) => {
+      let contents = readFileSync(path, 'utf8');
+      for (const [code, changed] of IN_PICTURES[basename(path)]) {
+        if (!contents.includes(code)) {
+          throw new Error(`${path}: "${code}" is not there anymore`);
+        }
+        contents = contents.replace(code, changed);
       }
-      return {
-        contents: source.replaceAll(MODAL_STATES, '$1(Boolean(visible))'),
-        loader: 'tsx',
-      };
+      return { contents, loader: 'tsx' };
     });
   },
 };
@@ -138,7 +151,7 @@ export async function renderExamples(ohmyui, page, examples) {
       '@ohmyopensource/ohmyui-core-js': '../ohmyui-core-js/src/index.ts',
     },
     absWorkingDir: join(packages, 'ohmyui-react'),
-    plugins: [openModal],
+    plugins: [withoutBrowser],
   });
   const module = { exports: {} };
   new Function('module', 'exports', 'require', outputFiles[0].text)(
@@ -146,11 +159,14 @@ export async function renderExamples(ohmyui, page, examples) {
     module.exports,
     createRequire(import.meta.url),
   );
-  // A picture does not open the pages of an application.
+  // A picture does not open the pages of an application, and its images load
+  // with the page.
   return Object.fromEntries(
     Object.entries(module.exports).map(([name, html]) => [
       name,
-      html.replaceAll(/ href="\/[^"]*"/g, ' href="#"'),
+      html
+        .replaceAll(/<link rel="preload"[^>]*>/g, '')
+        .replaceAll(/ href="\/[^"]*"/g, ' href="#"'),
     ]),
   );
 }
