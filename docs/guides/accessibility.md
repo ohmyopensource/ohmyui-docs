@@ -60,7 +60,7 @@ Do not leave a meaning to the color alone. "Late" in red works; a red dot alone 
 
 ### Images
 
-An Image takes its description in `alt`, or in `semanticLabel` in Flutter. Say what the image tells, not that it is an image. Leave the text empty for an image that only decorates.
+An [Image](/components/image) takes its description in `alt`, or in `semanticLabel` in Flutter. Say what the image tells, not that it is an image. Leave the text empty for an image that only decorates.
 
 ### Errors
 

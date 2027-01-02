@@ -91,5 +91,27 @@ export const componentsSidebar: DefaultTheme.SidebarMulti = {
         { text: 'Accordion', link: '/components/accordion' },
       ],
     },
+    {
+      text: 'Content',
+      items: [
+        { text: 'Card', link: '/components/card' },
+        { text: 'Ready cards', link: '/components/ready-cards' },
+        { text: 'Avatar', link: '/components/avatar' },
+        {
+          text: 'AvatarProfilePanel',
+          link: '/components/avatar-profile-panel',
+        },
+        { text: 'Badge', link: '/components/badge' },
+        { text: 'Kbd', link: '/components/kbd' },
+        { text: 'Text', link: '/components/text' },
+        { text: 'Divider', link: '/components/divider' },
+        { text: 'CodeBlock', link: '/components/code-block' },
+        { text: 'QrCode', link: '/components/qr-code' },
+        { text: 'Image', link: '/components/image' },
+        { text: 'Embed', link: '/components/embed' },
+        { text: 'Carousel', link: '/components/carousel' },
+        { text: 'Lightbox', link: '/components/lightbox' },
+      ],
+    },
   ],
 };
