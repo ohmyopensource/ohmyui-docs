@@ -78,5 +78,18 @@ export const componentsSidebar: DefaultTheme.SidebarMulti = {
         { text: 'EmptyState', link: '/components/empty-state' },
       ],
     },
+    {
+      text: 'Data',
+      items: [
+        { text: 'Table', link: '/components/table' },
+        { text: 'DataTable', link: '/components/data-table' },
+        { text: 'List', link: '/components/list' },
+        { text: 'VirtualList', link: '/components/virtual-list' },
+        { text: 'DescriptionList', link: '/components/description-list' },
+        { text: 'TreeView', link: '/components/tree-view' },
+        { text: 'Timeline', link: '/components/timeline' },
+        { text: 'Accordion', link: '/components/accordion' },
+      ],
+    },
   ],
 };

@@ -143,6 +143,9 @@ export function readWebApi(ohmyui, names) {
           }
         } else if (declaration && ts.isTypeAliasDeclaration(declaration)) {
           visit(declaration.type);
+        } else if (declaration && ts.isTypeParameterDeclaration(declaration)) {
+          // The items of a list are of a type that extends the one to show.
+          if (declaration.constraint) visit(declaration.constraint);
         }
       }
       ts.forEachChild(child, visit);
@@ -179,12 +182,30 @@ export function readWebApi(ohmyui, names) {
       .join(' | ');
   };
 
+  /**
+   * Order of two fields of an interface: its own ones, then the ones that it
+   * takes from others, as they are written there. The compiler gives these in an
+   * order that changes with the rest of the program.
+   */
+  const byPlace = (name) => (first, second) => {
+    const [a, b] = [first, second].map(({ declarations: [node] }) => ({
+      isTaken: node.parent !== name.parent,
+      path: node.getSourceFile().fileName,
+      start: node.getStart(),
+    }));
+    return (
+      a.isTaken - b.isTaken ||
+      (a.path === b.path ? a.start - b.start : a.path < b.path ? -1 : 1)
+    );
+  };
+
   /** Fields of an interface, with the node of their type. */
   const fieldsOf = (name) =>
     checker
       .getDeclaredTypeOfSymbol(checker.getSymbolAtLocation(name))
       .getProperties()
       .filter((symbol) => symbol.declarations?.some(isOwn))
+      .sort(byPlace(name))
       .map((symbol) => {
         const [{ name, type }] = symbol.declarations;
         const union = unionOf(symbol);

@@ -52,7 +52,7 @@ When a page has two components of the same kind, such as two tables with their p
 
 ### Headings
 
-Titles build the map that a screen reader user moves through. Keep their levels in order, one `h1` for each page and no level skipped. Accordion, EmptyState and DescriptionList write a title of their own on the web: set its level with `headingLevel`.
+Titles build the map that a screen reader user moves through. Keep their levels in order, one `h1` for each page and no level skipped. [Accordion](/components/accordion), [EmptyState](/components/empty-state) and [DescriptionList](/components/description-list) write a title of their own on the web: set its level with `headingLevel`.
 
 ### Colors with a meaning
 

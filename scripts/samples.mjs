@@ -58,3 +58,27 @@ export const toasts = [
   paused: true,
   leaving: false,
 }));
+
+/** Exams of a student, as the rows of a table. */
+export const exams = [
+  ['Algorithms', 'Anna Ricci', 9, 'Open'],
+  ['Databases', 'Marco Conti', 6, 'Full'],
+  ['Operating systems', 'Sara Greco', 9, 'Open'],
+  ['Software engineering', 'Paolo Ferri', 12, 'Open'],
+  ['Statistics', 'Elena Marini', 6, 'Full'],
+  ['Web development', 'Marco Conti', 6, 'Open'],
+].map(([name, professor, credits, status], index) => ({
+  id: index + 1,
+  name,
+  professor,
+  credits,
+  status,
+}));
+
+/** Students of a course, many more than the ones that fit in a list. */
+export const students = Array.from({ length: 1000 }, (_, index) => ({
+  id: index + 1,
+  name: ['Giulia Serra', 'Andrea Longo', 'Chiara Fontana', 'Davide Gallo'][
+    index % 4
+  ],
+}));

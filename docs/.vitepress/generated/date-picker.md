@@ -55,6 +55,9 @@
 | `showWeekNumbers` | `boolean` |  | Whether the calendar shows the week numbers. |
 | `defaultMonth` | `OhmyuiCalendarDate \| null` |  | Month that the calendar shows when no day is chosen. |
 | `name` | `string` | `''` | Key of the chosen day in the form data, as `YYYY-MM-DD` in every language; with `range`, the days are sent as `<name>-start` and `<name>-end`. Nothing is sent without a value. |
+| `range` | `boolean` | `false` | Whether the date picker chooses a range of days. |
+| `value` | `OhmyuiCalendarDate \| null \| OhmyuiCalendarRange \| null` |  | Chosen day as `YYYY-MM-DD`, or `null` when none is chosen, set by the application together with `onValueChange`. Leave it out to let the date picker keep its value. |
+| `defaultValue` | `OhmyuiCalendarDate \| null \| OhmyuiCalendarRange \| null` | `null` | Day chosen at the start when `value` is left out. The reset of the form brings the date picker back to it. |
 | `label` | `string` |  | Label above the field. |
 | `ariaLabel` | `string` |  | Accessible name of the field when it has no label. |
 | `placeholder` | `string` |  | Text of the empty field; what can be typed by default. |
@@ -69,16 +72,13 @@
 | `required` | `boolean` |  | Whether a value is required; it adds a mark to the label. |
 | `inputId` | `string` |  | Id of the native input. When empty, an id unique on the page is used. |
 | `ref` | `Ref<HTMLInputElement>` |  | Native input. |
-| `range` | `boolean` | `false` | Whether the date picker chooses a range of days. |
-| `value` | `OhmyuiCalendarDate \| null \| OhmyuiCalendarRange \| null` |  | Chosen day as `YYYY-MM-DD`, or `null` when none is chosen, set by the application together with `onValueChange`. Leave it out to let the date picker keep its value. |
-| `defaultValue` | `OhmyuiCalendarDate \| null \| OhmyuiCalendarRange \| null` | `null` | Day chosen at the start when `value` is left out. The reset of the form brings the date picker back to it. |
 
 | Callback | Type | Description |
 | --- | --- | --- |
+| `onValueChange` | `((value: OhmyuiCalendarDate \| null) => void) \| ((value: OhmyuiCalendarRange \| null) => void)` | Called with the day when the user changes it, or `null`. |
 | `onCleared` | `() => void` | Called when the clear button clears the value. |
 | `onOpened` | `() => void` | Called when the dialog opens. |
 | `onClosed` | `() => void` | Called when the dialog closes. |
-| `onValueChange` | `((value: OhmyuiCalendarDate \| null) => void) \| ((value: OhmyuiCalendarRange \| null) => void)` | Called with the day when the user changes it, or `null`. |
 
 </template>
 <template #flutter>
