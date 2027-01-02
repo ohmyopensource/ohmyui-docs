@@ -51,5 +51,18 @@ export const componentsSidebar: DefaultTheme.SidebarMulti = {
         { text: 'Filter', link: '/components/filter' },
       ],
     },
+    {
+      text: 'Navigation',
+      items: [
+        { text: 'Link', link: '/components/link' },
+        { text: 'Email', link: '/components/email' },
+        { text: 'Breadcrumb', link: '/components/breadcrumb' },
+        { text: 'Tabs', link: '/components/tabs' },
+        { text: 'Pagination', link: '/components/pagination' },
+        { text: 'Stepper', link: '/components/stepper' },
+        { text: 'DropdownMenu', link: '/components/dropdown-menu' },
+        { text: 'CommandPalette', link: '/components/command-palette' },
+      ],
+    },
   ],
 };

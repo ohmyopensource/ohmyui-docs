@@ -117,7 +117,13 @@ export function renderExamples(ohmyui, page, examples) {
     module.exports,
     createRequire(import.meta.url),
   );
-  return { ...module.exports };
+  // A picture does not open the pages of an application.
+  return Object.fromEntries(
+    Object.entries(module.exports).map(([name, html]) => [
+      name,
+      html.replaceAll(/ href="\/[^"]*"/g, ' href="#"'),
+    ]),
+  );
 }
 
 /** Names that an example uses without declaring them. */

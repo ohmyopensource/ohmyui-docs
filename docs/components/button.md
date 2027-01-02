@@ -224,7 +224,7 @@ OhmyuiButton(
 
 :::
 
-Inside a text use a Link: a button is for what stands on its own.
+Inside a text use a [Link](./link): a button is for what stands on its own.
 
 ## Options
 
