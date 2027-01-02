@@ -48,7 +48,7 @@ export class CreateComponent {
 ```
 
 ```tsx [React]
-<SpeedDial
+<OhmyuiSpeedDial
   label="Create"
   actions={[
     { id: 'note', label: 'Note', icon: <Pencil /> },
@@ -100,7 +100,7 @@ The actions open `up`, `down`, or toward the `start` or the `end` of the line. U
 ```
 
 ```tsx [React]
-<SpeedDial
+<OhmyuiSpeedDial
   label="Create"
   direction="start"
   actions={[

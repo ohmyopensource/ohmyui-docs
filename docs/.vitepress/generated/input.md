@@ -52,7 +52,7 @@
 </template>
 <template #react>
 
-**`Input`**
+**`OhmyuiInput`**
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -62,7 +62,7 @@
 | `hint` | `string` | `''` | Help text below the field. An error or success message replaces it. |
 | `errorMessage` | `string` | `''` | Error message below the field. When set, the field is in the error state. |
 | `successMessage` | `string` | `''` | Success message below the field. When set without an error message, the field is in the success state. |
-| `options` | `InputSelectOption[]` | `[]` | Options of a select. |
+| `options` | `OhmyuiInputSelectOption[]` | `[]` | Options of a select. |
 | `selectPlaceholder` | `string` | `''` | Text of the empty first option of a select. When empty, the text of the current language is used. |
 | `variant` | `primary` `secondary` `success` `warning` `error` `info` | `primary` | Color of the border and the focus ring when focused. |
 | `size` | `sm` `md` `lg` | `md` | Size of the field. |
@@ -96,7 +96,7 @@
 | `onInputEnter` | `(event: KeyboardEvent<HTMLInputElement>) => void` | Called when Enter is pressed in a native input. |
 | `onCleared` | `() => void` | Called when the clear button is clicked. |
 
-**`InputSelectOption`**: Option of an input of type `select`.
+**`OhmyuiInputSelectOption`**: Option of an input of type `select`.
 
 | Field | Type | Default | Description |
 | --- | --- | --- | --- |

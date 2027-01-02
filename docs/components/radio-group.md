@@ -9,7 +9,7 @@ import examples from '../.vitepress/generated/radio-group.json';
 
 # RadioGroup
 
-One choice among a few options, all in view. With more than six or seven, a Select takes less space. For two or three short ones, such as the view of a page, use a [ToggleGroup](./toggle-group).
+One choice among a few options, all in view. With more than six or seven, a [Select](./select) takes less space. For two or three short ones, such as the view of a page, use a [ToggleGroup](./toggle-group).
 
 <Example :html="examples.basic" layout="stack" />
 
@@ -44,7 +44,7 @@ export class AttendanceComponent {
 ```
 
 ```tsx [React]
-<RadioGroup
+<OhmyuiRadioGroup
   label="Attendance"
   options={[
     { label: 'Full time', value: 'full' },
@@ -95,7 +95,7 @@ With `appearance` as `card` every option is a box to press, good for options wit
 ```
 
 ```tsx [React]
-<RadioGroup
+<OhmyuiRadioGroup
   label="Plan"
   appearance="card"
   options={[
@@ -135,7 +135,7 @@ OhmyuiRadioGroup<Plan>(
 ```
 
 ```tsx [React]
-<RadioGroup
+<OhmyuiRadioGroup
   label="Reminder"
   orientation="horizontal"
   hint="Before the exam"

@@ -23,7 +23,7 @@
 </template>
 <template #react>
 
-**`CopyButton`**
+**`OhmyuiCopyButton`**
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

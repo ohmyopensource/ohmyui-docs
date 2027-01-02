@@ -41,6 +41,7 @@ export function readFlutterApi(ohmyui, names) {
     .map((source) => source.replaceAll('\r\n', '\n'));
   const enums = new Map(sources.flatMap(readEnums));
   const classes = new Map(sources.flatMap(readClasses));
+  const getters = new Map(sources.flatMap(readInterfaces));
 
   /** Field of a class, or of the one that it extends. */
   const fieldOf = (dartClass, name) =>
@@ -61,7 +62,8 @@ export function readFlutterApi(ohmyui, names) {
           values: enums.get(field.type.replace(/\?$/, '')) ?? null,
           initial: initial ?? (isRequired ? null : 'null'),
           isRequired,
-          doc: field.doc,
+          // A field without a comment has the one of its interface.
+          doc: field.doc || getters.get(`${dartClass.contract}.${name}`) || '',
         };
       });
 
@@ -144,17 +146,33 @@ function readClasses(source) {
     const [text, doc, name, heading] = match;
     const body = insideOf(source, match.index + text.length - 1);
     const parent = /extends (\w+)/.exec(heading)?.[1] ?? '';
+    const contract = /implements (\w+)/.exec(heading)?.[1] ?? '';
     return [
       name,
       {
         name,
         doc: docText(doc),
         parent,
+        contract,
         isWidget: /Widget|Theme/.test(parent),
         parameters: readParameters(body, name),
         fields: readFields(body),
       },
     ];
+  });
+}
+
+/** Comments of the getters of the interfaces, as `[Interface.getter, text]`. */
+function readInterfaces(source) {
+  const getter = new RegExp(String.raw`${DOC}^  \S+ get (\w+);`, 'gm');
+  return [
+    ...source.matchAll(/^abstract interface class (\w+)[^{]*\{/gm),
+  ].flatMap((match) => {
+    const body = insideOf(source, match.index + match[0].length - 1);
+    return [...body.matchAll(getter)].map(([, doc, name]) => [
+      `${match[1]}.${name}`,
+      docText(doc),
+    ]);
   });
 }
 
@@ -164,20 +182,21 @@ function readParameters(body, name) {
   if (!match) return [];
   const text = insideOf(body, match.index + match[0].length - 1);
   return partsOf(text)
-    .flatMap((part) =>
-      /^[[{]/.test(part) ? partsOf(part.slice(1, -1)) : [part],
-    )
-    .map((part) => {
+    .flatMap((part) => {
+      // The ones in braces or brackets can be left out.
+      const isOptional = /^[[{]/.test(part);
+      const parts = isOptional ? partsOf(part.slice(1, -1)) : [part];
+      return parts.map((part) => ({ part, isOptional }));
+    })
+    .map(({ part, isOptional }) => {
       const [, required, target, initial] =
         /^(required )?(?:[\w<>?, ]+ )?(?:this\.|super\.)?(\w+)(?:\s*=\s*([^]+))?$/.exec(
           part,
         ) ?? [];
       if (!target) throw new Error(`${name}: unknown parameter ${part}`);
-      const isPositional =
-        !text.trim().startsWith('{') && text.startsWith(part);
       return {
         name: target.replace(/^_/, ''),
-        isRequired: Boolean(required) || isPositional,
+        isRequired: !isOptional || Boolean(required),
         initial: initial?.replace(/\s+/g, ' ') ?? null,
       };
     });

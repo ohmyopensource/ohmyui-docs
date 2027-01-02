@@ -30,7 +30,7 @@
 </template>
 <template #react>
 
-**`Otp`**
+**`OhmyuiOtp`**
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

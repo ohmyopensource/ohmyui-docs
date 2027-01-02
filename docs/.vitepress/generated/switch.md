@@ -26,7 +26,7 @@
 </template>
 <template #react>
 
-**`Switch`**
+**`OhmyuiSwitch`**
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

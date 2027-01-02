@@ -20,7 +20,7 @@ A field for a number that the user can also change by steps: seats, quantities, 
 ```
 
 ```tsx [React]
-<NumberInput
+<OhmyuiNumberInput
   label="Seats"
   min={1}
   max={10}
@@ -68,8 +68,8 @@ The value is a number, or `null` when the field is empty. One outside the limits
 ```
 
 ```tsx [React]
-<NumberInput label="Price" prefix="€" step={0.5} precision={2} defaultValue={12.5} />
-<NumberInput label="Weight" suffix="kg" step={0.1} defaultValue={3.2} />
+<OhmyuiNumberInput label="Price" prefix="€" step={0.5} precision={2} defaultValue={12.5} />
+<OhmyuiNumberInput label="Weight" suffix="kg" step={0.1} defaultValue={3.2} />
 ```
 
 ```dart [Flutter]
@@ -110,8 +110,8 @@ The buttons are on the sides, easy to press with a finger. At the `end` they tak
 ```
 
 ```tsx [React]
-<NumberInput label="At the end" controls="end" defaultValue={2} />
-<NumberInput label="Without buttons" controls="none" defaultValue={2} />
+<OhmyuiNumberInput label="At the end" controls="end" defaultValue={2} />
+<OhmyuiNumberInput label="Without buttons" controls="none" defaultValue={2} />
 ```
 
 ```dart [Flutter]

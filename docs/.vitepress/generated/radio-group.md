@@ -37,13 +37,13 @@
 </template>
 <template #react>
 
-**`RadioGroup`**
+**`OhmyuiRadioGroup`**
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `options` | `RadioOption[]` | `[]` | Options, in order. |
-| `value` | `RadioValue \| null` |  | Chosen value, or `null` when nothing is chosen, set by the application together with `onValueChange`. Leave it out to let the group keep its value. |
-| `defaultValue` | `RadioValue \| null` | `null` | Value chosen at the start when `value` is left out. The reset of the form brings the group back to it. |
+| `options` | `OhmyuiRadioOption[]` | `[]` | Options, in order. |
+| `value` | `OhmyuiRadioValue \| null` |  | Chosen value, or `null` when nothing is chosen, set by the application together with `onValueChange`. Leave it out to let the group keep its value. |
+| `defaultValue` | `OhmyuiRadioValue \| null` | `null` | Value chosen at the start when `value` is left out. The reset of the form brings the group back to it. |
 | `label` | `string` | `''` | Name of the group, shown in the legend. |
 | `ariaLabel` | `string` | `''` | Accessible name of the group when it has no label. |
 | `hint` | `string` | `''` | Help text below the options. |
@@ -61,14 +61,14 @@
 
 | Callback | Type | Description |
 | --- | --- | --- |
-| `onValueChange` | `(value: RadioValue) => void` | Called with the value when the user chooses an option. |
+| `onValueChange` | `(value: OhmyuiRadioValue) => void` | Called with the value when the user chooses an option. |
 
-**`RadioOption`**: Option of a radio group.
+**`OhmyuiRadioOption`**: Option of a radio group.
 
 | Field | Type | Default | Description |
 | --- | --- | --- | --- |
 | `label` | `string` | Required | Text of the option. |
-| `value` | `RadioValue` | Required | Value of the option, passed to `onValueChange` with its type. |
+| `value` | `OhmyuiRadioValue` | Required | Value of the option, passed to `onValueChange` with its type. |
 | `description` | `string` |  | Help text below the label of the option. |
 | `disabled` | `boolean` |  | Whether the option cannot be chosen. |
 

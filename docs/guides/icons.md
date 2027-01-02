@@ -38,10 +38,10 @@ export class SendComponent {
 
 ```tsx [React]
 import { Send } from 'lucide-react';
-import { Button } from '@ohmyopensource/ohmyui-react';
+import { OhmyuiButton } from '@ohmyopensource/ohmyui-react';
 
 export function SendButton() {
-  return <Button label="Send" icon={<Send />} />;
+  return <OhmyuiButton label="Send" icon={<Send />} />;
 }
 ```
 
@@ -72,7 +72,7 @@ A button without a text needs a name, or a screen reader says only "button". Wri
 ```
 
 ```tsx [React]
-<Button iconOnly icon={<Trash />} ariaLabel="Delete the message" />
+<OhmyuiButton iconOnly icon={<Trash />} ariaLabel="Delete the message" />
 ```
 
 ```dart [Flutter]

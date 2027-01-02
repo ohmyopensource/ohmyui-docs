@@ -20,7 +20,7 @@ The floating action button is for the one action that a page is made for, such a
 ```
 
 ```tsx [React]
-<Fab label="New message" icon={<Pencil />} onClicked={write} />
+<OhmyuiFab label="New message" icon={<Pencil />} onClicked={write} />
 ```
 
 ```dart [Flutter]
@@ -48,7 +48,7 @@ When the icon alone does not make the action clear, `extended` shows the label t
 ```
 
 ```tsx [React]
-<Fab label="New message" icon={<Pencil />} extended />
+<OhmyuiFab label="New message" icon={<Pencil />} extended />
 ```
 
 ```dart [Flutter]
@@ -73,7 +73,7 @@ OhmyuiFab(
 ```
 
 ```tsx [React]
-<Fab label="New message" placement="bottom-end" />
+<OhmyuiFab label="New message" placement="bottom-end" />
 ```
 
 ```dart [Flutter]
@@ -109,12 +109,12 @@ On the web the corner is the one of the window. In Flutter it is the one of the 
 ```
 
 ```tsx [React]
-<Fab label="New message" size="sm" />
-<Fab label="New message" />
-<Fab label="New message" size="lg" />
-<Fab label="New message" variant="secondary" />
-<Fab label="New message" variant="tertiary" />
-<Fab label="New message" variant="neutral" />
+<OhmyuiFab label="New message" size="sm" />
+<OhmyuiFab label="New message" />
+<OhmyuiFab label="New message" size="lg" />
+<OhmyuiFab label="New message" variant="secondary" />
+<OhmyuiFab label="New message" variant="tertiary" />
+<OhmyuiFab label="New message" variant="neutral" />
 ```
 
 ```dart [Flutter]

@@ -20,7 +20,7 @@ A button that copies a text, such as a code, a link or an address. After the cli
 ```
 
 ```tsx [React]
-<CopyButton value="AB-2026-1230" label="Copy the student ID" />
+<OhmyuiCopyButton value="AB-2026-1230" label="Copy the student ID" />
 ```
 
 ```dart [Flutter]
@@ -50,7 +50,7 @@ The label says what the button copies. It is not on the screen, but it tells two
 ```
 
 ```tsx [React]
-<CopyButton
+<OhmyuiCopyButton
   value="https://example.org/exams"
   label="Copy the link"
   copiedLabel="Link copied"
@@ -98,9 +98,9 @@ Without a label the button says "Copy" and "Copied", in the [language of the com
 ```
 
 ```tsx [React]
-<CopyButton value="Hello" variant="primary" showLabel />
-<CopyButton value="Hello" appearance="outline" variant="primary" showLabel />
-<CopyButton value="Hello" appearance="filled" variant="primary" showLabel />
+<OhmyuiCopyButton value="Hello" variant="primary" showLabel />
+<OhmyuiCopyButton value="Hello" appearance="outline" variant="primary" showLabel />
+<OhmyuiCopyButton value="Hello" appearance="filled" variant="primary" showLabel />
 ```
 
 ```dart [Flutter]
@@ -132,7 +132,7 @@ A browser can refuse the clipboard, for example on a page without HTTPS. The but
 ```
 
 ```tsx [React]
-<CopyButton value={link} onFailed={showLink} />
+<OhmyuiCopyButton value={link} onFailed={showLink} />
 ```
 
 ```dart [Flutter]

@@ -59,19 +59,19 @@ body {
 ```tsx [src/contact.tsx]
 import { useState } from 'react';
 import { Send } from 'lucide-react';
-import { Button, Input } from '@ohmyopensource/ohmyui-react';
+import { OhmyuiButton, OhmyuiInput } from '@ohmyopensource/ohmyui-react';
 
 export function Contact() {
   const [email, setEmail] = useState('');
   return (
     <>
-      <Input
+      <OhmyuiInput
         label="Email"
         type="email"
         value={email}
         onInputChange={setEmail}
       />
-      <Button
+      <OhmyuiButton
         label="Send"
         icon={<Send />}
         onClicked={() => console.log(email)}
@@ -83,8 +83,9 @@ export function Contact() {
 
 :::
 
-Three habits hold for every component:
+Four habits hold for every component:
 
+- **Names**: what the package exports starts with `Ohmyui`, so `OhmyuiImage` does not clash with the `Image` of the browser or of Next.js. The texts of these pages use the short name, Image.
 - **Width**: a component fills its container, apart from the ones with a size of their own, such as Badge. To make a button narrower, make its container narrower.
 - **Icons**: an icon is an element of `lucide-react`, `<Send />`.
 - **Events**: a callback starts with `on` and says what happened, such as `onClicked` and `onClosed`.

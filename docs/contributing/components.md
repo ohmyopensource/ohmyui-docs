@@ -39,13 +39,13 @@ The CSS takes every value from a [token](/tokens/overview). For the dark theme, 
 
 ## 2. React
 
-The type changes here too, in `packages/ohmyui-react/src/lib/badge/badge.tsx`, and the story:
+The type changes here too, in `packages/ohmyui-react/src/lib/badge/badge.tsx`, and the story. Here every name that the package exports starts with `Ohmyui`:
 
 ::: code-group
 
 ```ts [badge.tsx]
 /** Shape of a badge. */
-export type BadgeShape = 'pill' | 'rounded' | 'square' | 'sharp';
+export type OhmyuiBadgeShape = 'pill' | 'rounded' | 'square' | 'sharp';
 ```
 
 ```ts [badge.stories.tsx]

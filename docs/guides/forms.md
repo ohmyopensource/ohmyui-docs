@@ -40,13 +40,13 @@ export class EmailComponent {
 
 ```tsx [React]
 import { useState } from 'react';
-import { Input } from '@ohmyopensource/ohmyui-react';
+import { OhmyuiInput } from '@ohmyopensource/ohmyui-react';
 
 export function EmailField() {
   const [email, setEmail] = useState('');
   const isInvalid = email !== '' && !email.includes('@');
   return (
-    <Input
+    <OhmyuiInput
       label="Email"
       type="email"
       hint="We write only about your account"
@@ -101,19 +101,23 @@ A field works in two ways, as the native ones do:
 The second way fits the form actions of React 19, with no state at all:
 
 ```tsx
-import { Button, Checkbox, Input } from '@ohmyopensource/ohmyui-react';
+import {
+  OhmyuiButton,
+  OhmyuiCheckbox,
+  OhmyuiInput,
+} from '@ohmyopensource/ohmyui-react';
 
 export function Signup({ save }: { save: (data: FormData) => void }) {
   return (
     <form action={save}>
-      <Input label="Email" type="email" name="email" required />
-      <Checkbox
+      <OhmyuiInput label="Email" type="email" name="email" required />
+      <OhmyuiCheckbox
         label="Weekly newsletter"
         name="newsletter"
         value="yes"
         defaultChecked
       />
-      <Button label="Sign up" type="submit" />
+      <OhmyuiButton label="Sign up" type="submit" />
     </form>
   );
 }
