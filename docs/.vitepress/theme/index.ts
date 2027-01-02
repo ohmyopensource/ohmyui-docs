@@ -21,7 +21,6 @@ import '@fontsource-variable/outfit';
 import '@fontsource-variable/quicksand';
 import './tokens/variables.css';
 import './tokens/theme-dark.css';
-import '../generated/components.css';
 import './custom.css';
 import Example from './components/Example.vue';
 import PlatformTabs from './components/PlatformTabs.vue';

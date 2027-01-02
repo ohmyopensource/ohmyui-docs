@@ -14,7 +14,7 @@
  * @description Generator of the pages in `docs/components`. For each page it
  * writes in `docs/.vitepress/generated` the tables of the options, read from
  * the source code of OhMyUI!, and the HTML of the examples, drawn by the React
- * components, with the styles that they need.
+ * components. The first example of a page brings the styles that the page needs.
  *
  * Usage: node scripts/generate.mjs [folder of the ohmyui repository]
  *
@@ -34,8 +34,11 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readFlutterApi } from './api-flutter.mjs';
 import { readWebApi } from './api-web.mjs';
-import { examplesOf, renderExamples, stylesOf } from './examples.mjs';
+import { examplesOf, readStyles, renderExamples } from './examples.mjs';
 import { tablesOf } from './tables.mjs';
+
+// The pictures with a time are the same on every computer.
+process.env.TZ = 'UTC';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const PAGES = join(ROOT, 'docs/components');
@@ -64,20 +67,20 @@ const pages = readdirSync(PAGES)
 const names = pages.flatMap((page) => page.names);
 const web = readWebApi(OHMYUI, names);
 const flutter = readFlutterApi(OHMYUI, names, web.angular);
+const stylesOf = readStyles(OHMYUI);
 
 const files = {};
-let html = '';
 for (const page of pages) {
   files[`${page.name}.md`] = tablesOf(page.names, { ...web, flutter });
-  const examples = await renderExamples(
-    OHMYUI,
-    page.name,
-    examplesOf(page.source),
-  );
+  const codes = examplesOf(page.source);
+  const examples = await renderExamples(OHMYUI, page.name, codes);
+  const [first] = Object.keys(codes);
+  if (first) {
+    const styles = stylesOf(Object.values(examples).join(''));
+    examples[first] = `<style>${styles}</style>${examples[first]}`;
+  }
   files[`${page.name}.json`] = `${JSON.stringify(examples, null, 2)}\n`;
-  html += Object.values(examples).join('');
 }
-files['components.css'] = stylesOf(OHMYUI, html);
 
 rmSync(OUTPUT, { recursive: true, force: true });
 mkdirSync(OUTPUT, { recursive: true });

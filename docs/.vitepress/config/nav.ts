@@ -26,7 +26,7 @@ export const nav: DefaultTheme.NavItem[] = [
   { text: 'Guides', link: '/guides/colors', activeMatch: '/guides/' },
   {
     text: 'Components',
-    link: '/components/button',
+    link: '/components/overview',
     activeMatch: '/components/',
   },
   { text: 'Tokens', link: '/tokens/overview', activeMatch: '/tokens/' },

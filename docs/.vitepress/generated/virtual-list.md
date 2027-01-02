@@ -87,7 +87,7 @@
 
 | Field | Type | Default | Description |
 | --- | --- | --- | --- |
-| `scrollToIndex` | `( index: number, align?: OhmyuiVirtualListAlign, behavior?: ScrollBehavior, ) => void` | Required | Scrolls to the row at an index: at the `start`, `center` or `end` of the view, or with the least scrolling (`auto`, by default). The row is put back in its place while the rows around it are measured or rows are added, until the user scrolls. `smooth` animates the scroll. |
+| `scrollToIndex` | `(index: number, align?: OhmyuiVirtualListAlign, behavior?: ScrollBehavior) => void` | Required | Scrolls to the row at an index: at the `start`, `center` or `end` of the view, or with the least scrolling (`auto`, by default). The row is put back in its place while the rows around it are measured or rows are added, until the user scrolls. `smooth` animates the scroll. |
 | `scrollToEnd` | `(behavior?: ScrollBehavior) => void` | Required | Scrolls to the last row; `smooth` animates the scroll. |
 
 </template>
