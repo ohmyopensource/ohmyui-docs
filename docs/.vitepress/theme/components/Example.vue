@@ -22,9 +22,10 @@ withDefaults(
     html: string;
     /**
      * Place of the items: in a row with their own width, in columns, or one
-     * below the other, with the width of a form or the full one.
+     * below the other, with the width of a form or the full one. With `screen`
+     * the example is the screen that a modal covers.
      */
-    layout?: 'row' | 'columns' | 'stack' | 'full';
+    layout?: 'row' | 'columns' | 'stack' | 'full' | 'screen';
     /** Whether the menus and the dialogs are open, below their buttons. */
     open?: boolean;
   }>(),
@@ -91,6 +92,12 @@ withDefaults(
   gap: 24px;
 }
 
+/* What has a fixed position stays inside an element with a layout of its own. */
+.example--screen {
+  contain: layout;
+  height: 400px;
+}
+
 /* Only a script opens a menu or a dialog, and a picture does not have one. */
 .example--open {
   display: grid;
@@ -113,6 +120,15 @@ withDefaults(
 
 .example--open [popover] [popover] {
   display: none;
+}
+
+/* A tooltip is above its control. */
+.example--open:has([role='tooltip']) {
+  justify-items: center;
+}
+
+.example--open [role='tooltip'] {
+  order: -1;
 }
 
 .example + .vp-code-group {
