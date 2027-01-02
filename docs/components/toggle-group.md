@@ -9,7 +9,7 @@ import examples from '../.vitepress/generated/toggle-group.json';
 
 # ToggleGroup
 
-Joined buttons for a choice that shows its effect at once: the view of a list, the period of a chart, the style of a text. To move between pages of content, use Tabs.
+Joined buttons for a choice that shows its effect at once: the view of a list, the period of a chart, the style of a text. To move between pages of content, use [Tabs](./tabs).
 
 <Example :html="examples.basic" />
 

@@ -39,12 +39,16 @@ export function tablesOf(names, api) {
     const types = new Map(
       components.flatMap(({ types }) => types.map((type) => [type.name, type])),
     );
+    for (const { name } of components) types.delete(name);
     const parts = [
       ...components.map((component) => componentPart(component, platform)),
-      ...[...types.values()].map(
-        ({ name, doc, options }) =>
-          `**\`${name}\`**: ${textOf(doc.split('\n\n')[0])}\n\n` +
-          table('Field', options, platform),
+      ...[...types.values()].map(({ name, doc, options }) =>
+        [
+          `**\`${name}\`**: ${textOf(doc.split('\n\n')[0])}`,
+          options.length > 0 && table('Field', options, platform),
+        ]
+          .filter((text) => text)
+          .join('\n\n'),
       ),
     ];
     return `<template #${platform}>\n\n${parts.join('\n\n')}\n\n</template>`;

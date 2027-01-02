@@ -76,7 +76,15 @@ export function readFlutterApi(ohmyui, names) {
       if (!dartClass || dartClass.isWidget || found.has(name)) continue;
       const fields = optionsOf(dartClass);
       found.set(name, { name, doc: dartClass.doc, options: fields });
-      typesOf(fields, found);
+      // Without fields it stands for the ones that extend it, as the entry of a
+      // menu does for its kinds.
+      const kinds = [...classes.values()].filter(
+        ({ parent }) => fields.length === 0 && parent === name,
+      );
+      typesOf(
+        [...fields, ...kinds.map((kind) => ({ type: kind.name }))],
+        found,
+      );
     }
     return found;
   };

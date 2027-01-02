@@ -22,9 +22,11 @@ withDefaults(
     html: string;
     /**
      * Place of the items: in a row with their own width, in columns, or one
-     * below the other with the width of a form.
+     * below the other, with the width of a form or the full one.
      */
-    layout?: 'row' | 'columns' | 'stack';
+    layout?: 'row' | 'columns' | 'stack' | 'full';
+    /** Whether the menus and the dialogs are open, below their buttons. */
+    open?: boolean;
   }>(),
   { layout: 'row' },
 );
@@ -32,7 +34,12 @@ withDefaults(
 
 <template>
   <div
-    :class="['example', 'vp-raw', `example--${layout}`]"
+    :class="[
+      'example',
+      'vp-raw',
+      `example--${layout}`,
+      { 'example--open': open },
+    ]"
     inert
     v-html="html"
   />
@@ -44,6 +51,7 @@ withDefaults(
   --ohmyui-font-family-body: var(--vp-font-family-base);
   /* Keep the layers of the component under the ones of the site. */
   isolation: isolate;
+  overflow: hidden;
   margin-top: 16px;
   padding: 32px 24px;
   border: 1px solid var(--vp-c-divider);
@@ -75,6 +83,36 @@ withDefaults(
   grid-template-columns: minmax(0, 360px);
   justify-content: center;
   gap: 24px;
+}
+
+.example--full {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+
+/* Only a script opens a menu or a dialog, and a picture does not have one. */
+.example--open {
+  display: grid;
+  grid-template-columns: minmax(0, max-content);
+  justify-content: center;
+  gap: 8px;
+}
+
+.example--open :is([popover], dialog) {
+  position: static;
+  display: block;
+  max-width: 100%;
+  margin: 0;
+}
+
+.example--open dialog {
+  display: flex;
+  flex-direction: column;
+}
+
+.example--open [popover] [popover] {
+  display: none;
 }
 
 .example + .vp-code-group {
