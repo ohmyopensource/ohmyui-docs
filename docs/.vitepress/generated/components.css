@@ -592,6 +592,376 @@ ohmyui-button {
   }
 }
 
+/* ohmyui-calendar: packages/ohmyui-angular/src/lib/calendar/calendar.css */
+
+/* Host */
+ohmyui-calendar {
+  display: inline-block;
+  max-width: 100%;
+  --ohmyui-calendar-bg: var(--ohmyui-color-surface-default);
+  --ohmyui-calendar-border: var(--ohmyui-color-border-default);
+  --ohmyui-calendar-text: var(--ohmyui-color-text-default);
+  --ohmyui-calendar-muted: var(--ohmyui-color-text-subtle);
+  --ohmyui-calendar-hover-bg: var(--ohmyui-color-neutral-100);
+  --ohmyui-calendar-today-ring-width: 1.5px;
+  --ohmyui-calendar-focus-ring-width: 3px;
+  --ohmyui-calendar-range-mix: 16%;
+  --ohmyui-calendar-disabled-opacity: 0.4;
+  --ohmyui-calendar-duration: var(--ohmyui-transition-duration-fast);
+  --ohmyui-calendar-easing: var(--ohmyui-transition-easing-ease-in-out);
+}
+
+/* Dark theme */
+.dark-theme ohmyui-calendar {
+  --ohmyui-calendar-hover-bg: var(--ohmyui-color-neutral-200);
+  --ohmyui-calendar-range-mix: 24%;
+}
+
+/* Base */
+.ohmyui-calendar {
+  --ohmyui-calendar-range-bg: color-mix(
+    in srgb,
+    var(--ohmyui-calendar-accent) var(--ohmyui-calendar-range-mix),
+    var(--ohmyui-calendar-bg)
+  );
+  display: flex;
+  flex-direction: column;
+  gap: var(--ohmyui-spacing-2);
+  width: max-content;
+  max-width: 100%;
+  color: var(--ohmyui-calendar-text);
+  font-family: var(--ohmyui-font-family-body);
+  font-size: var(--ohmyui-calendar-font-size);
+  line-height: var(--ohmyui-font-line-height-none);
+}
+.ohmyui-calendar__hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Header */
+.ohmyui-calendar__header {
+  display: flex;
+  align-items: center;
+  gap: var(--ohmyui-spacing-1);
+}
+.ohmyui-calendar__nav {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--ohmyui-calendar-cell);
+  height: var(--ohmyui-calendar-cell);
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: var(--ohmyui-radius-md);
+  background: transparent;
+  color: var(--ohmyui-calendar-muted);
+  cursor: pointer;
+  transition:
+    background-color var(--ohmyui-calendar-duration)
+      var(--ohmyui-calendar-easing),
+    color var(--ohmyui-calendar-duration) var(--ohmyui-calendar-easing);
+}
+.ohmyui-calendar__nav svg {
+  width: var(--ohmyui-calendar-icon-size);
+  height: var(--ohmyui-calendar-icon-size);
+}
+
+/* Title */
+.ohmyui-calendar__title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0 var(--ohmyui-spacing-2);
+  overflow: hidden;
+  color: var(--ohmyui-calendar-text);
+  font-family: var(--ohmyui-font-family-heading);
+  font-size: var(--ohmyui-calendar-title-size);
+  font-weight: var(--ohmyui-font-weight-semibold);
+  line-height: var(--ohmyui-calendar-cell);
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ohmyui-calendar__title--button {
+  height: var(--ohmyui-calendar-cell);
+  border: none;
+  border-radius: var(--ohmyui-radius-md);
+  background: transparent;
+  cursor: pointer;
+  transition: background-color var(--ohmyui-calendar-duration)
+    var(--ohmyui-calendar-easing);
+}
+
+/* Grid */
+.ohmyui-calendar__grid {
+  border-collapse: separate;
+  border-spacing: 0 var(--ohmyui-spacing-0-5);
+  table-layout: fixed;
+}
+.ohmyui-calendar__weekday,
+.ohmyui-calendar__week-number {
+  width: var(--ohmyui-calendar-cell);
+  height: calc(var(--ohmyui-calendar-cell) * 0.75);
+  padding: 0;
+  color: var(--ohmyui-calendar-muted);
+  font-size: var(--ohmyui-font-size-xs);
+  font-weight: var(--ohmyui-font-weight-semibold);
+  text-align: center;
+  text-transform: capitalize;
+}
+.ohmyui-calendar__week-number {
+  width: calc(var(--ohmyui-calendar-cell) * 0.8);
+  font-variant-numeric: tabular-nums;
+}
+.ohmyui-calendar__week-number[hidden] {
+  display: none;
+}
+.ohmyui-calendar__cell {
+  padding: 0;
+}
+
+/* Day */
+.ohmyui-calendar__day {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ohmyui-calendar-cell);
+  height: var(--ohmyui-calendar-cell);
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: var(--ohmyui-radius-md);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition:
+    background-color var(--ohmyui-calendar-duration)
+      var(--ohmyui-calendar-easing),
+    color var(--ohmyui-calendar-duration) var(--ohmyui-calendar-easing);
+}
+.ohmyui-calendar__day--outside {
+  color: var(--ohmyui-calendar-muted);
+}
+.ohmyui-calendar__day--today {
+  font-weight: var(--ohmyui-font-weight-bold);
+  box-shadow: inset 0 0 0 var(--ohmyui-calendar-today-ring-width)
+    var(--ohmyui-calendar-accent);
+}
+
+/* Months and years */
+.ohmyui-calendar__picks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ohmyui-spacing-1);
+  width: var(--ohmyui-calendar-grid-width);
+  max-width: 100%;
+  height: var(--ohmyui-calendar-grid-height);
+}
+.ohmyui-calendar__row {
+  flex: 1 1 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--ohmyui-spacing-1);
+}
+.ohmyui-calendar__pick {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0 var(--ohmyui-spacing-2);
+  border: none;
+  border-radius: var(--ohmyui-radius-md);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition:
+    background-color var(--ohmyui-calendar-duration)
+      var(--ohmyui-calendar-easing),
+    color var(--ohmyui-calendar-duration) var(--ohmyui-calendar-easing);
+}
+.ohmyui-calendar__pick--today {
+  font-weight: var(--ohmyui-font-weight-bold);
+  box-shadow: inset 0 0 0 var(--ohmyui-calendar-today-ring-width)
+    var(--ohmyui-calendar-accent);
+}
+
+/* Sizes */
+.ohmyui-calendar--sm {
+  --ohmyui-calendar-cell: 32px;
+  --ohmyui-calendar-font-size: var(--ohmyui-font-size-sm);
+  --ohmyui-calendar-title-size: var(--ohmyui-font-size-sm);
+  --ohmyui-calendar-icon-size: var(--ohmyui-icon-size-sm);
+}
+.ohmyui-calendar--md {
+  --ohmyui-calendar-cell: 40px;
+  --ohmyui-calendar-font-size: var(--ohmyui-font-size-sm);
+  --ohmyui-calendar-title-size: var(--ohmyui-font-size-md);
+  --ohmyui-calendar-icon-size: var(--ohmyui-icon-size-md);
+}
+.ohmyui-calendar--lg {
+  --ohmyui-calendar-cell: 48px;
+  --ohmyui-calendar-font-size: var(--ohmyui-font-size-md);
+  --ohmyui-calendar-title-size: var(--ohmyui-font-size-lg);
+  --ohmyui-calendar-icon-size: var(--ohmyui-icon-size-lg);
+}
+.ohmyui-calendar--sm,
+.ohmyui-calendar--md,
+.ohmyui-calendar--lg {
+  /*
+   * Room of the grid of the days: seven columns, and a row of names with
+   * six weeks. The views of the months and the years take the same room, so
+   * that the calendar keeps its size.
+   */
+  --ohmyui-calendar-grid-width: calc(var(--ohmyui-calendar-cell) * 7);
+  --ohmyui-calendar-grid-height: calc(
+    var(--ohmyui-calendar-cell) * 6.75 + 8 * var(--ohmyui-spacing-0-5)
+  );
+}
+.ohmyui-calendar--week-numbers {
+  --ohmyui-calendar-grid-width: calc(var(--ohmyui-calendar-cell) * 7.8);
+}
+
+/* Variants */
+.ohmyui-calendar--primary {
+  --ohmyui-calendar-accent: var(--ohmyui-color-primary-strong);
+  --ohmyui-calendar-on-accent: var(--ohmyui-color-primary-on-strong);
+  --ohmyui-calendar-focus-color: var(--ohmyui-color-primary-focus);
+}
+.ohmyui-calendar--secondary {
+  --ohmyui-calendar-accent: var(--ohmyui-color-secondary-strong);
+  --ohmyui-calendar-on-accent: var(--ohmyui-color-secondary-on-strong);
+  --ohmyui-calendar-focus-color: var(--ohmyui-color-secondary-focus);
+}
+.ohmyui-calendar--tertiary {
+  --ohmyui-calendar-accent: var(--ohmyui-color-tertiary-strong);
+  --ohmyui-calendar-on-accent: var(--ohmyui-color-tertiary-on-strong);
+  --ohmyui-calendar-focus-color: var(--ohmyui-color-tertiary-focus);
+}
+.ohmyui-calendar--success {
+  --ohmyui-calendar-accent: var(--ohmyui-color-success-strong);
+  --ohmyui-calendar-on-accent: var(--ohmyui-color-success-on-strong);
+  --ohmyui-calendar-focus-color: var(--ohmyui-color-success-focus);
+}
+.ohmyui-calendar--warning {
+  --ohmyui-calendar-accent: var(--ohmyui-color-warning-strong);
+  --ohmyui-calendar-on-accent: var(--ohmyui-color-warning-on-strong);
+  --ohmyui-calendar-focus-color: var(--ohmyui-color-warning-focus);
+}
+.ohmyui-calendar--error {
+  --ohmyui-calendar-accent: var(--ohmyui-color-error-strong);
+  --ohmyui-calendar-on-accent: var(--ohmyui-color-error-on-strong);
+  --ohmyui-calendar-focus-color: var(--ohmyui-color-error-focus);
+}
+.ohmyui-calendar--info {
+  --ohmyui-calendar-accent: var(--ohmyui-color-info-strong);
+  --ohmyui-calendar-on-accent: var(--ohmyui-color-info-on-strong);
+  --ohmyui-calendar-focus-color: var(--ohmyui-color-info-focus);
+}
+
+/* Bordered */
+.ohmyui-calendar--bordered {
+  padding: var(--ohmyui-spacing-3);
+  border: var(--ohmyui-border-width-xs) solid var(--ohmyui-calendar-border);
+  border-radius: var(--ohmyui-radius-lg);
+  background: var(--ohmyui-calendar-bg);
+}
+
+/* States */
+.ohmyui-calendar__nav:not(:disabled):hover,
+.ohmyui-calendar__title--button:not(:disabled):hover {
+  background-color: var(--ohmyui-calendar-hover-bg);
+  color: var(--ohmyui-calendar-text);
+}
+.ohmyui-calendar__day:hover,
+.ohmyui-calendar__pick:hover {
+  background-color: var(--ohmyui-calendar-hover-bg);
+}
+.ohmyui-calendar__nav:focus-visible,
+.ohmyui-calendar__title--button:focus-visible,
+.ohmyui-calendar__day:focus-visible,
+.ohmyui-calendar__pick:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: none;
+  box-shadow: 0 0 0 var(--ohmyui-calendar-focus-ring-width)
+    var(--ohmyui-calendar-focus-color);
+}
+.ohmyui-calendar__cell--in-range {
+  background-color: var(--ohmyui-calendar-range-bg);
+}
+.ohmyui-calendar__cell--range-start {
+  background: linear-gradient(
+    to right,
+    transparent 50%,
+    var(--ohmyui-calendar-range-bg) 50%
+  );
+}
+.ohmyui-calendar__cell--range-end {
+  background: linear-gradient(
+    to left,
+    transparent 50%,
+    var(--ohmyui-calendar-range-bg) 50%
+  );
+}
+.ohmyui-calendar__cell--in-range .ohmyui-calendar__day:hover {
+  background-color: color-mix(
+    in srgb,
+    var(--ohmyui-calendar-accent) 28%,
+    var(--ohmyui-calendar-bg)
+  );
+}
+.ohmyui-calendar__day--selected,
+.ohmyui-calendar__pick--selected,
+.ohmyui-calendar__day--selected:hover,
+.ohmyui-calendar__pick--selected:hover {
+  background-color: var(--ohmyui-calendar-accent);
+  color: var(--ohmyui-calendar-on-accent);
+  font-weight: var(--ohmyui-font-weight-semibold);
+}
+.ohmyui-calendar__day--selected.ohmyui-calendar__day--today {
+  box-shadow: inset 0 0 0 var(--ohmyui-calendar-today-ring-width)
+    var(--ohmyui-calendar-on-accent);
+}
+.ohmyui-calendar__day--selected:focus-visible,
+.ohmyui-calendar__pick--selected:focus-visible {
+  box-shadow: 0 0 0 var(--ohmyui-calendar-focus-ring-width)
+    var(--ohmyui-calendar-focus-color);
+}
+.ohmyui-calendar__day[aria-disabled='true'],
+.ohmyui-calendar__pick[aria-disabled='true'] {
+  opacity: var(--ohmyui-calendar-disabled-opacity);
+  cursor: not-allowed;
+}
+.ohmyui-calendar__day[aria-disabled='true']:hover,
+.ohmyui-calendar__pick[aria-disabled='true']:hover {
+  background-color: transparent;
+}
+.ohmyui-calendar__nav:disabled,
+.ohmyui-calendar__title--button:disabled {
+  opacity: var(--ohmyui-calendar-disabled-opacity);
+  cursor: not-allowed;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  ohmyui-calendar {
+    --ohmyui-calendar-duration: 0ms;
+  }
+}
+
 /* ohmyui-checkbox-group: packages/ohmyui-angular/src/lib/checkbox/checkbox-group.css */
 
 /* Host */
@@ -871,6 +1241,735 @@ ohmyui-checkbox {
 }
 .ohmyui-checkbox--disabled .ohmyui-checkbox__input {
   cursor: not-allowed;
+}
+
+/* ohmyui-color-picker: packages/ohmyui-angular/src/lib/color-picker/color-picker.css */
+
+/* Host */
+ohmyui-color-picker {
+  display: block;
+  --ohmyui-color-picker-field-bg: var(--ohmyui-color-neutral-0);
+  --ohmyui-color-picker-field-border: var(--ohmyui-color-border-control);
+  --ohmyui-color-picker-field-border-hover: var(
+    --ohmyui-color-border-control-hover
+  );
+  --ohmyui-color-picker-filled-bg: var(--ohmyui-color-neutral-100);
+  --ohmyui-color-picker-filled-bg-hover: var(--ohmyui-color-neutral-200);
+  --ohmyui-color-picker-ghost-bg-hover: var(--ohmyui-color-neutral-100);
+  --ohmyui-color-picker-disabled-bg: var(--ohmyui-color-neutral-100);
+  --ohmyui-color-picker-disabled-border: var(--ohmyui-color-neutral-200);
+  --ohmyui-color-picker-text: var(--ohmyui-color-neutral-800);
+  --ohmyui-color-picker-placeholder-color: var(--ohmyui-color-text-subtle);
+  --ohmyui-color-picker-icon-color: var(--ohmyui-color-text-subtle);
+  --ohmyui-color-picker-button-hover-bg: var(--ohmyui-color-neutral-100);
+  --ohmyui-color-picker-button-hover-text: var(--ohmyui-color-neutral-600);
+  --ohmyui-color-picker-hint-color: var(--ohmyui-color-text-subtle);
+  --ohmyui-color-picker-primary-border: var(--ohmyui-color-primary-strong);
+  --ohmyui-color-picker-secondary-border: var(--ohmyui-color-secondary-strong);
+  --ohmyui-color-picker-tertiary-border: var(--ohmyui-color-tertiary-strong);
+  --ohmyui-color-picker-success-border: var(--ohmyui-color-success-strong);
+  --ohmyui-color-picker-warning-border: var(--ohmyui-color-warning-strong);
+  --ohmyui-color-picker-error-border: var(--ohmyui-color-error-strong);
+  --ohmyui-color-picker-info-border: var(--ohmyui-color-info-strong);
+  --ohmyui-color-picker-border-width: 1.5px;
+  --ohmyui-color-picker-focus-ring-width: 3px;
+  --ohmyui-color-picker-height-xl: 56px;
+  --ohmyui-color-picker-icon-gap: 0.4em;
+  --ohmyui-color-picker-disabled-opacity: 0.65;
+  --ohmyui-color-picker-panel-bg: var(--ohmyui-color-surface-default);
+  --ohmyui-color-picker-panel-border: var(--ohmyui-color-border-default);
+  --ohmyui-color-picker-panel-shadow: var(--ohmyui-shadow-lg);
+  --ohmyui-color-picker-panel-padding: var(--ohmyui-spacing-3);
+  --ohmyui-color-picker-panel-shift: -4px;
+  /* Ends of the color model: they stay the same in the dark theme. */
+  --ohmyui-color-picker-white: #ffffff;
+  --ohmyui-color-picker-black: #000000;
+  --ohmyui-color-picker-checker: repeating-conic-gradient(
+      color-mix(
+          in srgb,
+          var(--ohmyui-color-picker-white) 80%,
+          var(--ohmyui-color-picker-black)
+        )
+        0% 25%,
+      var(--ohmyui-color-picker-white) 0% 50%
+    )
+    0 0 / 8px 8px;
+  --ohmyui-color-picker-edge-color: var(--ohmyui-color-picker-black);
+  --ohmyui-color-picker-edge:
+    0 0 0 1px
+      color-mix(in srgb, var(--ohmyui-color-picker-edge-color) 40%, transparent),
+    inset 0 0 0 1px
+      color-mix(in srgb, var(--ohmyui-color-picker-edge-color) 30%, transparent);
+  --ohmyui-color-picker-thumb-border: 2px;
+  --ohmyui-color-picker-track-height: 12px;
+  --ohmyui-color-picker-duration: var(--ohmyui-transition-duration-fast);
+  --ohmyui-color-picker-easing: var(--ohmyui-transition-easing-ease-in-out);
+}
+
+/* Dark theme */
+.dark-theme ohmyui-color-picker {
+  --ohmyui-color-picker-field-bg: var(--ohmyui-color-neutral-100);
+  --ohmyui-color-picker-filled-bg: var(--ohmyui-color-neutral-200);
+  --ohmyui-color-picker-filled-bg-hover: var(--ohmyui-color-neutral-300);
+  --ohmyui-color-picker-ghost-bg-hover: var(--ohmyui-color-neutral-200);
+  --ohmyui-color-picker-disabled-border: var(--ohmyui-color-neutral-500);
+  --ohmyui-color-picker-button-hover-bg: var(--ohmyui-color-neutral-300);
+  --ohmyui-color-picker-button-hover-text: var(--ohmyui-color-neutral-800);
+  /* A light edge shows the dark colors on the dark surface. */
+  --ohmyui-color-picker-edge-color: var(--ohmyui-color-picker-white);
+}
+
+/* Base */
+.ohmyui-color-picker {
+  --ohmyui-color-picker-padding-end: calc(
+    var(--ohmyui-color-picker-padding-x) +
+      var(--ohmyui-color-picker-icon-size) + var(--ohmyui-color-picker-icon-gap)
+  );
+  /* Room between two buttons, so that their pointer targets do not overlap. */
+  --ohmyui-color-picker-buttons-gap: max(
+    var(--ohmyui-color-picker-icon-gap),
+    calc(
+      var(--ohmyui-control-target-min) - var(--ohmyui-color-picker-icon-size)
+    )
+  );
+  --ohmyui-color-picker-swatch-size: calc(
+    var(--ohmyui-color-picker-icon-size) + var(--ohmyui-spacing-1)
+  );
+  --ohmyui-color-picker-padding-start: calc(
+    var(--ohmyui-color-picker-padding-x) +
+      var(--ohmyui-color-picker-swatch-size) + 0.5em
+  );
+  display: flex;
+  flex-direction: column;
+  gap: var(--ohmyui-spacing-1-5);
+  width: 100%;
+  font-family: inherit;
+}
+.ohmyui-color-picker__hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Label */
+.ohmyui-color-picker__label {
+  font-size: var(--ohmyui-font-size-sm);
+  font-weight: var(--ohmyui-font-weight-semibold);
+  color: var(--ohmyui-color-neutral-600);
+  line-height: var(--ohmyui-font-line-height-tight);
+  cursor: pointer;
+}
+.ohmyui-color-picker__label--required::after {
+  content: ' *';
+  color: var(--ohmyui-color-error-strong);
+}
+
+/* Field */
+.ohmyui-color-picker__field {
+  position: relative;
+  display: flex;
+  min-height: var(--ohmyui-color-picker-height);
+  background: var(--ohmyui-color-picker-bg);
+  border: var(--ohmyui-color-picker-border-width) solid
+    var(--ohmyui-color-picker-border);
+  border-radius: var(--ohmyui-radius-md);
+  box-shadow: var(--ohmyui-color-picker-ring, none);
+  opacity: var(--ohmyui-color-picker-opacity, 1);
+  transition:
+    border-color var(--ohmyui-color-picker-duration)
+      var(--ohmyui-color-picker-easing),
+    box-shadow var(--ohmyui-color-picker-duration)
+      var(--ohmyui-color-picker-easing),
+    background-color var(--ohmyui-color-picker-duration)
+      var(--ohmyui-color-picker-easing);
+}
+.ohmyui-color-picker__input {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0 var(--ohmyui-color-picker-padding-end) 0
+    var(--ohmyui-color-picker-padding-start);
+  border: none;
+  border-radius: inherit;
+  background: transparent;
+  color: var(--ohmyui-color-picker-text);
+  font: inherit;
+  line-height: var(--ohmyui-font-line-height-normal);
+  text-overflow: ellipsis;
+  outline: none;
+}
+.ohmyui-color-picker__input::placeholder {
+  color: var(--ohmyui-color-picker-placeholder-color);
+  opacity: 1;
+}
+
+/* Swatch */
+.ohmyui-color-picker__swatch {
+  position: absolute;
+  top: 50%;
+  left: var(--ohmyui-color-picker-padding-x);
+  width: var(--ohmyui-color-picker-swatch-size);
+  height: var(--ohmyui-color-picker-swatch-size);
+  overflow: hidden;
+  border-radius: var(--ohmyui-radius-xs);
+  background: var(--ohmyui-color-picker-checker);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.ohmyui-color-picker__swatch-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  box-shadow: var(--ohmyui-color-picker-edge);
+  border-radius: inherit;
+}
+.ohmyui-color-picker__swatch-fill--empty {
+  /* A slash across the checkerboard: no color is chosen. */
+  background: linear-gradient(
+    to top right,
+    transparent calc(50% - 1px),
+    var(--ohmyui-color-error-strong) calc(50% - 1px) calc(50% + 1px),
+    transparent calc(50% + 1px)
+  );
+}
+
+/* Icons */
+.ohmyui-color-picker__icons {
+  position: absolute;
+  top: 0;
+  right: var(--ohmyui-color-picker-padding-x);
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--ohmyui-color-picker-buttons-gap);
+  color: var(--ohmyui-color-picker-icon-color);
+  pointer-events: none;
+}
+.ohmyui-color-picker__icon {
+  display: flex;
+}
+.ohmyui-color-picker__icon svg,
+.ohmyui-color-picker__button svg {
+  width: var(--ohmyui-color-picker-icon-size);
+  height: var(--ohmyui-color-picker-icon-size);
+}
+.ohmyui-color-picker__status {
+  color: var(--ohmyui-color-picker-accent);
+}
+.ohmyui-color-picker__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--ohmyui-control-target-min);
+  min-height: var(--ohmyui-control-target-min);
+  /* Minimum pointer target that takes the room of the icon only. */
+  margin: calc(
+    (var(--ohmyui-color-picker-icon-size) - var(--ohmyui-control-target-min)) /
+      2
+  );
+  padding: 0;
+  border: none;
+  border-radius: var(--ohmyui-radius-xs);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+  transition:
+    color var(--ohmyui-color-picker-duration) var(--ohmyui-color-picker-easing),
+    background-color var(--ohmyui-color-picker-duration)
+      var(--ohmyui-color-picker-easing);
+}
+
+/* Message */
+.ohmyui-color-picker__hint {
+  font-size: var(--ohmyui-font-size-sm);
+  color: var(--ohmyui-color-picker-hint-color);
+  line-height: var(--ohmyui-font-line-height-snug);
+}
+.ohmyui-color-picker__hint--error {
+  color: var(--ohmyui-color-picker-error-border);
+  font-weight: var(--ohmyui-font-weight-medium);
+}
+.ohmyui-color-picker__hint--success {
+  color: var(--ohmyui-color-picker-success-border);
+  font-weight: var(--ohmyui-font-weight-medium);
+}
+
+/* Sizes */
+.ohmyui-color-picker--xs {
+  --ohmyui-color-picker-height: var(--ohmyui-control-height-xs);
+  --ohmyui-color-picker-icon-size: var(--ohmyui-icon-size-xs);
+  --ohmyui-color-picker-padding-x: 0.65em;
+  font-size: var(--ohmyui-font-size-xs);
+}
+.ohmyui-color-picker--sm {
+  --ohmyui-color-picker-height: var(--ohmyui-control-height-sm);
+  --ohmyui-color-picker-icon-size: var(--ohmyui-icon-size-sm);
+  --ohmyui-color-picker-padding-x: 0.75em;
+  font-size: var(--ohmyui-font-size-sm);
+}
+.ohmyui-color-picker--md {
+  --ohmyui-color-picker-height: var(--ohmyui-control-height-md);
+  --ohmyui-color-picker-icon-size: var(--ohmyui-icon-size-md);
+  --ohmyui-color-picker-padding-x: 0.9em;
+  font-size: var(--ohmyui-font-size-md);
+}
+.ohmyui-color-picker--lg {
+  --ohmyui-color-picker-height: var(--ohmyui-control-height-lg);
+  --ohmyui-color-picker-icon-size: var(--ohmyui-icon-size-lg);
+  --ohmyui-color-picker-padding-x: 1em;
+  font-size: var(--ohmyui-font-size-lg);
+}
+.ohmyui-color-picker--xl {
+  --ohmyui-color-picker-height: var(--ohmyui-color-picker-height-xl);
+  --ohmyui-color-picker-icon-size: var(--ohmyui-icon-size-xl);
+  --ohmyui-color-picker-padding-x: 1em;
+  font-size: var(--ohmyui-font-size-xl);
+}
+.ohmyui-color-picker--two-icons {
+  --ohmyui-color-picker-padding-end: calc(
+    var(--ohmyui-color-picker-padding-x) + 2 *
+      var(--ohmyui-color-picker-icon-size) + 2 *
+      var(--ohmyui-color-picker-icon-gap) +
+      var(--ohmyui-color-picker-buttons-gap)
+  );
+}
+
+/* Variants */
+.ohmyui-color-picker--primary {
+  --ohmyui-color-picker-accent: var(--ohmyui-color-picker-primary-border);
+  --ohmyui-color-picker-focus-color: var(--ohmyui-color-primary-focus);
+}
+.ohmyui-color-picker--secondary {
+  --ohmyui-color-picker-accent: var(--ohmyui-color-picker-secondary-border);
+  --ohmyui-color-picker-focus-color: var(--ohmyui-color-secondary-focus);
+}
+.ohmyui-color-picker--tertiary {
+  --ohmyui-color-picker-accent: var(--ohmyui-color-picker-tertiary-border);
+  --ohmyui-color-picker-focus-color: var(--ohmyui-color-tertiary-focus);
+}
+.ohmyui-color-picker--success {
+  --ohmyui-color-picker-accent: var(--ohmyui-color-picker-success-border);
+  --ohmyui-color-picker-focus-color: var(--ohmyui-color-success-focus);
+}
+.ohmyui-color-picker--warning {
+  --ohmyui-color-picker-accent: var(--ohmyui-color-picker-warning-border);
+  --ohmyui-color-picker-focus-color: var(--ohmyui-color-warning-focus);
+}
+.ohmyui-color-picker--error {
+  --ohmyui-color-picker-accent: var(--ohmyui-color-picker-error-border);
+  --ohmyui-color-picker-focus-color: var(--ohmyui-color-error-focus);
+}
+.ohmyui-color-picker--info {
+  --ohmyui-color-picker-accent: var(--ohmyui-color-picker-info-border);
+  --ohmyui-color-picker-focus-color: var(--ohmyui-color-info-focus);
+}
+
+/* Appearances */
+.ohmyui-color-picker--outline {
+  --ohmyui-color-picker-bg: var(--ohmyui-color-picker-field-bg);
+  --ohmyui-color-picker-bg-hover: var(--ohmyui-color-picker-field-bg);
+  --ohmyui-color-picker-border: var(--ohmyui-color-picker-field-border);
+  --ohmyui-color-picker-border-hover: var(
+    --ohmyui-color-picker-field-border-hover
+  );
+  --ohmyui-color-picker-focus-bg: var(--ohmyui-color-picker-field-bg);
+}
+.ohmyui-color-picker--filled {
+  --ohmyui-color-picker-bg: var(--ohmyui-color-picker-filled-bg);
+  --ohmyui-color-picker-bg-hover: var(--ohmyui-color-picker-filled-bg-hover);
+  --ohmyui-color-picker-border: transparent;
+  --ohmyui-color-picker-border-hover: transparent;
+  --ohmyui-color-picker-focus-bg: var(--ohmyui-color-picker-field-bg);
+}
+.ohmyui-color-picker--ghost {
+  --ohmyui-color-picker-bg: transparent;
+  --ohmyui-color-picker-bg-hover: var(--ohmyui-color-picker-ghost-bg-hover);
+  --ohmyui-color-picker-border: transparent;
+  --ohmyui-color-picker-border-hover: transparent;
+  --ohmyui-color-picker-focus-bg: transparent;
+}
+
+/* States */
+.ohmyui-color-picker--valid {
+  --ohmyui-color-picker-accent: var(--ohmyui-color-picker-success-border);
+  --ohmyui-color-picker-focus-color: var(--ohmyui-color-success-focus);
+  --ohmyui-color-picker-bg: color-mix(
+    in srgb,
+    var(--ohmyui-color-success-light) 15%,
+    var(--ohmyui-color-picker-field-bg)
+  );
+  --ohmyui-color-picker-bg-hover: var(--ohmyui-color-picker-bg);
+  --ohmyui-color-picker-focus-bg: var(--ohmyui-color-picker-bg);
+  --ohmyui-color-picker-border: var(--ohmyui-color-picker-success-border);
+  --ohmyui-color-picker-border-hover: var(--ohmyui-color-picker-success-border);
+}
+.ohmyui-color-picker--invalid {
+  --ohmyui-color-picker-accent: var(--ohmyui-color-picker-error-border);
+  --ohmyui-color-picker-focus-color: var(--ohmyui-color-error-focus);
+  --ohmyui-color-picker-bg: color-mix(
+    in srgb,
+    var(--ohmyui-color-error-light) 15%,
+    var(--ohmyui-color-picker-field-bg)
+  );
+  --ohmyui-color-picker-bg-hover: var(--ohmyui-color-picker-bg);
+  --ohmyui-color-picker-focus-bg: var(--ohmyui-color-picker-bg);
+  --ohmyui-color-picker-border: var(--ohmyui-color-picker-error-border);
+  --ohmyui-color-picker-border-hover: var(--ohmyui-color-picker-error-border);
+}
+.ohmyui-color-picker--focused {
+  --ohmyui-color-picker-bg: var(--ohmyui-color-picker-focus-bg);
+  --ohmyui-color-picker-bg-hover: var(--ohmyui-color-picker-focus-bg);
+  --ohmyui-color-picker-border: var(--ohmyui-color-picker-accent);
+  --ohmyui-color-picker-border-hover: var(--ohmyui-color-picker-accent);
+  --ohmyui-color-picker-ring: 0 0 0 var(--ohmyui-color-picker-focus-ring-width)
+    var(--ohmyui-color-picker-focus-color);
+}
+.ohmyui-color-picker--disabled {
+  --ohmyui-color-picker-bg: var(--ohmyui-color-picker-disabled-bg);
+  --ohmyui-color-picker-bg-hover: var(--ohmyui-color-picker-disabled-bg);
+  --ohmyui-color-picker-border-hover: var(--ohmyui-color-picker-border);
+  --ohmyui-color-picker-opacity: var(--ohmyui-color-picker-disabled-opacity);
+}
+.ohmyui-color-picker--outline.ohmyui-color-picker--disabled {
+  --ohmyui-color-picker-border: var(--ohmyui-color-picker-disabled-border);
+}
+.ohmyui-color-picker__field:hover {
+  border-color: var(--ohmyui-color-picker-border-hover);
+  background-color: var(--ohmyui-color-picker-bg-hover);
+}
+.ohmyui-color-picker__input:disabled,
+.ohmyui-color-picker__button:disabled {
+  cursor: not-allowed;
+}
+.ohmyui-color-picker__button:not(:disabled):hover {
+  background-color: var(--ohmyui-color-picker-button-hover-bg);
+  color: var(--ohmyui-color-picker-button-hover-text);
+}
+.ohmyui-color-picker--open .ohmyui-color-picker__toggle {
+  color: var(--ohmyui-color-picker-accent);
+}
+.ohmyui-color-picker__button:focus-visible {
+  outline: var(--ohmyui-border-width-sm) solid
+    var(--ohmyui-color-picker-focus-color);
+  outline-offset: var(--ohmyui-spacing-px);
+}
+
+/* Dialog */
+.ohmyui-color-picker__panel {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  width: var(--ohmyui-color-picker-panel-width);
+  max-width: calc(100vw - 2 * var(--ohmyui-spacing-2));
+  margin: 0;
+  padding: var(--ohmyui-color-picker-panel-padding);
+  overflow: visible;
+  flex-direction: column;
+  gap: var(--ohmyui-spacing-3);
+  border: var(--ohmyui-border-width-xs) solid
+    var(--ohmyui-color-picker-panel-border);
+  border-radius: var(--ohmyui-radius-lg);
+  background: var(--ohmyui-color-picker-panel-bg);
+  color: var(--ohmyui-color-text-default);
+  box-shadow: var(--ohmyui-color-picker-panel-shadow);
+  font-size: var(--ohmyui-font-size-md);
+}
+.ohmyui-color-picker__panel:popover-open {
+  display: flex;
+  animation: ohmyui-color-picker-in var(--ohmyui-color-picker-duration)
+    var(--ohmyui-transition-easing-ease-out);
+}
+.ohmyui-color-picker__panel[data-side='top'] {
+  --ohmyui-color-picker-panel-shift: 4px;
+}
+.ohmyui-color-picker__panel:focus {
+  outline: none;
+}
+
+/* Area */
+.ohmyui-color-picker__area {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--ohmyui-radius-md);
+  background:
+    linear-gradient(to top, var(--ohmyui-color-picker-black), transparent),
+    linear-gradient(
+      to right,
+      var(--ohmyui-color-picker-white),
+      var(--ohmyui-color-picker-hue)
+    );
+  box-shadow: var(--ohmyui-color-picker-edge);
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+}
+.ohmyui-color-picker__thumb {
+  position: absolute;
+  box-sizing: border-box;
+  width: var(--ohmyui-color-picker-thumb-size);
+  height: var(--ohmyui-color-picker-thumb-size);
+  margin: calc(var(--ohmyui-color-picker-thumb-size) / -2) 0 0
+    calc(var(--ohmyui-color-picker-thumb-size) / -2);
+  border: var(--ohmyui-color-picker-thumb-border) solid
+    var(--ohmyui-color-picker-white);
+  border-radius: var(--ohmyui-radius-full);
+  box-shadow: var(--ohmyui-color-picker-edge);
+  outline: none;
+  cursor: grab;
+}
+
+/* Controls */
+.ohmyui-color-picker__controls {
+  display: flex;
+  align-items: center;
+  gap: var(--ohmyui-spacing-2);
+}
+.ohmyui-color-picker__eye-dropper {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--ohmyui-color-picker-preview-size);
+  height: var(--ohmyui-color-picker-preview-size);
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: var(--ohmyui-radius-sm);
+  background: transparent;
+  color: var(--ohmyui-color-picker-icon-color);
+  cursor: pointer;
+}
+.ohmyui-color-picker__eye-dropper svg {
+  width: var(--ohmyui-icon-size-lg);
+  height: var(--ohmyui-icon-size-lg);
+}
+.ohmyui-color-picker__preview {
+  flex: none;
+  width: var(--ohmyui-color-picker-preview-size);
+  height: var(--ohmyui-color-picker-preview-size);
+  overflow: hidden;
+  border-radius: var(--ohmyui-radius-full);
+  background: var(--ohmyui-color-picker-checker);
+}
+.ohmyui-color-picker__preview-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  box-shadow: var(--ohmyui-color-picker-edge);
+}
+.ohmyui-color-picker__sliders {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Sliders */
+.ohmyui-color-picker__slider {
+  --ohmyui-color-picker-slider-edge: var(--ohmyui-color-picker-edge);
+  display: block;
+  width: 100%;
+  /* The pointer target is taller than the track it draws. */
+  height: var(--ohmyui-control-target-min);
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+}
+.ohmyui-color-picker__slider--hue {
+  --ohmyui-color-picker-track: linear-gradient(
+    to right,
+    hsl(0, 100%, 50%),
+    hsl(60, 100%, 50%),
+    hsl(120, 100%, 50%),
+    hsl(180, 100%, 50%),
+    hsl(240, 100%, 50%),
+    hsl(300, 100%, 50%),
+    hsl(360, 100%, 50%)
+  );
+}
+.ohmyui-color-picker__slider--alpha {
+  --ohmyui-color-picker-track:
+    linear-gradient(to right, transparent, var(--ohmyui-color-picker-opaque)),
+    var(--ohmyui-color-picker-checker);
+}
+.ohmyui-color-picker__slider::-webkit-slider-runnable-track {
+  height: var(--ohmyui-color-picker-track-height);
+  border-radius: var(--ohmyui-radius-full);
+  background: var(--ohmyui-color-picker-track);
+  box-shadow: var(--ohmyui-color-picker-edge);
+}
+.ohmyui-color-picker__slider::-moz-range-track {
+  height: var(--ohmyui-color-picker-track-height);
+  border-radius: var(--ohmyui-radius-full);
+  background: var(--ohmyui-color-picker-track);
+  box-shadow: var(--ohmyui-color-picker-edge);
+}
+.ohmyui-color-picker__slider::-webkit-slider-thumb {
+  box-sizing: border-box;
+  width: var(--ohmyui-color-picker-slider-thumb-size);
+  height: var(--ohmyui-color-picker-slider-thumb-size);
+  margin-top: calc(
+    (
+        var(--ohmyui-color-picker-track-height) -
+          var(--ohmyui-color-picker-slider-thumb-size)
+      ) /
+      2
+  );
+  border: var(--ohmyui-color-picker-thumb-border) solid
+    var(--ohmyui-color-picker-white);
+  border-radius: var(--ohmyui-radius-full);
+  background: transparent;
+  box-shadow: var(--ohmyui-color-picker-slider-edge);
+  appearance: none;
+}
+.ohmyui-color-picker__slider::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--ohmyui-color-picker-slider-thumb-size);
+  height: var(--ohmyui-color-picker-slider-thumb-size);
+  border: var(--ohmyui-color-picker-thumb-border) solid
+    var(--ohmyui-color-picker-white);
+  border-radius: var(--ohmyui-radius-full);
+  background: transparent;
+  box-shadow: var(--ohmyui-color-picker-slider-edge);
+}
+
+/* Suggested colors */
+.ohmyui-color-picker__swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ohmyui-spacing-1-5);
+}
+.ohmyui-color-picker__option {
+  flex: none;
+  width: var(--ohmyui-color-picker-option-size);
+  height: var(--ohmyui-color-picker-option-size);
+  border-radius: var(--ohmyui-radius-sm);
+  background: var(--ohmyui-color-picker-checker);
+  cursor: pointer;
+}
+.ohmyui-color-picker__option-fill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  box-shadow: var(--ohmyui-color-picker-edge);
+  color: var(--ohmyui-color-picker-black);
+}
+.ohmyui-color-picker__option--dark .ohmyui-color-picker__option-fill {
+  color: var(--ohmyui-color-picker-white);
+}
+.ohmyui-color-picker__option-fill svg {
+  width: var(--ohmyui-icon-size-md);
+  height: var(--ohmyui-icon-size-md);
+  opacity: 0;
+}
+
+/* Panel sizes */
+.ohmyui-color-picker--xs,
+.ohmyui-color-picker--sm {
+  --ohmyui-color-picker-panel-width: 216px;
+  --ohmyui-color-picker-thumb-size: var(--ohmyui-spacing-4);
+  --ohmyui-color-picker-slider-thumb-size: var(--ohmyui-spacing-4);
+  --ohmyui-color-picker-preview-size: var(--ohmyui-spacing-8);
+  --ohmyui-color-picker-option-size: var(--ohmyui-spacing-6);
+}
+.ohmyui-color-picker--md,
+.ohmyui-color-picker--lg {
+  --ohmyui-color-picker-panel-width: 256px;
+  --ohmyui-color-picker-thumb-size: var(--ohmyui-spacing-5);
+  --ohmyui-color-picker-slider-thumb-size: var(--ohmyui-spacing-4);
+  --ohmyui-color-picker-preview-size: var(--ohmyui-spacing-8);
+  --ohmyui-color-picker-option-size: var(--ohmyui-spacing-6);
+}
+.ohmyui-color-picker--xl {
+  --ohmyui-color-picker-panel-width: 296px;
+  --ohmyui-color-picker-thumb-size: var(--ohmyui-spacing-6);
+  --ohmyui-color-picker-slider-thumb-size: var(--ohmyui-spacing-5);
+  --ohmyui-color-picker-preview-size: var(--ohmyui-spacing-10);
+  --ohmyui-color-picker-option-size: var(--ohmyui-spacing-7);
+  --ohmyui-color-picker-track-height: var(--ohmyui-spacing-3-5);
+}
+
+/* Dialog states */
+.ohmyui-color-picker__thumb:focus-visible {
+  box-shadow:
+    var(--ohmyui-color-picker-edge),
+    0 0 0 calc(var(--ohmyui-color-picker-focus-ring-width) + 1px)
+      var(--ohmyui-color-picker-focus-color);
+}
+.ohmyui-color-picker__area--dragging,
+.ohmyui-color-picker__area--dragging .ohmyui-color-picker__thumb {
+  cursor: grabbing;
+}
+.ohmyui-color-picker__slider:focus-visible {
+  outline: none;
+  --ohmyui-color-picker-slider-edge:
+    var(--ohmyui-color-picker-edge),
+    0 0 0 calc(var(--ohmyui-color-picker-focus-ring-width) + 1px)
+      var(--ohmyui-color-picker-focus-color);
+}
+.ohmyui-color-picker__eye-dropper:not(:disabled):hover {
+  background-color: var(--ohmyui-color-picker-button-hover-bg);
+  color: var(--ohmyui-color-picker-button-hover-text);
+}
+.ohmyui-color-picker__eye-dropper:focus-visible,
+.ohmyui-color-picker__option:focus-visible {
+  outline: var(--ohmyui-border-width-sm) solid
+    var(--ohmyui-color-picker-focus-color);
+  outline-offset: var(--ohmyui-spacing-0-5);
+}
+.ohmyui-color-picker__option--selected {
+  box-shadow:
+    0 0 0 var(--ohmyui-spacing-0-5) var(--ohmyui-color-picker-panel-bg),
+    0 0 0 var(--ohmyui-spacing-1) var(--ohmyui-color-picker-accent);
+}
+.ohmyui-color-picker__option--selected svg {
+  opacity: 1;
+}
+.ohmyui-color-picker__slider:disabled,
+.ohmyui-color-picker__eye-dropper:disabled,
+.ohmyui-color-picker__thumb[aria-disabled='true'],
+.ohmyui-color-picker__option[aria-disabled='true'] {
+  opacity: var(--ohmyui-color-picker-disabled-opacity);
+  cursor: not-allowed;
+}
+
+/* Touch devices */
+@media (hover: none) {
+  .ohmyui-color-picker__eye-dropper:not(:disabled):hover {
+    background-color: transparent;
+    color: var(--ohmyui-color-picker-icon-color);
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  ohmyui-color-picker {
+    --ohmyui-color-picker-duration: 0ms;
+  }
+}
+
+/* Animations */
+@keyframes ohmyui-color-picker-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--ohmyui-color-picker-panel-shift));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* ohmyui-combobox: packages/ohmyui-angular/src/lib/combobox/combobox.css */
@@ -1459,6 +2558,961 @@ ohmyui-copy-button {
 .ohmyui-copy-button:disabled {
   opacity: var(--ohmyui-copy-button-disabled-opacity);
   cursor: not-allowed;
+}
+
+/* ohmyui-date-picker: packages/ohmyui-angular/src/lib/date-picker/date-picker.css */
+
+/* Host */
+ohmyui-date-picker {
+  display: block;
+  --ohmyui-date-picker-field-bg: var(--ohmyui-color-neutral-0);
+  --ohmyui-date-picker-field-border: var(--ohmyui-color-border-control);
+  --ohmyui-date-picker-field-border-hover: var(
+    --ohmyui-color-border-control-hover
+  );
+  --ohmyui-date-picker-filled-bg: var(--ohmyui-color-neutral-100);
+  --ohmyui-date-picker-filled-bg-hover: var(--ohmyui-color-neutral-200);
+  --ohmyui-date-picker-ghost-bg-hover: var(--ohmyui-color-neutral-100);
+  --ohmyui-date-picker-disabled-bg: var(--ohmyui-color-neutral-100);
+  --ohmyui-date-picker-disabled-border: var(--ohmyui-color-neutral-200);
+  --ohmyui-date-picker-text: var(--ohmyui-color-neutral-800);
+  --ohmyui-date-picker-placeholder-color: var(--ohmyui-color-text-subtle);
+  --ohmyui-date-picker-icon-color: var(--ohmyui-color-text-subtle);
+  --ohmyui-date-picker-button-hover-bg: var(--ohmyui-color-neutral-100);
+  --ohmyui-date-picker-button-hover-text: var(--ohmyui-color-neutral-600);
+  --ohmyui-date-picker-hint-color: var(--ohmyui-color-text-subtle);
+  --ohmyui-date-picker-primary-border: var(--ohmyui-color-primary-strong);
+  --ohmyui-date-picker-secondary-border: var(--ohmyui-color-secondary-strong);
+  --ohmyui-date-picker-tertiary-border: var(--ohmyui-color-tertiary-strong);
+  --ohmyui-date-picker-success-border: var(--ohmyui-color-success-strong);
+  --ohmyui-date-picker-warning-border: var(--ohmyui-color-warning-strong);
+  --ohmyui-date-picker-error-border: var(--ohmyui-color-error-strong);
+  --ohmyui-date-picker-info-border: var(--ohmyui-color-info-strong);
+  --ohmyui-date-picker-border-width: 1.5px;
+  --ohmyui-date-picker-focus-ring-width: 3px;
+  --ohmyui-date-picker-height-xl: 56px;
+  --ohmyui-date-picker-icon-gap: 0.4em;
+  --ohmyui-date-picker-disabled-opacity: 0.65;
+  --ohmyui-date-picker-panel-bg: var(--ohmyui-color-surface-default);
+  --ohmyui-date-picker-panel-border: var(--ohmyui-color-border-default);
+  --ohmyui-date-picker-panel-shadow: var(--ohmyui-shadow-lg);
+  --ohmyui-date-picker-panel-padding: var(--ohmyui-spacing-3);
+  --ohmyui-date-picker-panel-shift: -4px;
+  --ohmyui-date-picker-duration: var(--ohmyui-transition-duration-fast);
+  --ohmyui-date-picker-easing: var(--ohmyui-transition-easing-ease-in-out);
+}
+
+/* Dark theme */
+.dark-theme ohmyui-date-picker {
+  --ohmyui-date-picker-field-bg: var(--ohmyui-color-neutral-100);
+  --ohmyui-date-picker-filled-bg: var(--ohmyui-color-neutral-200);
+  --ohmyui-date-picker-filled-bg-hover: var(--ohmyui-color-neutral-300);
+  --ohmyui-date-picker-ghost-bg-hover: var(--ohmyui-color-neutral-200);
+  --ohmyui-date-picker-disabled-border: var(--ohmyui-color-neutral-500);
+  --ohmyui-date-picker-button-hover-bg: var(--ohmyui-color-neutral-300);
+  --ohmyui-date-picker-button-hover-text: var(--ohmyui-color-neutral-800);
+}
+
+/* Base */
+.ohmyui-date-picker {
+  --ohmyui-date-picker-padding-end: calc(
+    var(--ohmyui-date-picker-padding-x) + var(--ohmyui-date-picker-icon-size) +
+      var(--ohmyui-date-picker-icon-gap)
+  );
+  /* Room between two buttons, so that their pointer targets do not overlap. */
+  --ohmyui-date-picker-buttons-gap: max(
+    var(--ohmyui-date-picker-icon-gap),
+    calc(var(--ohmyui-control-target-min) - var(--ohmyui-date-picker-icon-size))
+  );
+  display: flex;
+  flex-direction: column;
+  gap: var(--ohmyui-spacing-1-5);
+  width: 100%;
+  font-family: inherit;
+}
+.ohmyui-date-picker__hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Label */
+.ohmyui-date-picker__label {
+  font-size: var(--ohmyui-font-size-sm);
+  font-weight: var(--ohmyui-font-weight-semibold);
+  color: var(--ohmyui-color-neutral-600);
+  line-height: var(--ohmyui-font-line-height-tight);
+  cursor: pointer;
+}
+.ohmyui-date-picker__label--required::after {
+  content: ' *';
+  color: var(--ohmyui-color-error-strong);
+}
+
+/* Field */
+.ohmyui-date-picker__field {
+  position: relative;
+  display: flex;
+  min-height: var(--ohmyui-date-picker-height);
+  background: var(--ohmyui-date-picker-bg);
+  border: var(--ohmyui-date-picker-border-width) solid
+    var(--ohmyui-date-picker-border);
+  border-radius: var(--ohmyui-radius-md);
+  box-shadow: var(--ohmyui-date-picker-ring, none);
+  opacity: var(--ohmyui-date-picker-opacity, 1);
+  transition:
+    border-color var(--ohmyui-date-picker-duration)
+      var(--ohmyui-date-picker-easing),
+    box-shadow var(--ohmyui-date-picker-duration)
+      var(--ohmyui-date-picker-easing),
+    background-color var(--ohmyui-date-picker-duration)
+      var(--ohmyui-date-picker-easing);
+}
+.ohmyui-date-picker__input {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0 var(--ohmyui-date-picker-padding-end) 0
+    var(--ohmyui-date-picker-padding-x);
+  border: none;
+  border-radius: inherit;
+  background: transparent;
+  color: var(--ohmyui-date-picker-text);
+  font: inherit;
+  line-height: var(--ohmyui-font-line-height-normal);
+  text-overflow: ellipsis;
+  outline: none;
+}
+.ohmyui-date-picker__input::placeholder {
+  color: var(--ohmyui-date-picker-placeholder-color);
+  opacity: 1;
+}
+
+/* Icons */
+.ohmyui-date-picker__icons {
+  position: absolute;
+  top: 0;
+  right: var(--ohmyui-date-picker-padding-x);
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--ohmyui-date-picker-buttons-gap);
+  color: var(--ohmyui-date-picker-icon-color);
+  pointer-events: none;
+}
+.ohmyui-date-picker__icon {
+  display: flex;
+}
+.ohmyui-date-picker__icon svg,
+.ohmyui-date-picker__button svg {
+  width: var(--ohmyui-date-picker-icon-size);
+  height: var(--ohmyui-date-picker-icon-size);
+}
+.ohmyui-date-picker__status {
+  color: var(--ohmyui-date-picker-accent);
+}
+.ohmyui-date-picker__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--ohmyui-control-target-min);
+  min-height: var(--ohmyui-control-target-min);
+  /* Minimum pointer target that takes the room of the icon only. */
+  margin: calc(
+    (var(--ohmyui-date-picker-icon-size) - var(--ohmyui-control-target-min)) / 2
+  );
+  padding: 0;
+  border: none;
+  border-radius: var(--ohmyui-radius-xs);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+  transition:
+    color var(--ohmyui-date-picker-duration) var(--ohmyui-date-picker-easing),
+    background-color var(--ohmyui-date-picker-duration)
+      var(--ohmyui-date-picker-easing);
+}
+
+/* Message */
+.ohmyui-date-picker__hint {
+  font-size: var(--ohmyui-font-size-sm);
+  color: var(--ohmyui-date-picker-hint-color);
+  line-height: var(--ohmyui-font-line-height-snug);
+}
+.ohmyui-date-picker__hint--error {
+  color: var(--ohmyui-date-picker-error-border);
+  font-weight: var(--ohmyui-font-weight-medium);
+}
+.ohmyui-date-picker__hint--success {
+  color: var(--ohmyui-date-picker-success-border);
+  font-weight: var(--ohmyui-font-weight-medium);
+}
+
+/* Sizes */
+.ohmyui-date-picker--xs {
+  --ohmyui-date-picker-height: var(--ohmyui-control-height-xs);
+  --ohmyui-date-picker-icon-size: var(--ohmyui-icon-size-xs);
+  --ohmyui-date-picker-padding-x: 0.65em;
+  font-size: var(--ohmyui-font-size-xs);
+}
+.ohmyui-date-picker--sm {
+  --ohmyui-date-picker-height: var(--ohmyui-control-height-sm);
+  --ohmyui-date-picker-icon-size: var(--ohmyui-icon-size-sm);
+  --ohmyui-date-picker-padding-x: 0.75em;
+  font-size: var(--ohmyui-font-size-sm);
+}
+.ohmyui-date-picker--md {
+  --ohmyui-date-picker-height: var(--ohmyui-control-height-md);
+  --ohmyui-date-picker-icon-size: var(--ohmyui-icon-size-md);
+  --ohmyui-date-picker-padding-x: 0.9em;
+  font-size: var(--ohmyui-font-size-md);
+}
+.ohmyui-date-picker--lg {
+  --ohmyui-date-picker-height: var(--ohmyui-control-height-lg);
+  --ohmyui-date-picker-icon-size: var(--ohmyui-icon-size-lg);
+  --ohmyui-date-picker-padding-x: 1em;
+  font-size: var(--ohmyui-font-size-lg);
+}
+.ohmyui-date-picker--xl {
+  --ohmyui-date-picker-height: var(--ohmyui-date-picker-height-xl);
+  --ohmyui-date-picker-icon-size: var(--ohmyui-icon-size-xl);
+  --ohmyui-date-picker-padding-x: 1em;
+  font-size: var(--ohmyui-font-size-xl);
+}
+.ohmyui-date-picker--two-icons {
+  --ohmyui-date-picker-padding-end: calc(
+    var(--ohmyui-date-picker-padding-x) + 2 *
+      var(--ohmyui-date-picker-icon-size) + 2 *
+      var(--ohmyui-date-picker-icon-gap) + var(--ohmyui-date-picker-buttons-gap)
+  );
+}
+
+/* Variants */
+.ohmyui-date-picker--primary {
+  --ohmyui-date-picker-accent: var(--ohmyui-date-picker-primary-border);
+  --ohmyui-date-picker-focus-color: var(--ohmyui-color-primary-focus);
+}
+.ohmyui-date-picker--secondary {
+  --ohmyui-date-picker-accent: var(--ohmyui-date-picker-secondary-border);
+  --ohmyui-date-picker-focus-color: var(--ohmyui-color-secondary-focus);
+}
+.ohmyui-date-picker--tertiary {
+  --ohmyui-date-picker-accent: var(--ohmyui-date-picker-tertiary-border);
+  --ohmyui-date-picker-focus-color: var(--ohmyui-color-tertiary-focus);
+}
+.ohmyui-date-picker--success {
+  --ohmyui-date-picker-accent: var(--ohmyui-date-picker-success-border);
+  --ohmyui-date-picker-focus-color: var(--ohmyui-color-success-focus);
+}
+.ohmyui-date-picker--warning {
+  --ohmyui-date-picker-accent: var(--ohmyui-date-picker-warning-border);
+  --ohmyui-date-picker-focus-color: var(--ohmyui-color-warning-focus);
+}
+.ohmyui-date-picker--error {
+  --ohmyui-date-picker-accent: var(--ohmyui-date-picker-error-border);
+  --ohmyui-date-picker-focus-color: var(--ohmyui-color-error-focus);
+}
+.ohmyui-date-picker--info {
+  --ohmyui-date-picker-accent: var(--ohmyui-date-picker-info-border);
+  --ohmyui-date-picker-focus-color: var(--ohmyui-color-info-focus);
+}
+
+/* Appearances */
+.ohmyui-date-picker--outline {
+  --ohmyui-date-picker-bg: var(--ohmyui-date-picker-field-bg);
+  --ohmyui-date-picker-bg-hover: var(--ohmyui-date-picker-field-bg);
+  --ohmyui-date-picker-border: var(--ohmyui-date-picker-field-border);
+  --ohmyui-date-picker-border-hover: var(
+    --ohmyui-date-picker-field-border-hover
+  );
+  --ohmyui-date-picker-focus-bg: var(--ohmyui-date-picker-field-bg);
+}
+.ohmyui-date-picker--filled {
+  --ohmyui-date-picker-bg: var(--ohmyui-date-picker-filled-bg);
+  --ohmyui-date-picker-bg-hover: var(--ohmyui-date-picker-filled-bg-hover);
+  --ohmyui-date-picker-border: transparent;
+  --ohmyui-date-picker-border-hover: transparent;
+  --ohmyui-date-picker-focus-bg: var(--ohmyui-date-picker-field-bg);
+}
+.ohmyui-date-picker--ghost {
+  --ohmyui-date-picker-bg: transparent;
+  --ohmyui-date-picker-bg-hover: var(--ohmyui-date-picker-ghost-bg-hover);
+  --ohmyui-date-picker-border: transparent;
+  --ohmyui-date-picker-border-hover: transparent;
+  --ohmyui-date-picker-focus-bg: transparent;
+}
+
+/* States */
+.ohmyui-date-picker--valid {
+  --ohmyui-date-picker-accent: var(--ohmyui-date-picker-success-border);
+  --ohmyui-date-picker-focus-color: var(--ohmyui-color-success-focus);
+  --ohmyui-date-picker-bg: color-mix(
+    in srgb,
+    var(--ohmyui-color-success-light) 15%,
+    var(--ohmyui-date-picker-field-bg)
+  );
+  --ohmyui-date-picker-bg-hover: var(--ohmyui-date-picker-bg);
+  --ohmyui-date-picker-focus-bg: var(--ohmyui-date-picker-bg);
+  --ohmyui-date-picker-border: var(--ohmyui-date-picker-success-border);
+  --ohmyui-date-picker-border-hover: var(--ohmyui-date-picker-success-border);
+}
+.ohmyui-date-picker--invalid {
+  --ohmyui-date-picker-accent: var(--ohmyui-date-picker-error-border);
+  --ohmyui-date-picker-focus-color: var(--ohmyui-color-error-focus);
+  --ohmyui-date-picker-bg: color-mix(
+    in srgb,
+    var(--ohmyui-color-error-light) 15%,
+    var(--ohmyui-date-picker-field-bg)
+  );
+  --ohmyui-date-picker-bg-hover: var(--ohmyui-date-picker-bg);
+  --ohmyui-date-picker-focus-bg: var(--ohmyui-date-picker-bg);
+  --ohmyui-date-picker-border: var(--ohmyui-date-picker-error-border);
+  --ohmyui-date-picker-border-hover: var(--ohmyui-date-picker-error-border);
+}
+.ohmyui-date-picker--focused {
+  --ohmyui-date-picker-bg: var(--ohmyui-date-picker-focus-bg);
+  --ohmyui-date-picker-bg-hover: var(--ohmyui-date-picker-focus-bg);
+  --ohmyui-date-picker-border: var(--ohmyui-date-picker-accent);
+  --ohmyui-date-picker-border-hover: var(--ohmyui-date-picker-accent);
+  --ohmyui-date-picker-ring: 0 0 0 var(--ohmyui-date-picker-focus-ring-width)
+    var(--ohmyui-date-picker-focus-color);
+}
+.ohmyui-date-picker--disabled {
+  --ohmyui-date-picker-bg: var(--ohmyui-date-picker-disabled-bg);
+  --ohmyui-date-picker-bg-hover: var(--ohmyui-date-picker-disabled-bg);
+  --ohmyui-date-picker-border-hover: var(--ohmyui-date-picker-border);
+  --ohmyui-date-picker-opacity: var(--ohmyui-date-picker-disabled-opacity);
+}
+.ohmyui-date-picker--outline.ohmyui-date-picker--disabled {
+  --ohmyui-date-picker-border: var(--ohmyui-date-picker-disabled-border);
+}
+.ohmyui-date-picker__field:hover {
+  border-color: var(--ohmyui-date-picker-border-hover);
+  background-color: var(--ohmyui-date-picker-bg-hover);
+}
+.ohmyui-date-picker__input:disabled,
+.ohmyui-date-picker__button:disabled {
+  cursor: not-allowed;
+}
+.ohmyui-date-picker__button:not(:disabled):hover {
+  background-color: var(--ohmyui-date-picker-button-hover-bg);
+  color: var(--ohmyui-date-picker-button-hover-text);
+}
+.ohmyui-date-picker--open .ohmyui-date-picker__toggle {
+  color: var(--ohmyui-date-picker-accent);
+}
+.ohmyui-date-picker__button:focus-visible {
+  outline: var(--ohmyui-border-width-sm) solid
+    var(--ohmyui-date-picker-focus-color);
+  outline-offset: var(--ohmyui-spacing-px);
+}
+
+/* Dialog */
+.ohmyui-date-picker__panel {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  max-width: calc(100vw - 2 * var(--ohmyui-spacing-2));
+  margin: 0;
+  padding: var(--ohmyui-date-picker-panel-padding);
+  overflow: visible;
+  border: var(--ohmyui-border-width-xs) solid
+    var(--ohmyui-date-picker-panel-border);
+  border-radius: var(--ohmyui-radius-lg);
+  background: var(--ohmyui-date-picker-panel-bg);
+  color: var(--ohmyui-color-text-default);
+  box-shadow: var(--ohmyui-date-picker-panel-shadow);
+  /* The calendar keeps its own sizes, not the font size of the field. */
+  font-size: var(--ohmyui-font-size-md);
+}
+.ohmyui-date-picker__panel:popover-open {
+  animation: ohmyui-date-picker-in var(--ohmyui-date-picker-duration)
+    var(--ohmyui-transition-easing-ease-out);
+}
+.ohmyui-date-picker__panel[data-side='top'] {
+  --ohmyui-date-picker-panel-shift: 4px;
+}
+.ohmyui-date-picker__panel:focus {
+  outline: none;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  ohmyui-date-picker {
+    --ohmyui-date-picker-duration: 0ms;
+  }
+}
+
+/* Animations */
+@keyframes ohmyui-date-picker-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--ohmyui-date-picker-panel-shift));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ohmyui-date-time-picker: packages/ohmyui-angular/src/lib/date-time-picker/date-time-picker.css */
+
+/* Host */
+ohmyui-date-time-picker {
+  display: block;
+  --ohmyui-date-time-picker-field-bg: var(--ohmyui-color-neutral-0);
+  --ohmyui-date-time-picker-field-border: var(--ohmyui-color-border-control);
+  --ohmyui-date-time-picker-field-border-hover: var(
+    --ohmyui-color-border-control-hover
+  );
+  --ohmyui-date-time-picker-filled-bg: var(--ohmyui-color-neutral-100);
+  --ohmyui-date-time-picker-filled-bg-hover: var(--ohmyui-color-neutral-200);
+  --ohmyui-date-time-picker-ghost-bg-hover: var(--ohmyui-color-neutral-100);
+  --ohmyui-date-time-picker-disabled-bg: var(--ohmyui-color-neutral-100);
+  --ohmyui-date-time-picker-disabled-border: var(--ohmyui-color-neutral-200);
+  --ohmyui-date-time-picker-text: var(--ohmyui-color-neutral-800);
+  --ohmyui-date-time-picker-placeholder-color: var(--ohmyui-color-text-subtle);
+  --ohmyui-date-time-picker-icon-color: var(--ohmyui-color-text-subtle);
+  --ohmyui-date-time-picker-button-hover-bg: var(--ohmyui-color-neutral-100);
+  --ohmyui-date-time-picker-button-hover-text: var(--ohmyui-color-neutral-600);
+  --ohmyui-date-time-picker-hint-color: var(--ohmyui-color-text-subtle);
+  --ohmyui-date-time-picker-primary-border: var(--ohmyui-color-primary-strong);
+  --ohmyui-date-time-picker-secondary-border: var(
+    --ohmyui-color-secondary-strong
+  );
+  --ohmyui-date-time-picker-tertiary-border: var(
+    --ohmyui-color-tertiary-strong
+  );
+  --ohmyui-date-time-picker-success-border: var(--ohmyui-color-success-strong);
+  --ohmyui-date-time-picker-warning-border: var(--ohmyui-color-warning-strong);
+  --ohmyui-date-time-picker-error-border: var(--ohmyui-color-error-strong);
+  --ohmyui-date-time-picker-info-border: var(--ohmyui-color-info-strong);
+  --ohmyui-date-time-picker-border-width: 1.5px;
+  --ohmyui-date-time-picker-focus-ring-width: 3px;
+  --ohmyui-date-time-picker-height-xl: 56px;
+  --ohmyui-date-time-picker-icon-gap: 0.4em;
+  --ohmyui-date-time-picker-disabled-opacity: 0.65;
+  --ohmyui-date-time-picker-panel-bg: var(--ohmyui-color-surface-default);
+  --ohmyui-date-time-picker-panel-border: var(--ohmyui-color-border-default);
+  --ohmyui-date-time-picker-panel-shadow: var(--ohmyui-shadow-lg);
+  --ohmyui-date-time-picker-panel-padding: var(--ohmyui-spacing-3);
+  --ohmyui-date-time-picker-panel-shift: -4px;
+  --ohmyui-date-time-picker-duration: var(--ohmyui-transition-duration-fast);
+  --ohmyui-date-time-picker-easing: var(--ohmyui-transition-easing-ease-in-out);
+}
+
+/* Dark theme */
+.dark-theme ohmyui-date-time-picker {
+  --ohmyui-date-time-picker-field-bg: var(--ohmyui-color-neutral-100);
+  --ohmyui-date-time-picker-filled-bg: var(--ohmyui-color-neutral-200);
+  --ohmyui-date-time-picker-filled-bg-hover: var(--ohmyui-color-neutral-300);
+  --ohmyui-date-time-picker-ghost-bg-hover: var(--ohmyui-color-neutral-200);
+  --ohmyui-date-time-picker-disabled-border: var(--ohmyui-color-neutral-500);
+  --ohmyui-date-time-picker-button-hover-bg: var(--ohmyui-color-neutral-300);
+  --ohmyui-date-time-picker-button-hover-text: var(--ohmyui-color-neutral-800);
+}
+
+/* Base */
+.ohmyui-date-time-picker {
+  --ohmyui-date-time-picker-padding-end: calc(
+    var(--ohmyui-date-time-picker-padding-x) +
+      var(--ohmyui-date-time-picker-icon-size) +
+      var(--ohmyui-date-time-picker-icon-gap)
+  );
+  /* Room between two buttons, so that their pointer targets do not overlap. */
+  --ohmyui-date-time-picker-buttons-gap: max(
+    var(--ohmyui-date-time-picker-icon-gap),
+    calc(
+      var(--ohmyui-control-target-min) -
+        var(--ohmyui-date-time-picker-icon-size)
+    )
+  );
+  display: flex;
+  flex-direction: column;
+  gap: var(--ohmyui-spacing-1-5);
+  width: 100%;
+  font-family: inherit;
+}
+.ohmyui-date-time-picker__hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Label */
+.ohmyui-date-time-picker__label {
+  font-size: var(--ohmyui-font-size-sm);
+  font-weight: var(--ohmyui-font-weight-semibold);
+  color: var(--ohmyui-color-neutral-600);
+  line-height: var(--ohmyui-font-line-height-tight);
+  cursor: pointer;
+}
+.ohmyui-date-time-picker__label--required::after {
+  content: ' *';
+  color: var(--ohmyui-color-error-strong);
+}
+
+/* Field */
+.ohmyui-date-time-picker__field {
+  position: relative;
+  display: flex;
+  min-height: var(--ohmyui-date-time-picker-height);
+  background: var(--ohmyui-date-time-picker-bg);
+  border: var(--ohmyui-date-time-picker-border-width) solid
+    var(--ohmyui-date-time-picker-border);
+  border-radius: var(--ohmyui-radius-md);
+  box-shadow: var(--ohmyui-date-time-picker-ring, none);
+  opacity: var(--ohmyui-date-time-picker-opacity, 1);
+  transition:
+    border-color var(--ohmyui-date-time-picker-duration)
+      var(--ohmyui-date-time-picker-easing),
+    box-shadow var(--ohmyui-date-time-picker-duration)
+      var(--ohmyui-date-time-picker-easing),
+    background-color var(--ohmyui-date-time-picker-duration)
+      var(--ohmyui-date-time-picker-easing);
+}
+.ohmyui-date-time-picker__input {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0 var(--ohmyui-date-time-picker-padding-end) 0
+    var(--ohmyui-date-time-picker-padding-x);
+  border: none;
+  border-radius: inherit;
+  background: transparent;
+  color: var(--ohmyui-date-time-picker-text);
+  font: inherit;
+  line-height: var(--ohmyui-font-line-height-normal);
+  text-overflow: ellipsis;
+  outline: none;
+}
+.ohmyui-date-time-picker__input::placeholder {
+  color: var(--ohmyui-date-time-picker-placeholder-color);
+  opacity: 1;
+}
+
+/* Icons */
+.ohmyui-date-time-picker__icons {
+  position: absolute;
+  top: 0;
+  right: var(--ohmyui-date-time-picker-padding-x);
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--ohmyui-date-time-picker-buttons-gap);
+  color: var(--ohmyui-date-time-picker-icon-color);
+  pointer-events: none;
+}
+.ohmyui-date-time-picker__icon {
+  display: flex;
+}
+.ohmyui-date-time-picker__icon svg,
+.ohmyui-date-time-picker__button svg {
+  width: var(--ohmyui-date-time-picker-icon-size);
+  height: var(--ohmyui-date-time-picker-icon-size);
+}
+.ohmyui-date-time-picker__status {
+  color: var(--ohmyui-date-time-picker-accent);
+}
+.ohmyui-date-time-picker__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--ohmyui-control-target-min);
+  min-height: var(--ohmyui-control-target-min);
+  /* Minimum pointer target that takes the room of the icon only. */
+  margin: calc(
+    (
+        var(--ohmyui-date-time-picker-icon-size) -
+          var(--ohmyui-control-target-min)
+      ) /
+      2
+  );
+  padding: 0;
+  border: none;
+  border-radius: var(--ohmyui-radius-xs);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+  transition:
+    color var(--ohmyui-date-time-picker-duration)
+      var(--ohmyui-date-time-picker-easing),
+    background-color var(--ohmyui-date-time-picker-duration)
+      var(--ohmyui-date-time-picker-easing);
+}
+
+/* Message */
+.ohmyui-date-time-picker__hint {
+  font-size: var(--ohmyui-font-size-sm);
+  color: var(--ohmyui-date-time-picker-hint-color);
+  line-height: var(--ohmyui-font-line-height-snug);
+}
+.ohmyui-date-time-picker__hint--error {
+  color: var(--ohmyui-date-time-picker-error-border);
+  font-weight: var(--ohmyui-font-weight-medium);
+}
+.ohmyui-date-time-picker__hint--success {
+  color: var(--ohmyui-date-time-picker-success-border);
+  font-weight: var(--ohmyui-font-weight-medium);
+}
+
+/* Sizes */
+.ohmyui-date-time-picker--xs {
+  --ohmyui-date-time-picker-height: var(--ohmyui-control-height-xs);
+  --ohmyui-date-time-picker-icon-size: var(--ohmyui-icon-size-xs);
+  --ohmyui-date-time-picker-padding-x: 0.65em;
+  font-size: var(--ohmyui-font-size-xs);
+  --ohmyui-date-time-picker-time-height: calc(
+    4 * var(--ohmyui-spacing-7) + 2 * var(--ohmyui-spacing-1)
+  );
+}
+.ohmyui-date-time-picker--sm {
+  --ohmyui-date-time-picker-height: var(--ohmyui-control-height-sm);
+  --ohmyui-date-time-picker-icon-size: var(--ohmyui-icon-size-sm);
+  --ohmyui-date-time-picker-padding-x: 0.75em;
+  font-size: var(--ohmyui-font-size-sm);
+  --ohmyui-date-time-picker-time-height: calc(
+    4 * var(--ohmyui-spacing-7) + 2 * var(--ohmyui-spacing-1)
+  );
+}
+.ohmyui-date-time-picker--md {
+  --ohmyui-date-time-picker-height: var(--ohmyui-control-height-md);
+  --ohmyui-date-time-picker-icon-size: var(--ohmyui-icon-size-md);
+  --ohmyui-date-time-picker-padding-x: 0.9em;
+  font-size: var(--ohmyui-font-size-md);
+  --ohmyui-date-time-picker-time-height: calc(
+    4 * var(--ohmyui-spacing-8) + 2 * var(--ohmyui-spacing-1)
+  );
+}
+.ohmyui-date-time-picker--lg {
+  --ohmyui-date-time-picker-height: var(--ohmyui-control-height-lg);
+  --ohmyui-date-time-picker-icon-size: var(--ohmyui-icon-size-lg);
+  --ohmyui-date-time-picker-padding-x: 1em;
+  font-size: var(--ohmyui-font-size-lg);
+  --ohmyui-date-time-picker-time-height: calc(
+    4 * var(--ohmyui-spacing-8) + 2 * var(--ohmyui-spacing-1)
+  );
+}
+.ohmyui-date-time-picker--xl {
+  --ohmyui-date-time-picker-height: var(--ohmyui-date-time-picker-height-xl);
+  --ohmyui-date-time-picker-icon-size: var(--ohmyui-icon-size-xl);
+  --ohmyui-date-time-picker-padding-x: 1em;
+  font-size: var(--ohmyui-font-size-xl);
+  --ohmyui-date-time-picker-time-height: calc(
+    4 * var(--ohmyui-spacing-10) + 2 * var(--ohmyui-spacing-1)
+  );
+}
+.ohmyui-date-time-picker--two-icons {
+  --ohmyui-date-time-picker-padding-end: calc(
+    var(--ohmyui-date-time-picker-padding-x) + 2 *
+      var(--ohmyui-date-time-picker-icon-size) + 2 *
+      var(--ohmyui-date-time-picker-icon-gap) +
+      var(--ohmyui-date-time-picker-buttons-gap)
+  );
+}
+
+/* Variants */
+.ohmyui-date-time-picker--primary {
+  --ohmyui-date-time-picker-accent: var(
+    --ohmyui-date-time-picker-primary-border
+  );
+  --ohmyui-date-time-picker-on-accent: var(--ohmyui-color-primary-on-strong);
+  --ohmyui-date-time-picker-focus-color: var(--ohmyui-color-primary-focus);
+}
+.ohmyui-date-time-picker--secondary {
+  --ohmyui-date-time-picker-accent: var(
+    --ohmyui-date-time-picker-secondary-border
+  );
+  --ohmyui-date-time-picker-on-accent: var(--ohmyui-color-secondary-on-strong);
+  --ohmyui-date-time-picker-focus-color: var(--ohmyui-color-secondary-focus);
+}
+.ohmyui-date-time-picker--tertiary {
+  --ohmyui-date-time-picker-accent: var(
+    --ohmyui-date-time-picker-tertiary-border
+  );
+  --ohmyui-date-time-picker-on-accent: var(--ohmyui-color-tertiary-on-strong);
+  --ohmyui-date-time-picker-focus-color: var(--ohmyui-color-tertiary-focus);
+}
+.ohmyui-date-time-picker--success {
+  --ohmyui-date-time-picker-accent: var(
+    --ohmyui-date-time-picker-success-border
+  );
+  --ohmyui-date-time-picker-on-accent: var(--ohmyui-color-success-on-strong);
+  --ohmyui-date-time-picker-focus-color: var(--ohmyui-color-success-focus);
+}
+.ohmyui-date-time-picker--warning {
+  --ohmyui-date-time-picker-accent: var(
+    --ohmyui-date-time-picker-warning-border
+  );
+  --ohmyui-date-time-picker-on-accent: var(--ohmyui-color-warning-on-strong);
+  --ohmyui-date-time-picker-focus-color: var(--ohmyui-color-warning-focus);
+}
+.ohmyui-date-time-picker--error {
+  --ohmyui-date-time-picker-accent: var(--ohmyui-date-time-picker-error-border);
+  --ohmyui-date-time-picker-on-accent: var(--ohmyui-color-error-on-strong);
+  --ohmyui-date-time-picker-focus-color: var(--ohmyui-color-error-focus);
+}
+.ohmyui-date-time-picker--info {
+  --ohmyui-date-time-picker-accent: var(--ohmyui-date-time-picker-info-border);
+  --ohmyui-date-time-picker-on-accent: var(--ohmyui-color-info-on-strong);
+  --ohmyui-date-time-picker-focus-color: var(--ohmyui-color-info-focus);
+}
+
+/* Appearances */
+.ohmyui-date-time-picker--outline {
+  --ohmyui-date-time-picker-bg: var(--ohmyui-date-time-picker-field-bg);
+  --ohmyui-date-time-picker-bg-hover: var(--ohmyui-date-time-picker-field-bg);
+  --ohmyui-date-time-picker-border: var(--ohmyui-date-time-picker-field-border);
+  --ohmyui-date-time-picker-border-hover: var(
+    --ohmyui-date-time-picker-field-border-hover
+  );
+  --ohmyui-date-time-picker-focus-bg: var(--ohmyui-date-time-picker-field-bg);
+}
+.ohmyui-date-time-picker--filled {
+  --ohmyui-date-time-picker-bg: var(--ohmyui-date-time-picker-filled-bg);
+  --ohmyui-date-time-picker-bg-hover: var(
+    --ohmyui-date-time-picker-filled-bg-hover
+  );
+  --ohmyui-date-time-picker-border: transparent;
+  --ohmyui-date-time-picker-border-hover: transparent;
+  --ohmyui-date-time-picker-focus-bg: var(--ohmyui-date-time-picker-field-bg);
+}
+.ohmyui-date-time-picker--ghost {
+  --ohmyui-date-time-picker-bg: transparent;
+  --ohmyui-date-time-picker-bg-hover: var(
+    --ohmyui-date-time-picker-ghost-bg-hover
+  );
+  --ohmyui-date-time-picker-border: transparent;
+  --ohmyui-date-time-picker-border-hover: transparent;
+  --ohmyui-date-time-picker-focus-bg: transparent;
+}
+
+/* States */
+.ohmyui-date-time-picker--valid {
+  --ohmyui-date-time-picker-accent: var(
+    --ohmyui-date-time-picker-success-border
+  );
+  --ohmyui-date-time-picker-focus-color: var(--ohmyui-color-success-focus);
+  --ohmyui-date-time-picker-bg: color-mix(
+    in srgb,
+    var(--ohmyui-color-success-light) 15%,
+    var(--ohmyui-date-time-picker-field-bg)
+  );
+  --ohmyui-date-time-picker-bg-hover: var(--ohmyui-date-time-picker-bg);
+  --ohmyui-date-time-picker-focus-bg: var(--ohmyui-date-time-picker-bg);
+  --ohmyui-date-time-picker-border: var(
+    --ohmyui-date-time-picker-success-border
+  );
+  --ohmyui-date-time-picker-border-hover: var(
+    --ohmyui-date-time-picker-success-border
+  );
+}
+.ohmyui-date-time-picker--invalid {
+  --ohmyui-date-time-picker-accent: var(--ohmyui-date-time-picker-error-border);
+  --ohmyui-date-time-picker-focus-color: var(--ohmyui-color-error-focus);
+  --ohmyui-date-time-picker-bg: color-mix(
+    in srgb,
+    var(--ohmyui-color-error-light) 15%,
+    var(--ohmyui-date-time-picker-field-bg)
+  );
+  --ohmyui-date-time-picker-bg-hover: var(--ohmyui-date-time-picker-bg);
+  --ohmyui-date-time-picker-focus-bg: var(--ohmyui-date-time-picker-bg);
+  --ohmyui-date-time-picker-border: var(--ohmyui-date-time-picker-error-border);
+  --ohmyui-date-time-picker-border-hover: var(
+    --ohmyui-date-time-picker-error-border
+  );
+}
+.ohmyui-date-time-picker--focused {
+  --ohmyui-date-time-picker-bg: var(--ohmyui-date-time-picker-focus-bg);
+  --ohmyui-date-time-picker-bg-hover: var(--ohmyui-date-time-picker-focus-bg);
+  --ohmyui-date-time-picker-border: var(--ohmyui-date-time-picker-accent);
+  --ohmyui-date-time-picker-border-hover: var(--ohmyui-date-time-picker-accent);
+  --ohmyui-date-time-picker-ring: 0 0 0
+    var(--ohmyui-date-time-picker-focus-ring-width)
+    var(--ohmyui-date-time-picker-focus-color);
+}
+.ohmyui-date-time-picker--disabled {
+  --ohmyui-date-time-picker-bg: var(--ohmyui-date-time-picker-disabled-bg);
+  --ohmyui-date-time-picker-bg-hover: var(
+    --ohmyui-date-time-picker-disabled-bg
+  );
+  --ohmyui-date-time-picker-border-hover: var(--ohmyui-date-time-picker-border);
+  --ohmyui-date-time-picker-opacity: var(
+    --ohmyui-date-time-picker-disabled-opacity
+  );
+}
+.ohmyui-date-time-picker--outline.ohmyui-date-time-picker--disabled {
+  --ohmyui-date-time-picker-border: var(
+    --ohmyui-date-time-picker-disabled-border
+  );
+}
+.ohmyui-date-time-picker__field:hover {
+  border-color: var(--ohmyui-date-time-picker-border-hover);
+  background-color: var(--ohmyui-date-time-picker-bg-hover);
+}
+.ohmyui-date-time-picker__input:disabled,
+.ohmyui-date-time-picker__button:disabled {
+  cursor: not-allowed;
+}
+.ohmyui-date-time-picker__button:not(:disabled):hover {
+  background-color: var(--ohmyui-date-time-picker-button-hover-bg);
+  color: var(--ohmyui-date-time-picker-button-hover-text);
+}
+.ohmyui-date-time-picker--open .ohmyui-date-time-picker__toggle {
+  color: var(--ohmyui-date-time-picker-accent);
+}
+.ohmyui-date-time-picker__button:focus-visible {
+  outline: var(--ohmyui-border-width-sm) solid
+    var(--ohmyui-date-time-picker-focus-color);
+  outline-offset: var(--ohmyui-spacing-px);
+}
+
+/* Dialog */
+.ohmyui-date-time-picker__panel {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  max-width: calc(100vw - 2 * var(--ohmyui-spacing-2));
+  margin: 0;
+  padding: var(--ohmyui-date-time-picker-panel-padding);
+  overflow: visible;
+  flex-direction: column;
+  gap: var(--ohmyui-spacing-2);
+  border: var(--ohmyui-border-width-xs) solid
+    var(--ohmyui-date-time-picker-panel-border);
+  border-radius: var(--ohmyui-radius-lg);
+  background: var(--ohmyui-date-time-picker-panel-bg);
+  color: var(--ohmyui-color-text-default);
+  box-shadow: var(--ohmyui-date-time-picker-panel-shadow);
+  /* The calendar keeps its own sizes, not the font size of the field. */
+  font-size: var(--ohmyui-font-size-md);
+}
+.ohmyui-date-time-picker__panel:popover-open {
+  display: flex;
+  animation: ohmyui-date-time-picker-in var(--ohmyui-date-time-picker-duration)
+    var(--ohmyui-transition-easing-ease-out);
+}
+.ohmyui-date-time-picker__panel[data-side='top'] {
+  --ohmyui-date-time-picker-panel-shift: 4px;
+}
+.ohmyui-date-time-picker__panel:focus {
+  outline: none;
+}
+
+/* Body */
+.ohmyui-date-time-picker__body {
+  display: flex;
+  gap: var(--ohmyui-spacing-3);
+}
+.ohmyui-date-time-picker__time {
+  display: flex;
+  flex-direction: column;
+  padding-inline-start: var(--ohmyui-spacing-3);
+  border-inline-start: var(--ohmyui-border-width-xs) solid
+    var(--ohmyui-date-time-picker-panel-border);
+}
+.ohmyui-date-time-picker__columns {
+  /* Take the height of the calendar, without adding a height of their own. */
+  display: flex;
+  flex-direction: column;
+  height: 0;
+  min-height: 100%;
+}
+
+/* Footer */
+.ohmyui-date-time-picker__footer {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--ohmyui-spacing-2);
+  padding-top: var(--ohmyui-spacing-2);
+  border-top: var(--ohmyui-border-width-xs) solid
+    var(--ohmyui-date-time-picker-panel-border);
+}
+.ohmyui-date-time-picker__action {
+  min-height: var(--ohmyui-control-height-xs);
+  margin: 0;
+  padding: 0 var(--ohmyui-spacing-3);
+  border: none;
+  border-radius: var(--ohmyui-radius-sm);
+  background: transparent;
+  color: var(--ohmyui-date-time-picker-accent);
+  font: inherit;
+  font-size: var(--ohmyui-font-size-sm);
+  font-weight: var(--ohmyui-font-weight-semibold);
+  cursor: pointer;
+  transition: background-color var(--ohmyui-date-time-picker-duration)
+    var(--ohmyui-date-time-picker-easing);
+}
+.ohmyui-date-time-picker__action--done {
+  background: var(--ohmyui-date-time-picker-accent);
+  color: var(--ohmyui-date-time-picker-on-accent);
+}
+.ohmyui-date-time-picker__action:not(:disabled):hover {
+  background-color: var(--ohmyui-date-time-picker-button-hover-bg);
+}
+.ohmyui-date-time-picker__action--done:not(:disabled):hover {
+  background-color: color-mix(
+    in srgb,
+    var(--ohmyui-date-time-picker-accent) 85%,
+    var(--ohmyui-color-neutral-900)
+  );
+}
+.ohmyui-date-time-picker__action:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 var(--ohmyui-date-time-picker-focus-ring-width)
+    var(--ohmyui-date-time-picker-focus-color);
+}
+.ohmyui-date-time-picker__action:disabled {
+  opacity: var(--ohmyui-date-time-picker-disabled-opacity);
+  cursor: not-allowed;
+}
+
+/* Responsive */
+@media (max-width: 599px) {
+  .ohmyui-date-time-picker__body {
+    flex-direction: column;
+  }
+  .ohmyui-date-time-picker__time {
+    align-items: center;
+    height: var(--ohmyui-date-time-picker-time-height);
+    padding: var(--ohmyui-spacing-2) 0 0;
+    border-inline-start: none;
+    border-top: var(--ohmyui-border-width-xs) solid
+      var(--ohmyui-date-time-picker-panel-border);
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  ohmyui-date-time-picker {
+    --ohmyui-date-time-picker-duration: 0ms;
+  }
+}
+
+/* Animations */
+@keyframes ohmyui-date-time-picker-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--ohmyui-date-time-picker-panel-shift));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* ohmyui-fab: packages/ohmyui-angular/src/lib/fab/fab.css */
@@ -6326,6 +8380,466 @@ ohmyui-tag-input {
 @keyframes ohmyui-tag-input-spin {
   to {
     transform: rotate(360deg);
+  }
+}
+
+/* ohmyui-time-picker: packages/ohmyui-angular/src/lib/time-picker/time-picker.css */
+
+/* Host */
+ohmyui-time-picker {
+  display: block;
+  --ohmyui-time-picker-field-bg: var(--ohmyui-color-neutral-0);
+  --ohmyui-time-picker-field-border: var(--ohmyui-color-border-control);
+  --ohmyui-time-picker-field-border-hover: var(
+    --ohmyui-color-border-control-hover
+  );
+  --ohmyui-time-picker-filled-bg: var(--ohmyui-color-neutral-100);
+  --ohmyui-time-picker-filled-bg-hover: var(--ohmyui-color-neutral-200);
+  --ohmyui-time-picker-ghost-bg-hover: var(--ohmyui-color-neutral-100);
+  --ohmyui-time-picker-disabled-bg: var(--ohmyui-color-neutral-100);
+  --ohmyui-time-picker-disabled-border: var(--ohmyui-color-neutral-200);
+  --ohmyui-time-picker-text: var(--ohmyui-color-neutral-800);
+  --ohmyui-time-picker-placeholder-color: var(--ohmyui-color-text-subtle);
+  --ohmyui-time-picker-icon-color: var(--ohmyui-color-text-subtle);
+  --ohmyui-time-picker-button-hover-bg: var(--ohmyui-color-neutral-100);
+  --ohmyui-time-picker-button-hover-text: var(--ohmyui-color-neutral-600);
+  --ohmyui-time-picker-hint-color: var(--ohmyui-color-text-subtle);
+  --ohmyui-time-picker-primary-border: var(--ohmyui-color-primary-strong);
+  --ohmyui-time-picker-secondary-border: var(--ohmyui-color-secondary-strong);
+  --ohmyui-time-picker-tertiary-border: var(--ohmyui-color-tertiary-strong);
+  --ohmyui-time-picker-success-border: var(--ohmyui-color-success-strong);
+  --ohmyui-time-picker-warning-border: var(--ohmyui-color-warning-strong);
+  --ohmyui-time-picker-error-border: var(--ohmyui-color-error-strong);
+  --ohmyui-time-picker-info-border: var(--ohmyui-color-info-strong);
+  --ohmyui-time-picker-border-width: 1.5px;
+  --ohmyui-time-picker-focus-ring-width: 3px;
+  --ohmyui-time-picker-height-xl: 56px;
+  --ohmyui-time-picker-icon-gap: 0.4em;
+  --ohmyui-time-picker-disabled-opacity: 0.65;
+  --ohmyui-time-picker-panel-bg: var(--ohmyui-color-surface-default);
+  --ohmyui-time-picker-panel-border: var(--ohmyui-color-border-default);
+  --ohmyui-time-picker-panel-shadow: var(--ohmyui-shadow-lg);
+  --ohmyui-time-picker-panel-padding: var(--ohmyui-spacing-3);
+  --ohmyui-time-picker-panel-shift: -4px;
+  --ohmyui-time-picker-duration: var(--ohmyui-transition-duration-fast);
+  --ohmyui-time-picker-easing: var(--ohmyui-transition-easing-ease-in-out);
+}
+
+/* Dark theme */
+.dark-theme ohmyui-time-picker {
+  --ohmyui-time-picker-field-bg: var(--ohmyui-color-neutral-100);
+  --ohmyui-time-picker-filled-bg: var(--ohmyui-color-neutral-200);
+  --ohmyui-time-picker-filled-bg-hover: var(--ohmyui-color-neutral-300);
+  --ohmyui-time-picker-ghost-bg-hover: var(--ohmyui-color-neutral-200);
+  --ohmyui-time-picker-disabled-border: var(--ohmyui-color-neutral-500);
+  --ohmyui-time-picker-button-hover-bg: var(--ohmyui-color-neutral-300);
+  --ohmyui-time-picker-button-hover-text: var(--ohmyui-color-neutral-800);
+}
+
+/* Base */
+.ohmyui-time-picker {
+  --ohmyui-time-picker-padding-end: calc(
+    var(--ohmyui-time-picker-padding-x) + var(--ohmyui-time-picker-icon-size) +
+      var(--ohmyui-time-picker-icon-gap)
+  );
+  /* Room between two buttons, so that their pointer targets do not overlap. */
+  --ohmyui-time-picker-buttons-gap: max(
+    var(--ohmyui-time-picker-icon-gap),
+    calc(var(--ohmyui-control-target-min) - var(--ohmyui-time-picker-icon-size))
+  );
+  display: flex;
+  flex-direction: column;
+  gap: var(--ohmyui-spacing-1-5);
+  width: 100%;
+  font-family: inherit;
+}
+.ohmyui-time-picker__hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Label */
+.ohmyui-time-picker__label {
+  font-size: var(--ohmyui-font-size-sm);
+  font-weight: var(--ohmyui-font-weight-semibold);
+  color: var(--ohmyui-color-neutral-600);
+  line-height: var(--ohmyui-font-line-height-tight);
+  cursor: pointer;
+}
+.ohmyui-time-picker__label--required::after {
+  content: ' *';
+  color: var(--ohmyui-color-error-strong);
+}
+
+/* Field */
+.ohmyui-time-picker__field {
+  position: relative;
+  display: flex;
+  min-height: var(--ohmyui-time-picker-height);
+  background: var(--ohmyui-time-picker-bg);
+  border: var(--ohmyui-time-picker-border-width) solid
+    var(--ohmyui-time-picker-border);
+  border-radius: var(--ohmyui-radius-md);
+  box-shadow: var(--ohmyui-time-picker-ring, none);
+  opacity: var(--ohmyui-time-picker-opacity, 1);
+  transition:
+    border-color var(--ohmyui-time-picker-duration)
+      var(--ohmyui-time-picker-easing),
+    box-shadow var(--ohmyui-time-picker-duration)
+      var(--ohmyui-time-picker-easing),
+    background-color var(--ohmyui-time-picker-duration)
+      var(--ohmyui-time-picker-easing);
+}
+.ohmyui-time-picker__input {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0 var(--ohmyui-time-picker-padding-end) 0
+    var(--ohmyui-time-picker-padding-x);
+  border: none;
+  border-radius: inherit;
+  background: transparent;
+  color: var(--ohmyui-time-picker-text);
+  font: inherit;
+  line-height: var(--ohmyui-font-line-height-normal);
+  text-overflow: ellipsis;
+  outline: none;
+}
+.ohmyui-time-picker__input::placeholder {
+  color: var(--ohmyui-time-picker-placeholder-color);
+  opacity: 1;
+}
+
+/* Icons */
+.ohmyui-time-picker__icons {
+  position: absolute;
+  top: 0;
+  right: var(--ohmyui-time-picker-padding-x);
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--ohmyui-time-picker-buttons-gap);
+  color: var(--ohmyui-time-picker-icon-color);
+  pointer-events: none;
+}
+.ohmyui-time-picker__icon {
+  display: flex;
+}
+.ohmyui-time-picker__icon svg,
+.ohmyui-time-picker__button svg {
+  width: var(--ohmyui-time-picker-icon-size);
+  height: var(--ohmyui-time-picker-icon-size);
+}
+.ohmyui-time-picker__status {
+  color: var(--ohmyui-time-picker-accent);
+}
+.ohmyui-time-picker__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--ohmyui-control-target-min);
+  min-height: var(--ohmyui-control-target-min);
+  /* Minimum pointer target that takes the room of the icon only. */
+  margin: calc(
+    (var(--ohmyui-time-picker-icon-size) - var(--ohmyui-control-target-min)) / 2
+  );
+  padding: 0;
+  border: none;
+  border-radius: var(--ohmyui-radius-xs);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+  transition:
+    color var(--ohmyui-time-picker-duration) var(--ohmyui-time-picker-easing),
+    background-color var(--ohmyui-time-picker-duration)
+      var(--ohmyui-time-picker-easing);
+}
+
+/* Message */
+.ohmyui-time-picker__hint {
+  font-size: var(--ohmyui-font-size-sm);
+  color: var(--ohmyui-time-picker-hint-color);
+  line-height: var(--ohmyui-font-line-height-snug);
+}
+.ohmyui-time-picker__hint--error {
+  color: var(--ohmyui-time-picker-error-border);
+  font-weight: var(--ohmyui-font-weight-medium);
+}
+.ohmyui-time-picker__hint--success {
+  color: var(--ohmyui-time-picker-success-border);
+  font-weight: var(--ohmyui-font-weight-medium);
+}
+
+/* Sizes */
+.ohmyui-time-picker--xs {
+  --ohmyui-time-picker-height: var(--ohmyui-control-height-xs);
+  --ohmyui-time-picker-icon-size: var(--ohmyui-icon-size-xs);
+  --ohmyui-time-picker-padding-x: 0.65em;
+  font-size: var(--ohmyui-font-size-xs);
+}
+.ohmyui-time-picker--sm {
+  --ohmyui-time-picker-height: var(--ohmyui-control-height-sm);
+  --ohmyui-time-picker-icon-size: var(--ohmyui-icon-size-sm);
+  --ohmyui-time-picker-padding-x: 0.75em;
+  font-size: var(--ohmyui-font-size-sm);
+}
+.ohmyui-time-picker--md {
+  --ohmyui-time-picker-height: var(--ohmyui-control-height-md);
+  --ohmyui-time-picker-icon-size: var(--ohmyui-icon-size-md);
+  --ohmyui-time-picker-padding-x: 0.9em;
+  font-size: var(--ohmyui-font-size-md);
+}
+.ohmyui-time-picker--lg {
+  --ohmyui-time-picker-height: var(--ohmyui-control-height-lg);
+  --ohmyui-time-picker-icon-size: var(--ohmyui-icon-size-lg);
+  --ohmyui-time-picker-padding-x: 1em;
+  font-size: var(--ohmyui-font-size-lg);
+}
+.ohmyui-time-picker--xl {
+  --ohmyui-time-picker-height: var(--ohmyui-time-picker-height-xl);
+  --ohmyui-time-picker-icon-size: var(--ohmyui-icon-size-xl);
+  --ohmyui-time-picker-padding-x: 1em;
+  font-size: var(--ohmyui-font-size-xl);
+}
+.ohmyui-time-picker--two-icons {
+  --ohmyui-time-picker-padding-end: calc(
+    var(--ohmyui-time-picker-padding-x) + 2 *
+      var(--ohmyui-time-picker-icon-size) + 2 *
+      var(--ohmyui-time-picker-icon-gap) + var(--ohmyui-time-picker-buttons-gap)
+  );
+}
+
+/* Variants */
+.ohmyui-time-picker--primary {
+  --ohmyui-time-picker-accent: var(--ohmyui-time-picker-primary-border);
+  --ohmyui-time-picker-on-accent: var(--ohmyui-color-primary-on-strong);
+  --ohmyui-time-picker-focus-color: var(--ohmyui-color-primary-focus);
+}
+.ohmyui-time-picker--secondary {
+  --ohmyui-time-picker-accent: var(--ohmyui-time-picker-secondary-border);
+  --ohmyui-time-picker-on-accent: var(--ohmyui-color-secondary-on-strong);
+  --ohmyui-time-picker-focus-color: var(--ohmyui-color-secondary-focus);
+}
+.ohmyui-time-picker--tertiary {
+  --ohmyui-time-picker-accent: var(--ohmyui-time-picker-tertiary-border);
+  --ohmyui-time-picker-on-accent: var(--ohmyui-color-tertiary-on-strong);
+  --ohmyui-time-picker-focus-color: var(--ohmyui-color-tertiary-focus);
+}
+.ohmyui-time-picker--success {
+  --ohmyui-time-picker-accent: var(--ohmyui-time-picker-success-border);
+  --ohmyui-time-picker-on-accent: var(--ohmyui-color-success-on-strong);
+  --ohmyui-time-picker-focus-color: var(--ohmyui-color-success-focus);
+}
+.ohmyui-time-picker--warning {
+  --ohmyui-time-picker-accent: var(--ohmyui-time-picker-warning-border);
+  --ohmyui-time-picker-on-accent: var(--ohmyui-color-warning-on-strong);
+  --ohmyui-time-picker-focus-color: var(--ohmyui-color-warning-focus);
+}
+.ohmyui-time-picker--error {
+  --ohmyui-time-picker-accent: var(--ohmyui-time-picker-error-border);
+  --ohmyui-time-picker-on-accent: var(--ohmyui-color-error-on-strong);
+  --ohmyui-time-picker-focus-color: var(--ohmyui-color-error-focus);
+}
+.ohmyui-time-picker--info {
+  --ohmyui-time-picker-accent: var(--ohmyui-time-picker-info-border);
+  --ohmyui-time-picker-on-accent: var(--ohmyui-color-info-on-strong);
+  --ohmyui-time-picker-focus-color: var(--ohmyui-color-info-focus);
+}
+
+/* Appearances */
+.ohmyui-time-picker--outline {
+  --ohmyui-time-picker-bg: var(--ohmyui-time-picker-field-bg);
+  --ohmyui-time-picker-bg-hover: var(--ohmyui-time-picker-field-bg);
+  --ohmyui-time-picker-border: var(--ohmyui-time-picker-field-border);
+  --ohmyui-time-picker-border-hover: var(
+    --ohmyui-time-picker-field-border-hover
+  );
+  --ohmyui-time-picker-focus-bg: var(--ohmyui-time-picker-field-bg);
+}
+.ohmyui-time-picker--filled {
+  --ohmyui-time-picker-bg: var(--ohmyui-time-picker-filled-bg);
+  --ohmyui-time-picker-bg-hover: var(--ohmyui-time-picker-filled-bg-hover);
+  --ohmyui-time-picker-border: transparent;
+  --ohmyui-time-picker-border-hover: transparent;
+  --ohmyui-time-picker-focus-bg: var(--ohmyui-time-picker-field-bg);
+}
+.ohmyui-time-picker--ghost {
+  --ohmyui-time-picker-bg: transparent;
+  --ohmyui-time-picker-bg-hover: var(--ohmyui-time-picker-ghost-bg-hover);
+  --ohmyui-time-picker-border: transparent;
+  --ohmyui-time-picker-border-hover: transparent;
+  --ohmyui-time-picker-focus-bg: transparent;
+}
+
+/* States */
+.ohmyui-time-picker--valid {
+  --ohmyui-time-picker-accent: var(--ohmyui-time-picker-success-border);
+  --ohmyui-time-picker-focus-color: var(--ohmyui-color-success-focus);
+  --ohmyui-time-picker-bg: color-mix(
+    in srgb,
+    var(--ohmyui-color-success-light) 15%,
+    var(--ohmyui-time-picker-field-bg)
+  );
+  --ohmyui-time-picker-bg-hover: var(--ohmyui-time-picker-bg);
+  --ohmyui-time-picker-focus-bg: var(--ohmyui-time-picker-bg);
+  --ohmyui-time-picker-border: var(--ohmyui-time-picker-success-border);
+  --ohmyui-time-picker-border-hover: var(--ohmyui-time-picker-success-border);
+}
+.ohmyui-time-picker--invalid {
+  --ohmyui-time-picker-accent: var(--ohmyui-time-picker-error-border);
+  --ohmyui-time-picker-focus-color: var(--ohmyui-color-error-focus);
+  --ohmyui-time-picker-bg: color-mix(
+    in srgb,
+    var(--ohmyui-color-error-light) 15%,
+    var(--ohmyui-time-picker-field-bg)
+  );
+  --ohmyui-time-picker-bg-hover: var(--ohmyui-time-picker-bg);
+  --ohmyui-time-picker-focus-bg: var(--ohmyui-time-picker-bg);
+  --ohmyui-time-picker-border: var(--ohmyui-time-picker-error-border);
+  --ohmyui-time-picker-border-hover: var(--ohmyui-time-picker-error-border);
+}
+.ohmyui-time-picker--focused {
+  --ohmyui-time-picker-bg: var(--ohmyui-time-picker-focus-bg);
+  --ohmyui-time-picker-bg-hover: var(--ohmyui-time-picker-focus-bg);
+  --ohmyui-time-picker-border: var(--ohmyui-time-picker-accent);
+  --ohmyui-time-picker-border-hover: var(--ohmyui-time-picker-accent);
+  --ohmyui-time-picker-ring: 0 0 0 var(--ohmyui-time-picker-focus-ring-width)
+    var(--ohmyui-time-picker-focus-color);
+}
+.ohmyui-time-picker--disabled {
+  --ohmyui-time-picker-bg: var(--ohmyui-time-picker-disabled-bg);
+  --ohmyui-time-picker-bg-hover: var(--ohmyui-time-picker-disabled-bg);
+  --ohmyui-time-picker-border-hover: var(--ohmyui-time-picker-border);
+  --ohmyui-time-picker-opacity: var(--ohmyui-time-picker-disabled-opacity);
+}
+.ohmyui-time-picker--outline.ohmyui-time-picker--disabled {
+  --ohmyui-time-picker-border: var(--ohmyui-time-picker-disabled-border);
+}
+.ohmyui-time-picker__field:hover {
+  border-color: var(--ohmyui-time-picker-border-hover);
+  background-color: var(--ohmyui-time-picker-bg-hover);
+}
+.ohmyui-time-picker__input:disabled,
+.ohmyui-time-picker__button:disabled {
+  cursor: not-allowed;
+}
+.ohmyui-time-picker__button:not(:disabled):hover {
+  background-color: var(--ohmyui-time-picker-button-hover-bg);
+  color: var(--ohmyui-time-picker-button-hover-text);
+}
+.ohmyui-time-picker--open .ohmyui-time-picker__toggle {
+  color: var(--ohmyui-time-picker-accent);
+}
+.ohmyui-time-picker__button:focus-visible {
+  outline: var(--ohmyui-border-width-sm) solid
+    var(--ohmyui-time-picker-focus-color);
+  outline-offset: var(--ohmyui-spacing-px);
+}
+
+/* Dialog */
+.ohmyui-time-picker__panel {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  max-width: calc(100vw - 2 * var(--ohmyui-spacing-2));
+  margin: 0;
+  padding: var(--ohmyui-time-picker-panel-padding);
+  overflow: visible;
+  flex-direction: column;
+  gap: var(--ohmyui-spacing-2);
+  border: var(--ohmyui-border-width-xs) solid
+    var(--ohmyui-time-picker-panel-border);
+  border-radius: var(--ohmyui-radius-lg);
+  background: var(--ohmyui-time-picker-panel-bg);
+  color: var(--ohmyui-color-text-default);
+  box-shadow: var(--ohmyui-time-picker-panel-shadow);
+  /* The columns keep their own sizes, not the font size of the field. */
+  font-size: var(--ohmyui-font-size-md);
+}
+.ohmyui-time-picker__panel:popover-open {
+  display: flex;
+  animation: ohmyui-time-picker-in var(--ohmyui-time-picker-duration)
+    var(--ohmyui-transition-easing-ease-out);
+}
+.ohmyui-time-picker__panel[data-side='top'] {
+  --ohmyui-time-picker-panel-shift: 4px;
+}
+.ohmyui-time-picker__panel:focus {
+  outline: none;
+}
+
+/* Footer */
+.ohmyui-time-picker__footer {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--ohmyui-spacing-2);
+  padding-top: var(--ohmyui-spacing-2);
+  border-top: var(--ohmyui-border-width-xs) solid
+    var(--ohmyui-time-picker-panel-border);
+}
+.ohmyui-time-picker__action {
+  min-height: var(--ohmyui-control-height-xs);
+  margin: 0;
+  padding: 0 var(--ohmyui-spacing-3);
+  border: none;
+  border-radius: var(--ohmyui-radius-sm);
+  background: transparent;
+  color: var(--ohmyui-time-picker-accent);
+  font: inherit;
+  font-size: var(--ohmyui-font-size-sm);
+  font-weight: var(--ohmyui-font-weight-semibold);
+  cursor: pointer;
+  transition: background-color var(--ohmyui-time-picker-duration)
+    var(--ohmyui-time-picker-easing);
+}
+.ohmyui-time-picker__action--done {
+  background: var(--ohmyui-time-picker-accent);
+  color: var(--ohmyui-time-picker-on-accent);
+}
+.ohmyui-time-picker__action:not(:disabled):hover {
+  background-color: var(--ohmyui-time-picker-button-hover-bg);
+}
+.ohmyui-time-picker__action--done:not(:disabled):hover {
+  background-color: color-mix(
+    in srgb,
+    var(--ohmyui-time-picker-accent) 85%,
+    var(--ohmyui-color-neutral-900)
+  );
+}
+.ohmyui-time-picker__action:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 var(--ohmyui-time-picker-focus-ring-width)
+    var(--ohmyui-time-picker-focus-color);
+}
+.ohmyui-time-picker__action:disabled {
+  opacity: var(--ohmyui-time-picker-disabled-opacity);
+  cursor: not-allowed;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  ohmyui-time-picker {
+    --ohmyui-time-picker-duration: 0ms;
+  }
+}
+
+/* Animations */
+@keyframes ohmyui-time-picker-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--ohmyui-time-picker-panel-shift));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
