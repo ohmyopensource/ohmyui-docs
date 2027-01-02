@@ -62,13 +62,17 @@ const pages = readdirSync(PAGES)
 
 const names = pages.flatMap((page) => page.names);
 const web = readWebApi(OHMYUI, names);
-const flutter = readFlutterApi(OHMYUI, names);
+const flutter = readFlutterApi(OHMYUI, names, web.angular);
 
 const files = {};
 let html = '';
 for (const page of pages) {
   files[`${page.name}.md`] = tablesOf(page.names, { ...web, flutter });
-  const examples = renderExamples(OHMYUI, page.name, examplesOf(page.source));
+  const examples = await renderExamples(
+    OHMYUI,
+    page.name,
+    examplesOf(page.source),
+  );
   files[`${page.name}.json`] = `${JSON.stringify(examples, null, 2)}\n`;
   html += Object.values(examples).join('');
 }

@@ -64,5 +64,19 @@ export const componentsSidebar: DefaultTheme.SidebarMulti = {
         { text: 'CommandPalette', link: '/components/command-palette' },
       ],
     },
+    {
+      text: 'Overlays and feedback',
+      items: [
+        { text: 'Modal', link: '/components/modal' },
+        { text: 'Popover', link: '/components/popover' },
+        { text: 'Tooltip', link: '/components/tooltip' },
+        { text: 'Toast', link: '/components/toast' },
+        { text: 'Alert', link: '/components/alert' },
+        { text: 'Progress', link: '/components/progress' },
+        { text: 'Spinner', link: '/components/spinner' },
+        { text: 'Skeleton', link: '/components/skeleton' },
+        { text: 'EmptyState', link: '/components/empty-state' },
+      ],
+    },
   ],
 };

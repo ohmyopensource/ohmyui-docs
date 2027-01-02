@@ -54,7 +54,7 @@ AnimatedOpacity(
 
 ## Layers
 
-On the web, the order of what overlaps. A fixed bar of yours belongs to `sticky`, under the dialogs of Modal and the toasts. Menus, popovers and the calendars of the fields open in the top layer of the browser, above every number.
+On the web, the order of what overlaps. A fixed bar of yours belongs to `sticky`, under the [modals](/components/modal) and the [toasts](/components/toast). Menus, popovers and the calendars of the fields open in the top layer of the browser, above every number.
 
 <TokenTable tokens="z-.+" />
 

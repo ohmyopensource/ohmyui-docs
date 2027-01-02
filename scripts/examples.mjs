@@ -21,14 +21,22 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildSync } from 'esbuild';
+import { build } from 'esbuild';
 
 /** Data of the application that the examples name. */
 const SAMPLES = fileURLToPath(new URL('samples.mjs', import.meta.url));
 
-/** An example, and the React code of the group of blocks after it. */
+/**
+ * An example, and its React code: the one of the group of blocks after it, or
+ * the one of a `<!-- picture -->` comment before them, where the blocks call a
+ * function instead of drawing something.
+ */
 const EXAMPLE =
-  /<Example :html="examples\.(\w+)"[^]*?```tsx \[React\]\n([^]*?)```/g;
+  /<Example :html="examples\.(\w+)"[^]*?(?:<!-- picture\n([^]*?)-->|```tsx \[React\]\n([^]*?)```)/g;
+
+/** States of Modal, which the effects change when it is in the page. */
+const MODAL_STATES =
+  /(const \[(?:rendered|entered), \w+\] = useState)\(false\)/g;
 
 /** Title of a component in the stylesheet of the React library. */
 const STYLES_TITLE = /^\/\* (?:(ohmyui-[\w-]+)|(\w+) \(global\)): .+ \*\/$/gm;
@@ -41,9 +49,29 @@ const STYLES_TITLE = /^\/\* (?:(ohmyui-[\w-]+)|(\w+) \(global\)): .+ \*\/$/gm;
  */
 export function examplesOf(source) {
   return Object.fromEntries(
-    [...source.matchAll(EXAMPLE)].map(([, name, code]) => [name, code]),
+    [...source.matchAll(EXAMPLE)].map(([, name, picture, code]) => [
+      name,
+      picture ?? code,
+    ]),
   );
 }
+
+/** Opens a visible Modal at once, because a picture does not run the effects. */
+const openModal = {
+  name: 'open-modal',
+  setup({ onLoad }) {
+    onLoad({ filter: /[\\/]modal\.tsx$/ }, ({ path }) => {
+      const source = readFileSync(path, 'utf8');
+      if (source.match(MODAL_STATES)?.length !== 2) {
+        throw new Error(`${path}: the states of the modal have changed`);
+      }
+      return {
+        contents: source.replaceAll(MODAL_STATES, '$1(Boolean(visible))'),
+        loader: 'tsx',
+      };
+    });
+  },
+};
 
 /**
  * Draws the examples of a page.
@@ -51,9 +79,9 @@ export function examplesOf(source) {
  * @param {string} ohmyui Folder of the ohmyui repository.
  * @param {string} page Name of the page.
  * @param {Record<string, string>} examples React code of the examples.
- * @returns {Record<string, string>} The HTML of each example, by name.
+ * @returns {Promise<Record<string, string>>} The HTML of each example, by name.
  */
-export function renderExamples(ohmyui, page, examples) {
+export async function renderExamples(ohmyui, page, examples) {
   const packages = join(ohmyui, 'packages');
   const ts = createRequire(join(ohmyui, 'package.json'))('typescript');
   const entry = `
@@ -92,7 +120,7 @@ export function renderExamples(ohmyui, page, examples) {
       })
       .join('\n')}
   `;
-  const { outputFiles } = buildSync({
+  const { outputFiles } = await build({
     stdin: {
       contents: entry,
       loader: 'tsx',
@@ -110,6 +138,7 @@ export function renderExamples(ohmyui, page, examples) {
       '@ohmyopensource/ohmyui-core-js': '../ohmyui-core-js/src/index.ts',
     },
     absWorkingDir: join(packages, 'ohmyui-react'),
+    plugins: [openModal],
   });
   const module = { exports: {} };
   new Function('module', 'exports', 'require', outputFiles[0].text)(

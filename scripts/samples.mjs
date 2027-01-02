@@ -32,3 +32,29 @@ export const uploads = [
     error: 'The server did not answer: try again',
   },
 ];
+
+/**
+ * Toasts as the container gives them to its items: one of each kind, and one
+ * with a title and an action. Their time does not pass.
+ */
+export const toasts = [
+  { variant: 'success', message: 'Your study plan is saved' },
+  { variant: 'error', message: 'The server did not answer' },
+  { variant: 'warning', message: 'The enrollment closes tomorrow' },
+  { variant: 'info', message: 'The room of the lesson has changed' },
+  { variant: 'neutral', message: 'You are in the group again' },
+  {
+    variant: 'error',
+    title: 'Notes.pdf is not uploaded',
+    message: 'The connection went down at 64%.',
+    action: { label: 'Try again', onClick: () => {} },
+  },
+].map((toast, index) => ({
+  ...toast,
+  id: `toast-${index}`,
+  duration: 4000,
+  position: 'top-right',
+  dismissible: true,
+  paused: true,
+  leaving: false,
+}));
