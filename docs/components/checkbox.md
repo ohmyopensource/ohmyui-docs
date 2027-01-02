@@ -24,7 +24,7 @@ A checkbox is for a choice that takes effect when the form is sent, or for more 
 ```
 
 ```tsx [React]
-<Checkbox
+<OhmyuiCheckbox
   label="Weekly newsletter"
   description="The news of the courses, every Monday"
   defaultChecked
@@ -59,10 +59,10 @@ CheckboxGroup gives a name to checkboxes that belong together. Screen readers sa
 ```
 
 ```tsx [React]
-<CheckboxGroup label="Remind me" description="Before each exam">
-  <Checkbox label="By email" defaultChecked />
-  <Checkbox label="On the phone" />
-</CheckboxGroup>
+<OhmyuiCheckboxGroup label="Remind me" description="Before each exam">
+  <OhmyuiCheckbox label="By email" defaultChecked />
+  <OhmyuiCheckbox label="On the phone" />
+</OhmyuiCheckboxGroup>
 ```
 
 ```dart [Flutter]
@@ -99,7 +99,7 @@ OhmyuiCheckboxGroup(
 ```
 
 ```tsx [React]
-<Checkbox label="All the exams" indeterminate />
+<OhmyuiCheckbox label="All the exams" indeterminate />
 ```
 
 ```dart [Flutter]
@@ -131,7 +131,7 @@ The error state has two parts: `error` turns it on, and `errorMessage` says what
 ```
 
 ```tsx [React]
-<Checkbox
+<OhmyuiCheckbox
   label="I accept the rules"
   errorMessage="Accept the rules to continue"
   required

@@ -166,6 +166,19 @@ export function readWebApi(ohmyui, names) {
     };
   };
 
+  /**
+   * Type of a prop that changes with another one, such as `value` with
+   * `multiple`, or null for the others.
+   */
+  const unionOf = ({ declarations }) => {
+    const codes = [...new Set(declarations.map(({ type }) => codeOf(type)))];
+    if (codes.length === 1) return null;
+    if (codes.every((code) => /^(?:true|false)$/.test(code))) return 'boolean';
+    return codes
+      .map((code) => (code.includes('=>') ? `(${code})` : code))
+      .join(' | ');
+  };
+
   /** Fields of an interface, with the node of their type. */
   const fieldsOf = (name) =>
     checker
@@ -173,9 +186,14 @@ export function readWebApi(ohmyui, names) {
       .getProperties()
       .filter((symbol) => symbol.declarations?.some(isOwn))
       .map((symbol) => {
-        const { type } = symbol.declarations[0];
-        const isRequired = !(symbol.flags & ts.SymbolFlags.Optional);
-        return { type, option: optionOf(symbol, type, { isRequired }) };
+        const [{ name, type }] = symbol.declarations;
+        const union = unionOf(symbol);
+        const option = optionOf(symbol, type, {
+          isRequired: !(symbol.flags & ts.SymbolFlags.Optional),
+          doc: docOf(checker.getSymbolAtLocation(name)),
+          ...(union && { type: union, values: null }),
+        });
+        return { type, option };
       });
 
   /** Arguments of a decorator of a declaration, or null without it. */
@@ -263,18 +281,37 @@ export function readWebApi(ohmyui, names) {
     return { ...component, types: [...component.types.values()] };
   };
 
+  /** Names that a function takes from its props, in its parameter or inside. */
+  const patternOf = ({ parameters, body }) => {
+    const [{ name }] = parameters;
+    if (ts.isObjectBindingPattern(name)) return name;
+    return body.statements
+      .filter(ts.isVariableStatement)
+      .flatMap(({ declarationList }) => declarationList.declarations)
+      .find(
+        (declaration) =>
+          ts.isObjectBindingPattern(declaration.name) &&
+          declaration.initializer.getText() === name.getText(),
+      )?.name;
+  };
+
+  /** Code of a default value, also when it is in a constant. */
+  const valueOf = (node) => {
+    const symbol = ts.isIdentifier(node) && checker.getSymbolAtLocation(node);
+    const constant = symbol && original(symbol).valueDeclaration?.initializer;
+    return codeOf(constant || node);
+  };
+
   /** React component, with the interface of its props. */
   const reactOf = (symbol, props) => {
-    const pattern = symbol.valueDeclaration?.parameters?.[0]?.name;
+    const names = patternOf(symbol.valueDeclaration)?.elements ?? [];
     const initials = new Map(
-      pattern && ts.isObjectBindingPattern(pattern)
-        ? pattern.elements
-            .filter(({ initializer }) => initializer)
-            .map(({ name, propertyName, initializer }) => [
-              (propertyName ?? name).getText(),
-              codeOf(initializer),
-            ])
-        : [],
+      names
+        .filter(({ initializer }) => initializer)
+        .map(({ name, propertyName, initializer }) => [
+          (propertyName ?? name).getText(),
+          valueOf(initializer),
+        ]),
     );
     const fields = fieldsOf(props.declarations.find(isOwn).name);
     const types = new Map();
@@ -287,21 +324,40 @@ export function readWebApi(ohmyui, names) {
     return {
       name: symbol.name,
       tag: null,
-      options: options.filter((option) => !isEvent(option)),
-      events: options.filter(isEvent),
-      types: [...types.values()],
+      options: options.filter((option) => !isEvent(option)).map(withPublicType),
+      events: options.filter(isEvent).map(withPublicType),
+      types: [...types.values()].map(({ name, doc, options }) => ({
+        name: publicCode(name),
+        doc,
+        options: options.map(withPublicType),
+      })),
     };
   };
 
   const angular = exportsOf(entries.angular);
   const react = exportsOf(entries.react);
+
+  /**
+   * Names of the React library for the types that it takes from the core, such
+   * as `OhmyuiFileUploadItem` for `FileUploadItem`. Its code has the short ones.
+   */
+  const publicNames = new Map(
+    [...react].map(([name, symbol]) => [symbol.name, name]),
+  );
+  const publicCode = (code) =>
+    code.replace(/\b[A-Z]\w*/g, (name) => publicNames.get(name) ?? name);
+  const withPublicType = (option) => ({
+    ...option,
+    type: publicCode(option.type),
+  });
+
   const api = { angular: new Map(), react: new Map() };
   for (const name of names) {
     const symbol =
       angular.get(`${name}Component`) ?? angular.get(`${name}Directive`);
     if (symbol) api.angular.set(name, angularOf(symbol));
-    const props = react.get(`${name}Props`);
-    if (props) api.react.set(name, reactOf(react.get(name), props));
+    const props = react.get(`Ohmyui${name}Props`);
+    if (props) api.react.set(name, reactOf(react.get(`Ohmyui${name}`), props));
   }
   return api;
 }

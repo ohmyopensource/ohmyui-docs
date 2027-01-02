@@ -35,11 +35,11 @@
 </template>
 <template #react>
 
-**`SpeedDial`**
+**`OhmyuiSpeedDial`**
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `actions` | `readonly SpeedDialAction[]` | `[]` | Actions, from the one nearest to the button. |
+| `actions` | `readonly OhmyuiSpeedDialAction[]` | `[]` | Actions, from the one nearest to the button. |
 | `expanded` | `boolean` |  | Whether the actions are open, set by the application together with `onExpandedChange`. Leave it out to let the speed dial open and close itself. |
 | `defaultExpanded` | `boolean` | `false` | Whether the actions start open when `expanded` is left out. |
 | `icon` | `ReactNode` | `<Plus />` | Icon of the button while the actions are closed, a plus by default. |
@@ -57,9 +57,9 @@
 | Callback | Type | Description |
 | --- | --- | --- |
 | `onExpandedChange` | `(expanded: boolean) => void` | Called with the new open state when the user opens or closes it. |
-| `onSelected` | `(action: SpeedDialAction) => void` | Called with the chosen action. |
+| `onSelected` | `(action: OhmyuiSpeedDialAction) => void` | Called with the chosen action. |
 
-**`SpeedDialAction`**: An action of a speed dial.
+**`OhmyuiSpeedDialAction`**: An action of a speed dial.
 
 | Field | Type | Default | Description |
 | --- | --- | --- | --- |

@@ -39,7 +39,7 @@
 </template>
 <template #react>
 
-**`Checkbox`**
+**`OhmyuiCheckbox`**
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -64,7 +64,7 @@
 | --- | --- | --- |
 | `onCheckedChange` | `(checked: boolean) => void` | Called with the new state when the user checks or unchecks the checkbox. |
 
-**`CheckboxGroup`**
+**`OhmyuiCheckboxGroup`**
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

@@ -31,7 +31,7 @@
 </template>
 <template #react>
 
-**`Button`**
+**`OhmyuiButton`**
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

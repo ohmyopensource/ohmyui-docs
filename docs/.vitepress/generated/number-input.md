@@ -35,7 +35,7 @@
 </template>
 <template #react>
 
-**`NumberInput`**
+**`OhmyuiNumberInput`**
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

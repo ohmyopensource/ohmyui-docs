@@ -20,7 +20,7 @@ A button starts an action: it saves, sends, deletes. It fills its container, so 
 ```
 
 ```tsx [React]
-<Button label="Save" onClicked={save} />
+<OhmyuiButton label="Save" onClicked={save} />
 ```
 
 ```dart [Flutter]
@@ -52,17 +52,17 @@ Give the main action of a page a filled color, `primary` in most cases, and leav
 ```
 
 ```tsx [React]
-<Button label="Primary" />
-<Button label="Secondary" variant="secondary" />
-<Button label="Tertiary" variant="tertiary" />
-<Button label="Success" variant="success" />
-<Button label="Warning" variant="warning" />
-<Button label="Error" variant="error" />
-<Button label="Info" variant="info" />
-<Button label="Outline" variant="outline" />
-<Button label="Outline error" variant="outline-error" />
-<Button label="Ghost" variant="ghost" />
-<Button label="Flat" variant="flat" />
+<OhmyuiButton label="Primary" />
+<OhmyuiButton label="Secondary" variant="secondary" />
+<OhmyuiButton label="Tertiary" variant="tertiary" />
+<OhmyuiButton label="Success" variant="success" />
+<OhmyuiButton label="Warning" variant="warning" />
+<OhmyuiButton label="Error" variant="error" />
+<OhmyuiButton label="Info" variant="info" />
+<OhmyuiButton label="Outline" variant="outline" />
+<OhmyuiButton label="Outline error" variant="outline-error" />
+<OhmyuiButton label="Ghost" variant="ghost" />
+<OhmyuiButton label="Flat" variant="flat" />
 ```
 
 ```dart [Flutter]
@@ -97,10 +97,10 @@ The sizes are the ones of the fields, so a button next to an input of the same `
 ```
 
 ```tsx [React]
-<Button label="Extra small" size="xs" />
-<Button label="Small" size="sm" />
-<Button label="Medium" size="md" />
-<Button label="Large" size="lg" />
+<OhmyuiButton label="Extra small" size="xs" />
+<OhmyuiButton label="Small" size="sm" />
+<OhmyuiButton label="Medium" size="md" />
+<OhmyuiButton label="Large" size="lg" />
 ```
 
 ```dart [Flutter]
@@ -127,9 +127,9 @@ An icon goes on either side of the label, or alone. A button with only an icon n
 ```
 
 ```tsx [React]
-<Button label="Send" icon={<Send />} />
-<Button label="Next" icon={<ArrowRight />} iconPosition="right" />
-<Button iconOnly icon={<Trash />} ariaLabel="Delete" />
+<OhmyuiButton label="Send" icon={<Send />} />
+<OhmyuiButton label="Next" icon={<ArrowRight />} iconPosition="right" />
+<OhmyuiButton iconOnly icon={<Trash />} ariaLabel="Delete" />
 ```
 
 ```dart [Flutter]
@@ -169,9 +169,9 @@ While a request is running, `loading` shows a spinner. When it ends well, `succe
 ```
 
 ```tsx [React]
-<Button label="Save" loading />
-<Button label="Save" succeededLabel="Saved" succeeded />
-<Button label="Save" disabled />
+<OhmyuiButton label="Save" loading />
+<OhmyuiButton label="Save" succeededLabel="Saved" succeeded />
+<OhmyuiButton label="Save" disabled />
 ```
 
 ```dart [Flutter]
@@ -206,8 +206,8 @@ On the web a button can open a page. An internal link goes through the router of
 ```
 
 ```tsx [React]
-<Button label="See the exams" mode="link-internal" href="/exams" />
-<Button
+<OhmyuiButton label="See the exams" mode="link-internal" href="/exams" />
+<OhmyuiButton
   label="Read the rules"
   mode="link-external"
   href="https://example.org/rules"

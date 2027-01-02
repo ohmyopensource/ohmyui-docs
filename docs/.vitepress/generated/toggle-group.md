@@ -38,39 +38,39 @@
 </template>
 <template #react>
 
-**`ToggleGroup`**
+**`OhmyuiToggleGroup`**
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `options` | `ToggleGroupOption[]` |  | Options, in order. |
-| `iconOnly` | `boolean` |  | Whether the options show only their icons; screen readers still read their text. |
-| `fullWidth` | `boolean` |  | Whether the options share the whole width of the container. |
-| `label` | `string` |  | Name of the group, shown above the options. |
-| `ariaLabel` | `string` |  | Accessible name of the group when it has no label. |
-| `hint` | `string` |  | Help text below the options. |
-| `errorMessage` | `string` |  | Error message below the options; it sets the error state. |
-| `successMessage` | `string` |  | Success message below the options; it sets the success state. |
-| `variant` | `primary` `secondary` `tertiary` `success` `warning` `error` `info` `neutral` |  | Color of the chosen options. |
-| `appearance` | `filled` `outline` `ghost` |  | Look of the group. |
-| `size` | `xs` `sm` `md` `lg` |  | Size of the options. |
-| `required` | `boolean` |  | Whether a choice is required; it adds a mark to the label. |
-| `disabled` | `boolean` |  | Whether every option is disabled. |
-| `name` | `string` |  | `name` of the native inputs, the key of the chosen values in the form data. A unique name when empty. |
+| `options` | `OhmyuiToggleGroupOption[]` | `[]` | Options, in order. |
+| `iconOnly` | `boolean` | `false` | Whether the options show only their icons; screen readers still read their text. |
+| `fullWidth` | `boolean` | `false` | Whether the options share the whole width of the container. |
+| `label` | `string` | `''` | Name of the group, shown above the options. |
+| `ariaLabel` | `string` | `''` | Accessible name of the group when it has no label. |
+| `hint` | `string` | `''` | Help text below the options. |
+| `errorMessage` | `string` | `''` | Error message below the options; it sets the error state. |
+| `successMessage` | `string` | `''` | Success message below the options; it sets the success state. |
+| `variant` | `primary` `secondary` `tertiary` `success` `warning` `error` `info` `neutral` | `primary` | Color of the chosen options. |
+| `appearance` | `filled` `outline` `ghost` | `filled` | Look of the group. |
+| `size` | `xs` `sm` `md` `lg` | `md` | Size of the options. |
+| `required` | `boolean` | `false` | Whether a choice is required; it adds a mark to the label. |
+| `disabled` | `boolean` | `false` | Whether every option is disabled. |
+| `name` | `string` | `''` | `name` of the native inputs, the key of the chosen values in the form data. A unique name when empty. |
 | `ref` | `Ref<HTMLFieldSetElement>` |  | Native fieldset. |
-| `multiple` | `false` |  | Whether several options can be chosen, each on or off. |
-| `value` | `ToggleGroupValue \| null` |  | Chosen value, or `null` when none is chosen, set by the application together with `onValueChange`. Leave it out to let the group keep its value. Chosen values, set by the application together with `onValueChange`. Leave them out to let the group keep its values. |
-| `defaultValue` | `ToggleGroupValue \| null` |  | Value chosen at the start when `value` is left out. The reset of the form brings the group back to it. Values chosen at the start when `value` is left out. The reset of the form brings the group back to them. |
+| `multiple` | `boolean` | `false` | Whether several options can be chosen, each on or off. |
+| `value` | `OhmyuiToggleGroupValue \| null \| OhmyuiToggleGroupValue[]` |  | Chosen value, or `null` when none is chosen, set by the application together with `onValueChange`. Leave it out to let the group keep its value. |
+| `defaultValue` | `OhmyuiToggleGroupValue \| null \| OhmyuiToggleGroupValue[]` | `null` | Value chosen at the start when `value` is left out. The reset of the form brings the group back to it. |
 
 | Callback | Type | Description |
 | --- | --- | --- |
-| `onValueChange` | `(value: ToggleGroupValue) => void` | Called with the value when the user chooses an option. Called with the chosen values, in the order of the options, when the user turns an option on or off. |
+| `onValueChange` | `((value: OhmyuiToggleGroupValue) => void) \| ((values: OhmyuiToggleGroupValue[]) => void)` | Called with the value when the user chooses an option. |
 
-**`ToggleGroupOption`**: Option of a toggle group.
+**`OhmyuiToggleGroupOption`**: Option of a toggle group.
 
 | Field | Type | Default | Description |
 | --- | --- | --- | --- |
 | `label` | `string` | Required | Text of the option; with `iconOnly`, read only by screen readers. |
-| `value` | `ToggleGroupValue` | Required | Value of the option, passed to `onValueChange` with its type. |
+| `value` | `OhmyuiToggleGroupValue` | Required | Value of the option, passed to `onValueChange` with its type. |
 | `icon` | `ReactNode` |  | Icon before the text, such as `<List />`. |
 | `disabled` | `boolean` |  | Whether the option cannot be chosen. |
 

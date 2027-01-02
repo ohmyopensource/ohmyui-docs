@@ -25,7 +25,7 @@ A field for the code that arrives by message or by email. `completed` tells when
 ```
 
 ```tsx [React]
-<Otp
+<OhmyuiOtp
   label="Verification code"
   hint="We sent it to your phone"
   defaultValue="482"
@@ -63,7 +63,7 @@ The boxes are only drawn: underneath there is one field. So a phone suggests the
 ```
 
 ```tsx [React]
-<Otp
+<OhmyuiOtp
   label="Code of the booking"
   length={8}
   groupSize={4}
@@ -103,7 +103,7 @@ Show what happened, and empty the value: the user starts again from the first bo
 ```
 
 ```tsx [React]
-<Otp
+<OhmyuiOtp
   label="Verification code"
   errorMessage="The code is not right: try again"
 />

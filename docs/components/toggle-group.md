@@ -44,7 +44,7 @@ export class PeriodComponent {
 ```
 
 ```tsx [React]
-<ToggleGroup
+<OhmyuiToggleGroup
   ariaLabel="Period"
   options={[
     { label: 'Day', value: 'day' },
@@ -92,7 +92,7 @@ With `multiple` each option is on or off, and the value is the list of the ones 
 ```
 
 ```tsx [React]
-<ToggleGroup
+<OhmyuiToggleGroup
   ariaLabel="Style of the text"
   options={[
     { label: 'Bold', value: 'bold', icon: <Bold /> },
@@ -144,7 +144,7 @@ With `iconOnly` the labels do not show, but screen readers still read them.
 ```
 
 ```tsx [React]
-<ToggleGroup
+<OhmyuiToggleGroup
   ariaLabel="View"
   options={[
     { label: 'List', value: 'list' },
@@ -152,7 +152,7 @@ With `iconOnly` the labels do not show, but screen readers still read them.
   ]}
   defaultValue="list"
 />
-<ToggleGroup
+<OhmyuiToggleGroup
   ariaLabel="View"
   appearance="outline"
   options={[
@@ -161,7 +161,7 @@ With `iconOnly` the labels do not show, but screen readers still read them.
   ]}
   defaultValue="list"
 />
-<ToggleGroup
+<OhmyuiToggleGroup
   ariaLabel="View"
   appearance="ghost"
   options={[

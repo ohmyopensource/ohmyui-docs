@@ -34,7 +34,7 @@ Give every field its `label`: the placeholder disappears when the user writes, a
 ```
 
 ```tsx [React]
-<Button iconOnly icon={<X />} ariaLabel="Close the chat" />
+<OhmyuiButton iconOnly icon={<X />} ariaLabel="Close the chat" />
 ```
 
 ```dart [Flutter]

@@ -24,7 +24,7 @@
 </template>
 <template #react>
 
-**`Fab`**
+**`OhmyuiFab`**
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

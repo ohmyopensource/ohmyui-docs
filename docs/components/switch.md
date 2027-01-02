@@ -24,7 +24,7 @@ A switch turns a setting on or off, and the change takes effect at once. In a fo
 ```
 
 ```tsx [React]
-<Switch
+<OhmyuiSwitch
   label="Notifications"
   hint="On this device"
   defaultChecked
@@ -69,8 +69,8 @@ The label names the setting and stays the same: "Notifications", not "Turn on th
 ```
 
 ```tsx [React]
-<Switch label="Dark theme" labelOn="On" labelOff="Off" defaultChecked />
-<Switch label="Sounds" labelOn="On" labelOff="Off" />
+<OhmyuiSwitch label="Dark theme" labelOn="On" labelOff="Off" defaultChecked />
+<OhmyuiSwitch label="Sounds" labelOn="On" labelOff="Off" />
 ```
 
 ```dart [Flutter]
@@ -106,10 +106,10 @@ OhmyuiSwitch(
 ```
 
 ```tsx [React]
-<Switch label="Success" variant="success" defaultChecked />
-<Switch label="Small" size="sm" defaultChecked />
-<Switch label="Large" size="lg" defaultChecked />
-<Switch label="Disabled" disabled />
+<OhmyuiSwitch label="Success" variant="success" defaultChecked />
+<OhmyuiSwitch label="Small" size="sm" defaultChecked />
+<OhmyuiSwitch label="Large" size="lg" defaultChecked />
+<OhmyuiSwitch label="Disabled" disabled />
 ```
 
 ```dart [Flutter]

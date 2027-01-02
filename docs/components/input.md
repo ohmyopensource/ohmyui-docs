@@ -27,7 +27,7 @@ A field for a text: a name, an email, a password, a note. How it works in a form
 ```
 
 ```tsx [React]
-<Input
+<OhmyuiInput
   label="Email"
   type="email"
   placeholder="name@example.org"
@@ -71,8 +71,8 @@ The type chooses the keyboard of a phone and what the browser checks. `password`
 ```
 
 ```tsx [React]
-<Input label="Password" type="password" autocomplete="new-password" />
-<Input label="Notes" type="textarea" placeholder="Write here" rows={3} />
+<OhmyuiInput label="Password" type="password" autocomplete="new-password" />
+<OhmyuiInput label="Notes" type="textarea" placeholder="Write here" rows={3} />
 ```
 
 ```dart [Flutter]
@@ -91,7 +91,7 @@ const OhmyuiInput(
 
 :::
 
-On the web `select` turns the field into the native list of the browser. For a list with a search, groups or more choices, use the Select component.
+On the web `select` turns the field into the native list of the browser. For a list with a search, groups or more choices, use a [Select](./select).
 
 ## Icons, prefix and suffix
 
@@ -113,9 +113,9 @@ An icon helps to recognize a field, a prefix and a suffix say how to read the va
 ```
 
 ```tsx [React]
-<Input label="Search" type="search" iconLeft={<Search />} defaultValue="Algebra" clearable />
-<Input label="Site" type="url" prefix="https://" defaultValue="example.org" />
-<Input label="Weight" suffix="kg" defaultValue="72" />
+<OhmyuiInput label="Search" type="search" iconLeft={<Search />} defaultValue="Algebra" clearable />
+<OhmyuiInput label="Site" type="url" prefix="https://" defaultValue="example.org" />
+<OhmyuiInput label="Weight" suffix="kg" defaultValue="72" />
 ```
 
 ```dart [Flutter]
@@ -150,8 +150,8 @@ A message takes the place of the hint and decides the state of the field: red wi
 ```
 
 ```tsx [React]
-<Input label="Username" defaultValue="luca" errorMessage="This name is taken: try another one" />
-<Input label="Username" defaultValue="luca.rossi" successMessage="This name is free" />
+<OhmyuiInput label="Username" defaultValue="luca" errorMessage="This name is taken: try another one" />
+<OhmyuiInput label="Username" defaultValue="luca.rossi" successMessage="This name is free" />
 ```
 
 ```dart [Flutter]
@@ -178,10 +178,10 @@ const OhmyuiInput(label: 'Username', successMessage: 'This name is free');
 ```
 
 ```tsx [React]
-<Input label="Small" size="sm" defaultValue="34 pixels high" />
-<Input label="Large" size="lg" defaultValue="52 pixels high" />
-<Input label="Student ID" defaultValue="AB-2026-1230" readonly />
-<Input label="Course" defaultValue="Algebra" disabled />
+<OhmyuiInput label="Small" size="sm" defaultValue="34 pixels high" />
+<OhmyuiInput label="Large" size="lg" defaultValue="52 pixels high" />
+<OhmyuiInput label="Student ID" defaultValue="AB-2026-1230" readonly />
+<OhmyuiInput label="Course" defaultValue="Algebra" disabled />
 ```
 
 ```dart [Flutter]

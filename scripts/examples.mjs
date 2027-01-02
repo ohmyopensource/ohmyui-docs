@@ -20,7 +20,11 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { buildSync } from 'esbuild';
+
+/** Data of the application that the examples name. */
+const SAMPLES = fileURLToPath(new URL('samples.mjs', import.meta.url));
 
 /** An example, and the React code of the group of blocks after it. */
 const EXAMPLE =
@@ -58,9 +62,17 @@ export function renderExamples(ohmyui, page, examples) {
     import { renderToStaticMarkup } from 'react-dom/server';
     import * as Icons from 'lucide-react';
     import * as Components from '@ohmyopensource/ohmyui-react';
+    import * as Samples from ${JSON.stringify(SAMPLES)};
 
     const find = (name) => {
-      const value = Components[name] ?? Icons[name] ?? React[name];
+      // Lucide has a Calendar and an Image too: say it instead of drawing them.
+      if (Components['Ohmyui' + name]) {
+        throw new Error(
+          '${page}: write Ohmyui' + name + ', or ' + name + 'Icon for the icon',
+        );
+      }
+      const value =
+        Samples[name] ?? Components[name] ?? Icons[name] ?? React[name];
       if (value) return value;
       // A function of the application, such as \`save\`.
       if (/^[a-z]/.test(name)) return () => {};
@@ -118,7 +130,7 @@ function freeNames(ts, code) {
     ts.ScriptKind.TSX,
   );
   const used = new Set();
-  const declared = new Set(['undefined', 'console']);
+  const declared = new Set();
   const visit = (node) => {
     ts.forEachChild(node, visit);
     if (!ts.isIdentifier(node)) return;
@@ -130,7 +142,8 @@ function freeNames(ts, code) {
       parent.name !== node ||
       ts.isShorthandPropertyAssignment(parent)
     ) {
-      used.add(text);
+      // The language has the other ones, such as Date.
+      if (!(text in globalThis)) used.add(text);
     } else if (ts.isParameter(parent) || ts.isVariableDeclaration(parent)) {
       declared.add(text);
     }
